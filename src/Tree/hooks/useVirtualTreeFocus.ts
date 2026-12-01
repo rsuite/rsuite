@@ -5,6 +5,7 @@ import type { ListHandle } from '@/internals/Windowing';
 import type { TreeNode } from '@/internals/Tree/types';
 
 interface VirtualTreeFocusProps {
+  virtualized?: boolean;
   nodes: TreeNode[];
   sourceData?: TreeNode[];
   searchKeyword: string;
@@ -30,9 +31,10 @@ interface FocusRequest {
   scrolled: boolean;
 }
 
-/** Scroll keyboard destinations before focusing their mounted tree items. */
+/** Manage explicit navigation and focus restoration for virtual tree rows. */
 export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
   const {
+    virtualized,
     nodes,
     sourceData,
     searchKeyword,
@@ -45,7 +47,42 @@ export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
     onCancel
   } = props;
   const pendingFocus = useRef<FocusRequest | null>(null);
+  const focusedRow = useRef<HTMLElement | null>(null);
   const [, renderPendingFocus] = useReducer(version => version + 1, 0);
+
+  const getOwnerDocument = useEventCallback(() => getTree()?.ownerDocument);
+  const trackFocusedRow = useEventCallback((event: FocusEvent) => {
+    const target = event.target as HTMLElement;
+    const refKey = target.dataset?.key;
+    focusedRow.current = refKey && getNode(refKey) === target ? target : null;
+  });
+
+  useIsomorphicLayoutEffect(() => {
+    if (!virtualized) return;
+
+    const ownerDocument = getOwnerDocument();
+    if (!ownerDocument) return;
+
+    const forgetBlurredRow = (event: FocusEvent) => {
+      const row = focusedRow.current;
+      if (!row || row !== event.target) return;
+
+      // A browser can dispatch focusout while React is still removing the focused row.
+      queueMicrotask(() => {
+        if (focusedRow.current === row && row.isConnected && ownerDocument.activeElement !== row) {
+          focusedRow.current = null;
+        }
+      });
+    };
+
+    ownerDocument.addEventListener('focusin', trackFocusedRow, true);
+    ownerDocument.addEventListener('focusout', forgetBlurredRow, true);
+    return () => {
+      ownerDocument.removeEventListener('focusin', trackFocusedRow, true);
+      ownerDocument.removeEventListener('focusout', forgetBlurredRow, true);
+      focusedRow.current = null;
+    };
+  }, [virtualized, getOwnerDocument, trackFocusedRow]);
 
   const hasPendingFocus = useEventCallback(() => {
     const request = pendingFocus.current;
@@ -120,7 +157,23 @@ export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
   // Child list lifecycle callbacks run before the parent's latest layout effects.
   // Notify the parent instead of consuming a request with the previous owner data.
   const handleItemsRendered = useEventCallback(() => {
-    if (pendingFocus.current?.scrolled) renderPendingFocus();
+    if (pendingFocus.current) {
+      if (pendingFocus.current.scrolled) renderPendingFocus();
+      return;
+    }
+
+    const previousRow = focusedRow.current;
+    const refKey = previousRow?.dataset.key;
+    if (!previousRow || !refKey || previousRow.isConnected) return;
+
+    const tree = getTree();
+    const ownerDocument = tree?.ownerDocument;
+    if (!ownerDocument || ownerDocument.activeElement !== ownerDocument.body) return;
+
+    const row = getNode(refKey);
+    if (row && tree?.contains(row) && row.getAttribute('aria-disabled') !== 'true') {
+      row.focus({ preventScroll: true });
+    }
   });
 
   return { focusNode, handleItemsRendered };
