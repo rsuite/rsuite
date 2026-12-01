@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import Tree from '..';
@@ -114,6 +114,78 @@ describe.each(components)('$name virtual native navigation', ({ Component, multi
 describe.each(components.slice(0, 2))(
   '$name virtual native lifecycle',
   ({ Component, multiple }) => {
+    it('restores focus to a remounted row without scrolling it into view', async () => {
+      const onChange = vi.fn();
+      render(<Component {...treeProps} data={makeData()} onChange={onChange} />);
+      const row = screen.getByRole('treeitem', { name: 'Node 2' });
+      await act(async () => {
+        await userEvent.click(row);
+      });
+      expect(row).to.have.focus;
+
+      const list = viewport();
+      fireEvent.scroll(list, { target: { scrollTop: 40 * 36 } });
+      expect(row.isConnected).to.be.false;
+      expect(document.body).to.have.focus;
+
+      // Row 2 remounts in the overscan range above the visible viewport.
+      const scrollTop = 3 * 36 + 12;
+      fireEvent.scroll(list, { target: { scrollTop } });
+
+      const remounted = screen.getByRole('treeitem', { name: 'Node 2' });
+      expect(list.scrollTop).to.equal(scrollTop);
+      expect(remounted.getBoundingClientRect().bottom).to.be.at.most(
+        list.getBoundingClientRect().top
+      );
+      expect(remounted).to.have.focus;
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not reclaim focus after another control received it while a row was unmounted', async () => {
+      render(
+        <>
+          <Component {...treeProps} data={makeData()} />
+          <button>Outside</button>
+        </>
+      );
+      const row = screen.getByRole('treeitem', { name: 'Node 2' });
+      await act(async () => {
+        await userEvent.click(row);
+      });
+      expect(row).to.have.focus;
+
+      const list = viewport();
+      fireEvent.scroll(list, { target: { scrollTop: 40 * 36 } });
+      expect(row.isConnected).to.be.false;
+
+      const outside = screen.getByRole('button', { name: 'Outside' });
+      act(() => outside.focus());
+      expect(outside).to.have.focus;
+      act(() => outside.blur());
+
+      fireEvent.scroll(list, { target: { scrollTop: 3 * 36 + 12 } });
+      expect(screen.getByRole('treeitem', { name: 'Node 2' })).not.to.have.focus;
+      expect(document.body).to.have.focus;
+    });
+
+    it('does not restore a row blurred before scrolling', async () => {
+      render(<Component {...treeProps} data={makeData()} />);
+      const row = screen.getByRole('treeitem', { name: 'Node 2' });
+      await act(async () => {
+        await userEvent.click(row);
+        expect(row).to.have.focus;
+        row.blur();
+      });
+      expect(document.body).to.have.focus;
+
+      const list = viewport();
+      fireEvent.scroll(list, { target: { scrollTop: 40 * 36 } });
+      expect(row.isConnected).to.be.false;
+      fireEvent.scroll(list, { target: { scrollTop: 3 * 36 + 12 } });
+      expect(screen.getByRole('treeitem', { name: 'Node 2' })).not.to.have.focus;
+      expect(document.body).to.have.focus;
+    });
+
     it('focuses a mouse-selected row and continues with ArrowDown and Enter', async () => {
       const onChange = vi.fn();
       render(<Component {...treeProps} data={makeData()} onChange={onChange} />);
