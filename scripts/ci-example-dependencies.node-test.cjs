@@ -26,8 +26,8 @@ function fixture(context, change, run) {
   git('config', 'user.name', 'RSuite CI test');
   git('config', 'user.email', 'ci-test@example.invalid');
   git('config', 'commit.gpgsign', 'false');
-  write('examples/demo/package.json', '{}\n');
-  write('examples/demo/pnpm-lock.yaml', 'lockfileVersion: 9\n');
+  write('examples/with-react-router/package.json', '{}\n');
+  write('examples/with-react-router/package-lock.json', '{"lockfileVersion":2}\n');
   write('src/index.ts', 'export {};\n');
   write('package-lock.json', '{}\n');
   git('add', '.');
@@ -60,14 +60,13 @@ function fixture(context, change, run) {
         GITHUB_EVENT_PATH: event,
         GITHUB_SHA: sha
       }
-    }).trim();
+    }).trim().split('\n')[0];
   };
   run(classify, pr, cwd);
 }
 
 const changeDependencies = (_git, write) => {
-  write('examples/demo/package.json', '{"name":"demo"}\n');
-  write('examples/demo/pnpm-lock.yaml', 'lockfileVersion: 9\npackages: {}\n');
+  write('examples/with-react-router/package-lock.json', '{"lockfileVersion":3}\n');
 };
 
 test('a merge tree with only nested example dependencies can skip the SDK matrix', context => {
@@ -100,7 +99,7 @@ test('root dependencies and non-dependency example files each keep the full matr
   );
   fixture(
     context,
-    (_git, write) => write('examples/demo/package.json\n', '{}\n'),
+    (_git, write) => write('examples/with-react-router/package.json\n', '{}\n'),
     classify => assert.equal(classify(), 'example_dependencies_only=false')
   );
 });
@@ -108,7 +107,10 @@ test('root dependencies and non-dependency example files each keep the full matr
 test('moving a source file into an allowed path keeps the full matrix', context => {
   fixture(
     context,
-    git => git('mv', 'src/index.ts', 'examples/demo/yarn.lock'),
+    git => {
+      git('rm', 'examples/with-react-router/package-lock.json');
+      git('mv', 'src/index.ts', 'examples/with-react-router/package-lock.json');
+    },
     classify => assert.equal(classify(), 'example_dependencies_only=false')
   );
 });
@@ -148,4 +150,16 @@ test('a two-commit sparse checkout can classify the merge tree', context => {
     );
     assert.equal(classify({ checkout: dir }), 'example_dependencies_only=true');
   });
+});
+
+test('ordinary manifest changes and unsupported example locks use the full matrix', context => {
+  for (const [path, value] of [
+    ['examples/with-react-router/package.json', '{"scripts":{"build":"echo build"}}'],
+    ['examples/with-react-router/package.json', '{"packageManager":"npm@11.0.0"}'],
+    ['examples/with-umi/package-lock.json', '{}']
+  ]) {
+    fixture(context, (_git, write) => write(path, value), classify =>
+      assert.equal(classify(), 'example_dependencies_only=false')
+    );
+  }
 });

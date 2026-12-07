@@ -177,7 +177,16 @@ function verify(workflows) {
   const scope = jobs['example-dependency-scope'];
   assert.equal(scope.if, "github.event_name == 'pull_request'");
   assert.equal(scope.steps[0].with['fetch-depth'], 2);
-  assert.equal(scope.steps[1].run, 'node scripts/ci-example-dependencies.cjs >> "$GITHUB_OUTPUT"');
+  assert.match(scope.steps[1].run, /git show HEAD\^1:scripts\/ci-example-dependencies\.cjs/);
+  assert.match(scope.steps[1].run, /example_dependencies_only=false/);
+  const example = jobs['example-lock-check'];
+  assert.equal(example.needs, 'example-dependency-scope');
+  assert.match(example.steps.at(-1).run, /npm ci[\s\S]*npm run build/);
+  const lane = jobs['ci-lane-result'];
+  assert.equal(lane.if, 'always()');
+  assert.equal(lane.needs.length, 10);
+  assert(lane.needs.includes('public-declarations'));
+  assert(lane.needs.includes('example-lock-check'));
   for (const engine of ['chromium', 'firefox']) {
     for (const react of ['react18', 'react19', 'react19-3']) {
       const job = jobs[`${engine}-${react}`];
@@ -354,5 +363,42 @@ test('workflow guards reject lost shards, skipped consumers and missing UMD chec
     const altered = structuredClone(workflows);
     mutate(altered);
     assert.throws(() => verify(altered));
+  }
+});
+
+test('lane summary fails if selected validation is missing, skipped or unsuccessful', () => {
+  const step = workflows.main.jobs['ci-lane-result'].steps[0];
+  const browsers = result => Array(6).fill(result).join(' ');
+  const normal = {
+    EVENT: 'pull_request',
+    SCOPE: 'success',
+    SHORT: 'false',
+    EXAMPLE_RESULT: 'skipped',
+    LINT: 'success',
+    PUBLIC: 'success',
+    BROWSER: browsers('success')
+  };
+  const example = { SHORT: 'true', EXAMPLE_RESULT: 'success', BROWSER: browsers('skipped') };
+  for (const [overrides, expected] of [
+    [{}, 0],
+    [{ EVENT: 'push', SCOPE: 'skipped', SHORT: '' }, 0],
+    [example, 0],
+    [{ ...example, EXAMPLE_RESULT: 'skipped' }, 1],
+    [{ ...example, EXAMPLE_RESULT: 'failure' }, 1],
+    [{ ...example, EXAMPLE_RESULT: 'cancelled' }, 1],
+    [{ ...example, BROWSER: browsers('success') }, 1],
+    [{ BROWSER: browsers('skipped') }, 1],
+    [{ BROWSER: 'success success success success success' }, 1],
+    [{ BROWSER: 'success success success success success cancelled' }, 1],
+    [{ SCOPE: 'failure' }, 1],
+    [{ SHORT: '' }, 1],
+    [{ LINT: 'failure' }, 1],
+    [{ PUBLIC: 'skipped' }, 1]
+  ]) {
+    const run = spawnSync('bash', ['-eo', 'pipefail', '-c', step.run], {
+      env: { ...normal, ...overrides },
+      encoding: 'utf8'
+    });
+    assert.equal(run.status, expected, JSON.stringify(overrides));
   }
 });

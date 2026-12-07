@@ -1,7 +1,7 @@
 const { execFileSync } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 
-function exampleDependenciesOnly() {
+function exampleDependencyScope() {
   if (process.env.GITHUB_EVENT_NAME !== 'pull_request') return false;
 
   const git = (...args) =>
@@ -26,24 +26,20 @@ function exampleDependenciesOnly() {
   const files = git('diff', '--name-only', '--no-renames', '-z', base, 'HEAD')
     .split('\0')
     .filter(Boolean);
-  return (
-    files.length > 0 &&
-    files.every(file => {
-      const [folder, example, name, extra] = file.split('/');
-      return (
-        folder === 'examples' &&
-        !!example &&
-        !extra &&
-        ['package.json', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock'].includes(name)
-      );
-    })
-  );
+  const supported = ['with-nextjs-pages-and-less', 'with-react-router'];
+  if (files.length !== 1) return false;
+  const example = supported.find(name => files[0] === `examples/${name}/package-lock.json`);
+  if (!example) return false;
+  const mode = git('ls-tree', 'HEAD', '--', files[0]).split(' ')[0];
+  const baseMode = git('ls-tree', base, '--', files[0]).split(' ')[0];
+  return mode === '100644' && baseMode === '100644' ? example : false;
 }
 
-let result = false;
+let example = false;
 try {
-  result = exampleDependenciesOnly();
+  example = exampleDependencyScope();
 } catch {
   // Missing history or event data needs the full matrix.
 }
-console.log('example_dependencies_only=' + result);
+console.log('example_dependencies_only=' + Boolean(example));
+console.log('example=' + (example || ''));

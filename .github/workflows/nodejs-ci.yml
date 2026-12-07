@@ -27,6 +27,7 @@ jobs:
       contents: read
     outputs:
       example_dependencies_only: ${{ steps.scope.outputs.example_dependencies_only }}
+      example: ${{ steps.scope.outputs.example }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +37,82 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Identify example dependency changes
         id: scope
-        run: node scripts/ci-example-dependencies.cjs >> "$GITHUB_OUTPUT"
+        run: |
+          base_script="$RUNNER_TEMP/rsuite-ci-example-dependencies.cjs"
+          if git show HEAD^1:scripts/ci-example-dependencies.cjs > "$base_script" 2>/dev/null; then
+            node "$base_script" >> "$GITHUB_OUTPUT"
+          else
+            printf 'example_dependencies_only=false\nexample=\n' >> "$GITHUB_OUTPUT"
+          fi
+
+  example-lock-check:
+    name: Validate changed example
+    needs: example-dependency-scope
+    if: ${{ !cancelled() && needs.example-dependency-scope.result == 'success' && needs.example-dependency-scope.outputs.example_dependencies_only == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install, lint and build the changed example
+        env:
+          EXAMPLE: ${{ needs.example-dependency-scope.outputs.example }}
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          case "$EXAMPLE" in
+            with-nextjs-pages-and-less|with-react-router) ;;
+            *) exit 1 ;;
+          esac
+          cd "examples/$EXAMPLE"
+          npm ci
+          npm run lint --if-present
+          npm run build
+
+  ci-lane-result:
+    name: Verify selected CI lane
+    if: always()
+    needs:
+      - example-dependency-scope
+      - example-lock-check
+      - lint
+      - public-declarations
+      - chromium-react18-summary
+      - chromium-react19-summary
+      - chromium-react19-3-summary
+      - firefox-react18-summary
+      - firefox-react19-summary
+      - firefox-react19-3-summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - name: Check expected results
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          SCOPE: ${{ needs.example-dependency-scope.result }}
+          SHORT: ${{ needs.example-dependency-scope.outputs.example_dependencies_only }}
+          EXAMPLE_RESULT: ${{ needs.example-lock-check.result }}
+          LINT: ${{ needs.lint.result }}
+          PUBLIC: ${{ needs.public-declarations.result }}
+          BROWSER: "${{ needs.chromium-react18-summary.result }} ${{ needs.chromium-react19-summary.result }} ${{ needs.chromium-react19-3-summary.result }} ${{ needs.firefox-react18-summary.result }} ${{ needs.firefox-react19-summary.result }} ${{ needs.firefox-react19-3-summary.result }}"
+        run: |
+          test "$LINT" = success
+          test "$PUBLIC" = success
+          case "$EVENT/$SCOPE/$SHORT/$EXAMPLE_RESULT" in
+            pull_request/success/true/success) expected=skipped ;;
+            pull_request/success/false/skipped|push/skipped//skipped) expected=success ;;
+            *) exit 1 ;;
+          esac
+          read -r -a results <<< "$BROWSER"
+          test "${#results[@]}" = 6
+          for result in "${results[@]}"; do test "$result" = "$expected"; done
 
   lint:
     name: 'Lint'
