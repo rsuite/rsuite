@@ -28,6 +28,7 @@ function fixture(context, change, run) {
   git('config', 'commit.gpgsign', 'false');
   write('examples/with-react-router/package.json', '{}\n');
   write('examples/with-react-router/package-lock.json', '{"lockfileVersion":2}\n');
+  write('examples/with-nextjs-pages-and-less/package-lock.json', '{"lockfileVersion":2}\n');
   write('src/index.ts', 'export {};\n');
   write('package-lock.json', '{}\n');
   git('add', '.');
@@ -60,20 +61,23 @@ function fixture(context, change, run) {
         GITHUB_EVENT_PATH: event,
         GITHUB_SHA: sha
       }
-    }).trim().split('\n')[0];
+    }).trimEnd();
   };
   run(classify, pr, cwd);
 }
 
-const changeDependencies = (_git, write) => {
-  write('examples/with-react-router/package-lock.json', '{"lockfileVersion":3}\n');
+const changeLock = example => (_git, write) => {
+  write(`examples/${example}/package-lock.json`, '{"lockfileVersion":3}\n');
 };
+const changeDependencies = changeLock('with-react-router');
+const fullLane = 'example_dependencies_only=false\nexample=';
+const shortLane = example => `example_dependencies_only=true\nexample=${example}`;
 
-test('a merge tree with only nested example dependencies can skip the SDK matrix', context => {
-  fixture(context, changeDependencies, classify =>
-    assert.equal(classify(), 'example_dependencies_only=true')
-  );
-});
+for (const example of ['with-react-router', 'with-nextjs-pages-and-less']) {
+  test(`the scoped output identifies the changed ${example} npm lockfile`, context => {
+    fixture(context, changeLock(example), classify => assert.equal(classify(), shortLane(example)));
+  });
+}
 
 test('source changes keep the full matrix, including names with a newline', context => {
   fixture(
@@ -82,7 +86,7 @@ test('source changes keep the full matrix, including names with a newline', cont
       changeDependencies(git, write);
       write('src/mixed\npackage.json', '{}\n');
     },
-    classify => assert.equal(classify(), 'example_dependencies_only=false')
+    classify => assert.equal(classify(), fullLane)
   );
 });
 
@@ -90,17 +94,17 @@ test('root dependencies and non-dependency example files each keep the full matr
   fixture(
     context,
     (_git, write) => write('package-lock.json', '{"changed":true}\n'),
-    classify => assert.equal(classify(), 'example_dependencies_only=false')
+    classify => assert.equal(classify(), fullLane)
   );
   fixture(
     context,
     (_git, write) => write('examples/demo/index.ts', 'export {};\n'),
-    classify => assert.equal(classify(), 'example_dependencies_only=false')
+    classify => assert.equal(classify(), fullLane)
   );
   fixture(
     context,
     (_git, write) => write('examples/with-react-router/package.json\n', '{}\n'),
-    classify => assert.equal(classify(), 'example_dependencies_only=false')
+    classify => assert.equal(classify(), fullLane)
   );
 });
 
@@ -111,7 +115,7 @@ test('moving a source file into an allowed path keeps the full matrix', context 
       git('rm', 'examples/with-react-router/package-lock.json');
       git('mv', 'src/index.ts', 'examples/with-react-router/package-lock.json');
     },
-    classify => assert.equal(classify(), 'example_dependencies_only=false')
+    classify => assert.equal(classify(), fullLane)
   );
 });
 
@@ -119,7 +123,7 @@ test('an empty merge diff keeps the full matrix', context => {
   fixture(
     context,
     () => {},
-    classify => assert.equal(classify(), 'example_dependencies_only=false')
+    classify => assert.equal(classify(), fullLane)
   );
 });
 
@@ -132,7 +136,7 @@ test('pushes and stale or incomplete merge metadata keep the full matrix', conte
       { pullRequest: { ...pr, base: pr.head } },
       { pullRequest: { ...pr, head: pr.base } }
     ]) {
-      assert.equal(classify(options), 'example_dependencies_only=false');
+      assert.equal(classify(options), fullLane);
     }
   });
 });
@@ -148,7 +152,7 @@ test('a two-commit sparse checkout can classify the merge tree', context => {
       ['-C', dir, 'sparse-checkout', 'set', '--no-cone', '/never-checked-out'],
       options
     );
-    assert.equal(classify({ checkout: dir }), 'example_dependencies_only=true');
+    assert.equal(classify({ checkout: dir }), shortLane('with-react-router'));
   });
 });
 
@@ -159,7 +163,7 @@ test('ordinary manifest changes and unsupported example locks use the full matri
     ['examples/with-umi/package-lock.json', '{}']
   ]) {
     fixture(context, (_git, write) => write(path, value), classify =>
-      assert.equal(classify(), 'example_dependencies_only=false')
+      assert.equal(classify(), fullLane)
     );
   }
 });
