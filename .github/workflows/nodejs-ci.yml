@@ -294,6 +294,16 @@ jobs:
       - firefox-react18
       - firefox-react19
       - firefox-react19-3
+    # The PR scope job is skipped on pushes. Check the browser jobs directly
+    # instead of letting the implicit success() inherit that skipped job.
+    if: >-
+      ${{ !cancelled()
+          && needs.chromium-react18.result == 'success'
+          && needs.chromium-react19.result == 'success'
+          && needs.chromium-react19-3.result == 'success'
+          && needs.firefox-react18.result == 'success'
+          && needs.firefox-react19.result == 'success'
+          && needs.firefox-react19-3.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:

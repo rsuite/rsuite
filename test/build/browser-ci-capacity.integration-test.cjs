@@ -187,13 +187,26 @@ function verify(workflows) {
   assert.equal(lane.needs.length, 10);
   assert(lane.needs.includes('public-declarations'));
   assert(lane.needs.includes('example-lock-check'));
+  const browserIds = [];
   for (const engine of ['chromium', 'firefox']) {
     for (const react of ['react18', 'react19', 'react19-3']) {
-      const job = jobs[`${engine}-${react}`];
+      const id = `${engine}-${react}`;
+      browserIds.push(id);
+      const job = jobs[id];
       assert.equal(job.needs, 'example-dependency-scope');
       assert.equal(job.if, '${{ !cancelled() && ' + needsSdk + ' }}');
     }
   }
+
+  // A push intentionally skips scope detection, not coverage. Require every
+  // browser result explicitly, including skipped and cancelled shards.
+  assert.deepEqual(jobs.coverage.needs, browserIds);
+  assert.equal(
+    jobs.coverage.if?.replace(/\s+/g, ' '),
+    '${{ !cancelled() && ' +
+      browserIds.map(id => `needs.${id}.result == 'success'`).join(' && ') +
+      ' }}'
+  );
 
   const summaries = Object.values(jobs).filter(job =>
     /^Test \((chromium|firefox), React/.test(job.name)
@@ -333,6 +346,14 @@ test('the required public check rejects failed, cancelled, skipped and absent re
 test('workflow guards reject lost shards, skipped consumers and missing UMD checks', () => {
   for (const mutate of [
     value => value.firefox.jobs.test.strategy.matrix.include.pop(),
+    value => delete value.main.jobs.coverage.if,
+    value => value.main.jobs.coverage.needs.pop(),
+    value => {
+      value.main.jobs.coverage.if = value.main.jobs.coverage.if?.replace(
+        "needs.firefox-react19-3.result == 'success'",
+        "needs.firefox-react19-3.result != 'failure'"
+      );
+    },
     value => {
       value.chromium.jobs.test.strategy['fail-fast'] = true;
     },
