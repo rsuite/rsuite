@@ -201,6 +201,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
     [listRef, listProps?.ref]
   );
   const { focusNode, handleItemsRendered: notifyItemsRendered } = useVirtualTreeFocus({
+    virtualized,
     nodes: virtualizedNodes,
     sourceData,
     searchKeyword: searchKeyword ?? keyword,
