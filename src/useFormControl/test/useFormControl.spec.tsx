@@ -571,5 +571,106 @@ describe('useFormControl', () => {
       // Check if validation was triggered with async method
       expect(checkFieldAsyncForNextValue).toHaveBeenCalled();
     });
+
+    it('Should not crash when validating a newly added nested array item with a parent array control', () => {
+      const { ArrayType, ObjectType, StringType } = Schema.Types;
+      const model = Schema.Model({
+        addresses: ArrayType().of(
+          ObjectType().shape({
+            city: StringType()
+              .isRequired('City is required')
+              .addRule((value, data) => {
+                const count = (data.addresses || []).filter(
+                  (item: { city?: string }) => item?.city === value
+                ).length;
+                return count <= 1;
+              }, 'City must be unique')
+          })
+        )
+      });
+
+      const App = () => {
+        const [formValue, setFormValue] = useState<{ addresses: { city: string }[] }>({
+          addresses: [{ city: 'New York' }]
+        });
+
+        return (
+          <Form
+            nestedField
+            model={model}
+            formValue={formValue}
+            onChange={nextValue => setFormValue(nextValue as { addresses: { city: string }[] })}
+          >
+            <Form.Control
+              name="addresses"
+              accepter={() => (
+                <div>
+                  {formValue.addresses.map((_, index) => (
+                    <Form.Control
+                      key={index}
+                      name={`addresses[${index}].city`}
+                      data-testid={`city-${index}`}
+                    />
+                  ))}
+                  <button
+                    type="button"
+                    data-testid="add-address"
+                    onClick={() =>
+                      setFormValue(prev => ({
+                        ...prev,
+                        addresses: [...prev.addresses, { city: '' }]
+                      }))
+                    }
+                  >
+                    Add
+                  </button>
+                </div>
+              )}
+            />
+          </Form>
+        );
+      };
+
+      render(<App />);
+
+      fireEvent.click(screen.getByTestId('add-address'));
+      fireEvent.change(screen.getByTestId('city-1'), { target: { value: 'New York' } });
+
+      expect(screen.getByRole('alert')).to.have.text('City must be unique');
+    });
+
+    it('Should resolve item error and parent errorMessage safely on sparse error.array', () => {
+      const sparseWithItemError: any[] = [];
+      sparseWithItemError[1] = { hasError: true, errorMessage: 'Second item invalid' };
+
+      const { rerender } = render(
+        <FormWrapper
+          onFieldChange={() => {}}
+          errorFromContext
+          formError={{ tags: { array: sparseWithItemError } }}
+        >
+          <TestComponent name="tags" />
+        </FormWrapper>
+      );
+
+      expect(screen.getByTestId('error-message')).to.have.text('Second item invalid');
+
+      const sparseWithFallback: any[] = [];
+      sparseWithFallback[1] = { hasError: false };
+
+      rerender(
+        <FormWrapper
+          onFieldChange={() => {}}
+          errorFromContext
+          formError={{
+            tags: { errorMessage: 'At least two unique tags', array: sparseWithFallback }
+          }}
+        >
+          <TestComponent name="tags" />
+        </FormWrapper>
+      );
+
+      expect(screen.getByTestId('error-message')).to.have.text('At least two unique tags');
+    });
   });
 });
