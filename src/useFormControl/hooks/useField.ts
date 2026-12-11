@@ -16,7 +16,7 @@ interface FieldProps {
 
 interface ErrorType {
   errorMessage?: string;
-  array: { errorMessage?: string; hasError: boolean }[];
+  array?: ({ errorMessage?: string; hasError?: boolean } | null | undefined)[];
 }
 
 function getErrorMessage(error?: ErrorType | string) {
@@ -28,8 +28,11 @@ function getErrorMessage(error?: ErrorType | string) {
    * When using some components as the field, such as TagInput, and using `ArrayType().of` as the validation rule,
    * the error object won't contain the errorMessage directly. @see https://github.com/rsuite/rsuite/issues/3866
    */
-  if (error?.array && error.array?.length > 0) {
-    return error.array.find(item => item.hasError)?.errorMessage;
+  if (Array.isArray(error?.array) && error.array.length > 0) {
+    const arrayErrorMessage = error.array.find(item => item?.hasError)?.errorMessage;
+    if (arrayErrorMessage !== undefined) {
+      return arrayErrorMessage;
+    }
   }
 
   if (isValidElement(error)) {
