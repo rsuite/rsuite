@@ -98,7 +98,7 @@
     "postcss": "^8.4.31",
     "postcss-loader": "^4.2.0",
     "postcss-merge-rules": "^7.0.5",
-    "rimraf": "^3.0.2",
+    "rimraf": "^6.1.4",
     "sass": "^1.89.1",
     "sass-loader": "^16.0.5",
     "typescript": "^5.7.3",
