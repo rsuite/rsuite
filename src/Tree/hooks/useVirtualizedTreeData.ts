@@ -6,7 +6,7 @@ import { isSearching } from '../utils/isSearching';
 import { UNSAFE_flattenTree } from '../utils/flattenTree';
 import { getTreeNodePositions, TREE_NODE_POSITION } from '../utils/getTreeNodePositions';
 import { getNodeCheckState } from '../../CheckTree/utils';
-import { useItemDataKeys } from '@/internals/Tree/TreeProvider';
+import { useTreeContextProps } from '@/internals/Tree/TreeProvider';
 import type { TreeNode, TreeNodeMap } from '@/internals/Tree/types';
 
 /**
@@ -30,7 +30,7 @@ function useVirtualizedTreeData(
     disabledItemValues?: (string | number)[];
   }
 ) {
-  const { childrenKey, valueKey } = useItemDataKeys();
+  const { childrenKey, valueKey, expandControlled } = useTreeContextProps();
 
   /**
    * Formats the virtualized tree data.
@@ -53,12 +53,9 @@ function useVirtualizedTreeData(
         ? shouldShowNodeByParentExpanded(expandItemValues, parentKeys)
         : true;
 
-      /**
-       * when searching, every node default expand
-       * the node's visible should follow the original state
-       */
+      // Controlled searches also respect collapsed ancestors.
       if (searching) {
-        visible = node.visible;
+        visible = node.visible && (!expandControlled || visible);
       }
       if (curNode) {
         const checkState = !isUndefined(cascade)

@@ -149,7 +149,8 @@ const TreeView = forwardRef<'div', TreeViewInnerProps>((props, ref) => {
 
   const { getLocale } = useCustom();
   const { searchPlaceholder, noResultsText } = getLocale('Combobox', overrideLocale);
-  const { valueKey, childrenKey, scrollShadow, virtualized } = useTreeContextProps();
+  const { valueKey, childrenKey, scrollShadow, virtualized, expandControlled } =
+    useTreeContextProps();
   const { prefix, merge, withPrefix } = useStyles(classPrefix);
 
   const handleSearchCallback = useEventCallback(
@@ -231,6 +232,7 @@ const TreeView = forwardRef<'div', TreeViewInnerProps>((props, ref) => {
     filteredData,
     disabledItemValues,
     expandItemValues,
+    expandControlled,
     searchKeyword: keyword,
     flattenedNodes,
     focusNode: virtualized ? focusNode : undefined,
@@ -297,7 +299,7 @@ const TreeView = forwardRef<'div', TreeViewInnerProps>((props, ref) => {
     }
 
     const children = node[childrenKey];
-    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]));
+    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]), expandControlled);
     const hasChildren = keyword ? hasVisibleChildren(node, childrenKey) : Boolean(children);
 
     const nodeProps = {
@@ -340,7 +342,7 @@ const TreeView = forwardRef<'div', TreeViewInnerProps>((props, ref) => {
     const node = data[index];
     const { layer, visible, hasChildren } = node;
 
-    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]));
+    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]), expandControlled);
 
     if (!visible) {
       return null;

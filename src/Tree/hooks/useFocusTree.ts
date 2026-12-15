@@ -24,6 +24,7 @@ interface UseFocusTreeProps<T extends TreeNode> {
   filteredData: T[];
   disabledItemValues: any[];
   expandItemValues: any[];
+  expandControlled?: boolean;
   searchKeyword: string;
   flattenedNodes: any;
   onExpand?: (nodeData: T, expanded: boolean) => void;
@@ -39,6 +40,7 @@ function useFocusTree(props: UseFocusTreeProps<TreeNode>) {
     searchKeyword,
     flattenedNodes,
     expandItemValues,
+    expandControlled,
     disabledItemValues,
     onExpand,
     onFocused,
@@ -54,7 +56,11 @@ function useFocusTree(props: UseFocusTreeProps<TreeNode>) {
 
   const getFocusProps = (value?: string | number) => {
     const options = { disabledItemValues, valueKey, childrenKey, expandItemValues };
-    const focusableItems = getFocusableItems(filteredData, options, isSearching(searchKeyword));
+    const focusableItems = getFocusableItems(
+      filteredData,
+      options,
+      isSearching(searchKeyword) && !expandControlled
+    );
     return {
       focusItemValue: value || focusItemValue,
       valueKey,

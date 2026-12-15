@@ -223,12 +223,30 @@ const TreePicker = forwardRef<'div', TreePickerProps>((props, ref) => {
     }
   );
 
+  const expandControlled = controlledExpandItemValues !== undefined;
   const treeContext = useMemo(
     () => ({
       register,
-      props: { labelKey, valueKey, childrenKey, virtualized, renderTreeIcon, renderTreeNode }
+      props: {
+        labelKey,
+        valueKey,
+        childrenKey,
+        virtualized,
+        expandControlled,
+        renderTreeIcon,
+        renderTreeNode
+      }
     }),
-    [childrenKey, labelKey, valueKey, virtualized, register, renderTreeIcon, renderTreeNode]
+    [
+      childrenKey,
+      labelKey,
+      valueKey,
+      virtualized,
+      expandControlled,
+      register,
+      renderTreeIcon,
+      renderTreeNode
+    ]
   );
 
   const tree = (

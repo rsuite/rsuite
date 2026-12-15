@@ -167,7 +167,8 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
 
   const { getLocale } = useCustom();
   const { searchPlaceholder, noResultsText } = getLocale('Combobox', overrideLocale);
-  const { childrenKey, valueKey, virtualized, scrollShadow } = useTreeContextProps();
+  const { childrenKey, valueKey, virtualized, scrollShadow, expandControlled } =
+    useTreeContextProps();
   const { prefix, merge, withPrefix } = useStyles(classPrefix);
 
   const { getCheckedValues } = useTreeCheckState({
@@ -234,6 +235,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
     filteredData,
     disabledItemValues,
     expandItemValues,
+    expandControlled,
     searchKeyword: keyword,
     flattenedNodes,
     focusNode: virtualized ? focusNode : undefined,
@@ -349,8 +351,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
   const renderNode = (node: TreeNode, layer: number) => {
     const { visible, refKey, parent } = node;
 
-    // when searching, all nodes should be expand
-    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]));
+    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]), expandControlled);
 
     if (!visible) {
       return null;
@@ -400,7 +401,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
   const renderVirtualListNode = ({ index, style, data }: ListChildComponentProps) => {
     const node = data[index];
     const { layer, refKey, visible, hasChildren, parent } = node;
-    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]));
+    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]), expandControlled);
 
     const treeNodeProps = {
       // The spread operator does not copy non-enumerable properties,
