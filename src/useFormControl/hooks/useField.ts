@@ -29,7 +29,9 @@ function getErrorMessage(error?: ErrorType | string) {
    * the error object won't contain the errorMessage directly. @see https://github.com/rsuite/rsuite/issues/3866
    */
   if (Array.isArray(error?.array) && error.array.length > 0) {
-    const arrayErrorMessage = error.array.find(item => item?.hasError)?.errorMessage;
+    const arrayErrorMessage = error.array.find(
+      item => item?.hasError && item.errorMessage !== undefined
+    )?.errorMessage;
     if (arrayErrorMessage !== undefined) {
       return arrayErrorMessage;
     }

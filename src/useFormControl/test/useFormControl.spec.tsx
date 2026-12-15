@@ -671,6 +671,23 @@ describe('useFormControl', () => {
       );
 
       expect(screen.getByTestId('error-message')).to.have.text('At least two unique tags');
+
+      rerender(
+        <FormWrapper
+          onFieldChange={() => {}}
+          errorFromContext
+          formError={{
+            tags: {
+              errorMessage: 'Parent fallback',
+              array: [{ hasError: true }, { hasError: true, errorMessage: 'Second item invalid' }]
+            }
+          }}
+        >
+          <TestComponent name="tags" />
+        </FormWrapper>
+      );
+
+      expect(screen.getByTestId('error-message')).to.have.text('Second item invalid');
     });
   });
 });
