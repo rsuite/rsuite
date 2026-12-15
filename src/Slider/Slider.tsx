@@ -217,7 +217,7 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
         }
       }
 
-      return getValueByOffset(offset) + min;
+      return precisionMath(getValueByOffset(offset) + min);
     },
     [getValueByOffset, min, rtl, vertical]
   );
@@ -282,12 +282,12 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
         break;
       case increaseKey:
       case 'ArrowUp':
-        nextValue = Math.min(max, value + step);
+        nextValue = Math.min(max, precisionMath(value + step));
         break;
 
       case decreaseKey:
       case 'ArrowDown':
-        nextValue = Math.max(min, value - step);
+        nextValue = Math.max(min, precisionMath(value - step));
         break;
       default:
         return;

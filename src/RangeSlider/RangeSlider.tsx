@@ -139,7 +139,7 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
       const offset = vertical ? barOffset.top + barOffset.height - pageY : pageX - barOffset.left;
       const val = rtl && !vertical ? barOffset.width - offset : offset;
 
-      return getValueByOffset(val) + min;
+      return precisionMath(getValueByOffset(val) + min);
     },
     [getValueByOffset, min, rtl, vertical]
   );
@@ -250,12 +250,12 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
         break;
       case increaseKey:
       case 'ArrowUp':
-        nextValue[valueIndex] = Math.min(max, value[valueIndex] + step);
+        nextValue[valueIndex] = Math.min(max, precisionMath(value[valueIndex] + step));
         break;
 
       case decreaseKey:
       case 'ArrowDown':
-        nextValue[valueIndex] = Math.max(min, value[valueIndex] - step);
+        nextValue[valueIndex] = Math.max(min, precisionMath(value[valueIndex] - step));
         break;
       default:
         return;

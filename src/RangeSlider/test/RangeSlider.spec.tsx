@@ -204,6 +204,20 @@ describe('RangeSlider', () => {
     expect(container.querySelector('.rs-slider-handle')).to.have.text('test');
   });
 
+  it('Should not add floating-point noise when stepping with the keyboard', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <RangeSlider defaultValue={[0.2, 0.8]} max={1} step={0.1} onChange={onChange} />
+    );
+    const handles = container.querySelectorAll('.rs-slider-handle');
+
+    fireEvent.keyDown(handles[0], { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith([0.3, 0.8], expect.any(Object));
+
+    fireEvent.keyDown(handles[1], { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith([0.3, 0.7], expect.any(Object));
+  });
+
   it('Should handle keyboard operations', () => {
     const { container } = render(<RangeSlider defaultValue={[10, 50]} />);
 
