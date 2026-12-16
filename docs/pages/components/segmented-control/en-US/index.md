@@ -69,6 +69,7 @@ Display SegmentedControl as a block element that fills the width of its containe
 | data         | [SegmentedItemDataType](#code-ts-segmented-item-data-type-code)[] | Data of segmented items                      |
 | defaultValue | string \| number                                                  | Default value                                |
 | disabled     | boolean                                                           | Whether the component is disabled            |
+| form         | string                                                            | ID of the form that submits the value        |
 | indicator    | 'pill' \| 'underline' (`'pill'`)                                  | The indicator style of the segmented control |
 | name         | string                                                            | Name to use for form                         |
 | onChange     | (value: string \| number, event) => void                          | Callback fired when the value changes        |

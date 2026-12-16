@@ -69,6 +69,7 @@
 | data         | [SegmentedItemDataType](#code-ts-segmented-item-data-type-code)[] | 分段项数据             |
 | defaultValue | string \| number                                                  | 默认值                 |
 | disabled     | boolean                                                           | 是否禁用组件           |
+| form         | string                                                            | 关联表单的 ID          |
 | indicator    | 'pill' \| 'underline' `('pill')`                                  | 分段控件的指示器样式   |
 | name         | string                                                            | 表单名称               |
 | onChange     | (value: string \| number, event) => void                          | 值变化时的回调函数     |

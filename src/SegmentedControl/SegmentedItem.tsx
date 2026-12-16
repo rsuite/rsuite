@@ -6,6 +6,7 @@ export interface SegmentedItemProps {
   item: SegmentedItemDataType;
   index: number;
   name?: string;
+  form?: string;
   active: boolean;
   disabled?: boolean;
   classPrefix: string;
@@ -16,6 +17,7 @@ const SegmentedItem = ({
   item,
   index,
   name,
+  form,
   active,
   disabled,
   classPrefix,
@@ -39,6 +41,7 @@ const SegmentedItem = ({
       <input
         type="radio"
         name={name}
+        form={form}
         value={String(item.value)}
         checked={active}
         disabled={disabled}

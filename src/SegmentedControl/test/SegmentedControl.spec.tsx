@@ -73,6 +73,21 @@ describe('SegmentedControl', () => {
     expect(screen.getAllByRole('radio')).to.have.lengthOf(4);
   });
 
+  it('associates the radio inputs with the specified form', () => {
+    render(
+      <>
+        <form id="target" />
+        <form id="parent">
+          <SegmentedControl name="library" form="target" value="react" data={testItems} />
+          <SegmentedControl form="" value="ng" data={testItems} />
+        </form>
+      </>
+    );
+    const [target, parent] = document.querySelectorAll('form');
+    expect(new FormData(target).get('library')).toBe('react');
+    expect(Array.from(new FormData(parent).keys())).toEqual([]);
+  });
+
   it('Should have a name in input', () => {
     const name = 'Test';
     render(<SegmentedControl name={name} data={testItems} />);

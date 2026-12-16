@@ -26,6 +26,9 @@ export interface SegmentedControlProps<T = string | number | null>
   /** The indicator style of the segmented control */
   indicator?: 'pill' | 'underline';
 
+  /** ID of the form associated with the radio inputs */
+  form?: string;
+
   /** Name to use for form */
   name?: string;
 
@@ -54,6 +57,7 @@ const SegmentedControl = forwardRef<'div', SegmentedControlProps>((props, ref) =
     indicator = 'pill',
     size = 'md',
     block = false,
+    form,
     name,
     disabled,
     data,
@@ -103,6 +107,7 @@ const SegmentedControl = forwardRef<'div', SegmentedControlProps>((props, ref) =
           item={item}
           index={index}
           name={id}
+          form={form}
           active={value === item.value}
           disabled={disabled}
           classPrefix={classPrefix}
