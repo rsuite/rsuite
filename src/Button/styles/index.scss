@@ -283,9 +283,6 @@
 
 // Button Loading state
 .rs-btn[data-loading='true'] {
-  // Resolve each button's motion policy without inheriting an ancestor's value.
-  --rs-btn-loading-animation-name: initial;
-
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   position: relative;
@@ -294,16 +291,6 @@
 
   > :not(.rs-btn-spin) {
     opacity: 0 !important;
-  }
-
-  &[data-rs-motion='reduce'] {
-    --rs-btn-loading-animation-name: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &[data-rs-motion='auto'] {
-      --rs-btn-loading-animation-name: none;
-    }
   }
 
   // Spinner
@@ -331,7 +318,19 @@
       border-width: var(--rs-btn-loading-spin-ring-wide);
       border-color: var(--rs-loader-rotor) transparent transparent;
       border-style: solid;
-      animation: var(--rs-btn-loading-animation-name, buttonSpin) 0.6s infinite linear;
+
+      // Keep the keyframe reference visible to CSS optimizers that rename animations.
+      animation: buttonSpin 0.6s infinite linear;
+    }
+  }
+
+  &[data-rs-motion='reduce'] > .rs-btn-spin::after {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-rs-motion='auto'] > .rs-btn-spin::after {
+      animation: none;
     }
   }
 

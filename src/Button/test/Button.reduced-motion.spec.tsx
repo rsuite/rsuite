@@ -27,6 +27,10 @@ function expectMotion(host: ParentNode, reduced: boolean) {
   const rotor = getComputedStyle(spinner, '::after');
 
   expect(rotor.animationName).toBe(reduced ? 'none' : 'buttonSpin');
+  // An unresolved @keyframes reference still has a computed animation name.
+  expect(
+    spinner.getAnimations({ subtree: true }).some(animation => animation instanceof CSSAnimation)
+  ).toBe(!reduced);
   expect(parseFloat(rotor.width)).toBeGreaterThan(0);
   expect(parseFloat(rotor.height)).toBeGreaterThan(0);
   expect(rotor.display).not.toBe('none');

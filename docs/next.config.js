@@ -152,6 +152,10 @@ module.exports = {
           preset: [
             'advanced',
             {
+              // CSS variables can reference keyframes that appear unused. Keep
+              // their names stable across independently minimized stylesheets.
+              discardUnused: { keyframes: false },
+              reduceIdents: { keyframes: false },
               // Don't modify z-index
               zindex: false
             }
