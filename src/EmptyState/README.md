@@ -30,5 +30,3 @@ The component is also available as the default and named export from `rsuite/Emp
 Standard Box props, `as`, `ref`, DOM attributes and CustomProvider component defaults are supported. Colors follow the current RSuite theme. Text and actions belong to the application, so they can be localized without replacing the component.
 
 Choose a heading level that fits the page. Icons are decorative and hidden from assistive technology; keep controls and meaningful links in `description` or `children`. The component preserves ordinary keyboard navigation and does not announce itself or move focus automatically. When an asynchronously updated search needs an announcement, manage a separate live region for the result count.
-
-These source examples accompany the new API. The production documentation site continues to use the published npm version; its page and navigation entry should be added with the release containing EmptyState.

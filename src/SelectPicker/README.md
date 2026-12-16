@@ -22,4 +22,4 @@ Disabled controls and controls inside a disabled fieldset are omitted; read-only
 and loading controls keep their selected values.
 
 Plaintext rendering and standalone native reset behavior retain their existing
-semantics. The production documentation will expose this API after its npm release.
+semantics.

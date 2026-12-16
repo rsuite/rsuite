@@ -2,8 +2,6 @@
 
 Search with a controlled query, cancellation, loading feedback and recoverable errors. The hook supports remote requests and asynchronous local filtering.
 
-This API is unreleased. The production documentation site continues to use the published RSuite package; add its documentation route when a release includes this API.
-
 ## Usage
 
 ```tsx

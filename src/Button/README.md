@@ -1,6 +1,4 @@
-# Automatic loading (unreleased)
-
-This API is available in source previews. Production documentation continues to use the published RSuite version; these examples should appear there when this API is released.
+# Automatic loading
 
 ```tsx
 <Button autoLoading onClick={() => saveChanges()} onClickError={error => setMessage(String(error))}>
@@ -20,7 +18,7 @@ The first activation retains normal link navigation and form submission behavior
 
 Automatic loading prevents duplicate activation of this button. It is not a server-side idempotency guarantee or a lock shared across separate buttons.
 
-# Primary foreground colors (unreleased)
+# Primary foreground colors
 
 Primary buttons select black or white text from their current opaque background, including hover and pressed states. `IconButton` selects its segmented icon's foreground from the icon segment's background. Loading indicators use the button's foreground without revealing the hidden label. These styles require relative CSS colors and `sign()`; older browsers retain the theme's fixed foreground.
 

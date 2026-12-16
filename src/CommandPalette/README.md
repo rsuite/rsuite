@@ -1,6 +1,6 @@
-# CommandPalette (unreleased)
+# CommandPalette
 
-Search and invoke application commands in a modal dialog. This source API will be available with the next package release; the production documentation site continues to use the published npm package.
+Search and invoke application commands in a modal dialog.
 
 ```tsx
 const commands = [

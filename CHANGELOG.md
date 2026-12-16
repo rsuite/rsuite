@@ -1,3 +1,40 @@
+# [6.3.0](https://github.com/rsuite/rsuite/compare/v6.2.5...v6.3.0) (2026-12-16)
+
+RSuite 6.3.0 adds a command palette, resizable panels, color selection and empty states. It also improves keyboard navigation, form validation and server rendering.
+
+### New components
+
+* **[CommandPalette](https://rsuitejs.com/components/command-palette/)** searches grouped commands by label, keyword and group. Supply your own results for remote search. ([#4936](https://github.com/rsuite/rsuite/pull/4936))
+* **[Splitter](https://rsuitejs.com/components/splitter/)** divides a workspace into resizable panels with percentage limits, pointer controls and keyboard support. ([#4629](https://github.com/rsuite/rsuite/pull/4629))
+* **[ColorPicker](https://rsuitejs.com/components/color-picker/)** supports sRGB colors, opacity, presets, HEX/RGB/HSL entry and native forms. ([#4835](https://github.com/rsuite/rsuite/pull/4835))
+* **[EmptyState](https://rsuitejs.com/components/empty-state/)** pairs an explanation with an action, such as clearing filters or creating the first item. ([#4931](https://github.com/rsuite/rsuite/pull/4931))
+* **[Form.ErrorSummary](https://rsuitejs.com/components/form/)** lists validation errors and moves focus to the selected field. ([#4668](https://github.com/rsuite/rsuite/pull/4668))
+
+### Features
+
+* **Hooks** — Copy text with feedback using `useClipboard`, cancel outdated searches with `useAsyncSearch`, and match local records with `useLocaleSearch`. ([#4616](https://github.com/rsuite/rsuite/pull/4616), [#4804](https://github.com/rsuite/rsuite/pull/4804), [#4806](https://github.com/rsuite/rsuite/pull/4806))
+* **Server rendering** — Collect system prop styles per request with `createStyleRegistry` and `StyleRegistry`. ([#4918](https://github.com/rsuite/rsuite/pull/4918))
+* **Button and IconButton** — Use `autoLoading` to track a promise returned by an event handler and `onClickError` to handle failures. ([#4811](https://github.com/rsuite/rsuite/pull/4811))
+* **Timeline** — Display events horizontally with `horizontal`. ([#4882](https://github.com/rsuite/rsuite/pull/4882))
+* **Pickers** — Pass a breakpoint or media query to `responsive`, associate a named picker with an external form, or set `openOnInputClick={false}` on date and time pickers to separate text editing from opening the popup. ([#4609](https://github.com/rsuite/rsuite/pull/4609), [#4837](https://github.com/rsuite/rsuite/pull/4837), [#4814](https://github.com/rsuite/rsuite/pull/4814))
+* **Accessibility** — Respect reduced motion, support keyboard navigation in calendar time columns and associate tooltips with their triggers. ([#4635](https://github.com/rsuite/rsuite/pull/4635), [#4843](https://github.com/rsuite/rsuite/pull/4843), [#4710](https://github.com/rsuite/rsuite/pull/4710))
+* **useDialog** — Load alert, confirmation and prompt styles with `import 'rsuite/useDialog/styles/index.css'`. ([#4912](https://github.com/rsuite/rsuite/pull/4912))
+
+### Selected fixes and performance improvements
+
+* **Forms** — Discard stale asynchronous validation results after reset or field removal, preserve nested errors and keep submission targets stable during blur validation. ([#4734](https://github.com/rsuite/rsuite/pull/4734), [#4735](https://github.com/rsuite/rsuite/pull/4735), [#4740](https://github.com/rsuite/rsuite/pull/4740), [#4980](https://github.com/rsuite/rsuite/pull/4980), [#5055](https://github.com/rsuite/rsuite/pull/5055), [#5095](https://github.com/rsuite/rsuite/pull/5095))
+* **Tree and pickers** — Respect controlled expansion during search, restore keyboard focus after closing and avoid repeated data scans during navigation. ([#5099](https://github.com/rsuite/rsuite/pull/5099), [#4899](https://github.com/rsuite/rsuite/pull/4899), [#5015](https://github.com/rsuite/rsuite/pull/5015), [#5016](https://github.com/rsuite/rsuite/pull/5016))
+* **Keyboard input** — Avoid selecting items or submitting text during IME composition. ([#4691](https://github.com/rsuite/rsuite/pull/4691), [#4897](https://github.com/rsuite/rsuite/pull/4897), [#5053](https://github.com/rsuite/rsuite/pull/5053))
+* **Uploader** — Settle cancelled uploads, finish batches after retries and support keyboard removal and retry. ([#4865](https://github.com/rsuite/rsuite/pull/4865), [#4870](https://github.com/rsuite/rsuite/pull/4870), [#4871](https://github.com/rsuite/rsuite/pull/4871), [#4875](https://github.com/rsuite/rsuite/pull/4875))
+* **Overlays and SSR** — Preserve application nodes during hydration, follow the trigger’s text direction and defer browser-only callbacks until mounting. ([#4787](https://github.com/rsuite/rsuite/pull/4787), [#5052](https://github.com/rsuite/rsuite/pull/5052), [#4610](https://github.com/rsuite/rsuite/pull/4610), [#4607](https://github.com/rsuite/rsuite/pull/4607))
+* **React** — Preserve callback ref cleanup in React 19 and keep public declarations usable in React 18. ([#4614](https://github.com/rsuite/rsuite/pull/4614), [#4714](https://github.com/rsuite/rsuite/pull/4714))
+
+### Upgrade notes
+
+* **TypeScript** — If you pass a ref to a custom `as` component, declare or forward that ref. The previous signature accepted refs even when the target could not receive them. Timeline and navigation refs now reflect their rendered HTML elements. ([#4935](https://github.com/rsuite/rsuite/pull/4935), [#4887](https://github.com/rsuite/rsuite/pull/4887), [#4888](https://github.com/rsuite/rsuite/pull/4888))
+* **Native forms** — Check submitted values for named editable pickers. Disabled controls are omitted from the form data. Read-only controls retain their values. ([#4834](https://github.com/rsuite/rsuite/pull/4834), [#4836](https://github.com/rsuite/rsuite/pull/4836))
+* **Themes** — Primary button text can now switch between black and white to improve contrast. Set `--rs-btn-primary-text` explicitly for custom backgrounds that need a fixed foreground. ([#4934](https://github.com/rsuite/rsuite/pull/4934))
+
 ## [6.2.5](https://github.com/rsuite/rsuite/compare/v6.2.4...v6.2.5) (2026-10-04)
 
 

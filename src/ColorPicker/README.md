@@ -2,8 +2,6 @@
 
 Choose an sRGB color with opacity, a pointer or touch color area, keyboard channel controls, text entry, and optional presets. Color values are strings, so they work directly with controlled React state, `Form.Control`, and native form submission.
 
-This API is unreleased. The production documentation site continues to use the published RSuite package; enable its page when a release includes this API.
-
 ## Usage
 
 ```tsx

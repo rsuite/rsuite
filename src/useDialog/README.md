@@ -1,6 +1,4 @@
-# Standalone dialog styles (unreleased)
-
-This stylesheet entry is available in source previews. Production documentation continues to use the published RSuite version; this example should appear there when the entry is released.
+# Standalone dialog styles
 
 Applications that import component styles individually can load the built-in `alert`, `confirm` and `prompt` styles with one import:
 

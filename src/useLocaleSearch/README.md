@@ -2,8 +2,6 @@
 
 Search local records using the current language, with cancellation, loading feedback and recoverable errors. Matching respects complete grapheme boundaries and locale collation, including accents, Turkish dotted and dotless letters, and expansions such as German `ß` and `ss`.
 
-This API is unreleased. The production documentation site continues to use the published RSuite package; enable its page when a release includes this API.
-
 ## Usage
 
 ```tsx
