@@ -1,0 +1,103 @@
+{
+  "CommandPalette": {
+    "props": {
+      "title": {
+        "type": "ReactNode",
+        "isRequired": true,
+        "description": "Visible dialog title and accessible name"
+      },
+      "data": {
+        "type": "readonly CommandDataItem[]",
+        "isRequired": true,
+        "description": "Immutable command records"
+      },
+      "open": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Control whether the dialog is visible"
+      },
+      "onClose": {
+        "type": "() => void",
+        "isRequired": false,
+        "description": "Update the controlled open state"
+      },
+      "onSelect": {
+        "type": "(value, item, event) => void",
+        "isRequired": false,
+        "description": "Receive the original record. Prevent the default action to stay open"
+      },
+      "closeOnSelect": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Request closing after selection",
+        "defaultValue": "true"
+      },
+      "searchValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Controlled query"
+      },
+      "defaultSearchValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Initial query"
+      },
+      "onSearch": {
+        "type": "(query: string, event) => void",
+        "isRequired": false,
+        "description": "Handle query edits"
+      },
+      "filter": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Match labels, groups and keywords locally",
+        "defaultValue": "true"
+      },
+      "loading": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Block selection while results load"
+      },
+      "searchLocale": {
+        "type": "string | readonly string[]",
+        "isRequired": false,
+        "description": "Override the provider locale for matching"
+      },
+      "collatorOptions": {
+        "type": "Intl.CollatorOptions",
+        "isRequired": false,
+        "description": "Configure locale-aware comparison"
+      },
+      "inputProps": {
+        "type": "CommandPaletteInputProps",
+        "isRequired": false,
+        "description": "Native search input attributes"
+      },
+      "inputRef": {
+        "type": "React.Ref&lt;HTMLInputElement&gt;",
+        "isRequired": false,
+        "description": "Reference to the search input"
+      },
+      "renderItem": {
+        "type": "(item) => ReactNode",
+        "isRequired": false,
+        "description": "Customize noninteractive option content"
+      },
+      "renderEmpty": {
+        "type": "(query: string) => ReactNode",
+        "isRequired": false,
+        "description": "Show an empty result message"
+      },
+      "renderError": {
+        "type": "(error: Error, retry) => ReactNode",
+        "isRequired": false,
+        "description": "Show a search error and a retry action"
+      },
+      "footer": {
+        "type": "ReactNode",
+        "isRequired": false,
+        "description": "Place additional actions below the options"
+      }
+    }
+  }
+}

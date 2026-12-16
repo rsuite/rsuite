@@ -4,7 +4,7 @@ Use React Suite components together with Tailwind utilities for layout and custo
 
 ## Tailwind CSS v4
 
-This setup works with the published React Suite 6.2.5 styles. It places React Suite in a CSS cascade layer so normal Tailwind utilities can override component styles without `!important`.
+This setup works with the published React Suite 6.3.0 styles. It places React Suite in a CSS cascade layer so normal Tailwind utilities can override component styles without `!important`.
 
 ### Install and configure PostCSS
 

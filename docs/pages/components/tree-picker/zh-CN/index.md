@@ -76,6 +76,8 @@
 
 在超小屏幕上，弹出层默认显示为全宽 Drawer。当选择器已经位于 Modal 或 Drawer 中时，可设置 `responsive={false}` 保持定位浮层，避免嵌套遮罩。
 
+可通过 `responsive="mdDown"` 或 `responsive="(max-width: 1279px)"` 指定何时切换为抽屉。媒体查询匹配状态变化时，已打开的浮层也会随之调整。
+
 <!--{include:<example-responsive>}-->
 
 ## 可访问性
@@ -131,6 +133,8 @@
 | defaultExpandItemValues | string[]                                                                                      | 设置默认展开节点的值                   |
 | defaultOpen             | boolean                                                                                       | 默认打开                               |            |
 | defaultValue            | string                                                                                        | 默认选中的值                           |            |
+| form                    | string                                                                                        | 接收选中值的原生表单 ID                    | ![][6.3.0] |
+| name                    | string                                                                                        | 原生表单提交时使用的字段名                    | ![][6.3.0] |
 | disabled                | boolean                                                                                       | 是否禁用组件                           |            |
 | disabledItemValues      | string[]                                                                                      | 设置禁用树节点的值                     |            |
 | expandItemValues        | string[]                                                                                      | 设置展开节点的值（受控）               |            |
@@ -163,7 +167,7 @@
 | renderTreeIcon          | (node: [TreeNode][node], expanded: boolean) => ReactNode                                      | 自定义渲染图标                         |            |
 | renderTreeNode          | (node: [TreeNode][node]) => ReactNode                                                         | 自定义渲染树节点                       |            |
 | renderValue             | (value:string, node:[TreeNode][node], selected:ReactNode) => ReactNode                        | 自定义渲染选中的值                     |            |
-| responsive              | boolean `(true)`                                                                              | 是否在超小屏幕上将弹出层显示为全宽 Drawer |            |
+| responsive              | boolean \| string `(true)`                                                                    | 在小屏幕、指定断点或媒体查询匹配时使用抽屉    |            |
 | searchable              | boolean `(true)`                                                                              | 是否可以搜索                           |            |
 | searchBy                | (keyword: string, label: ReactNode, node: [TreeNode][node]) => boolean                        | 自定义搜索方法                         |            |
 | showIndentLine          | boolean                                                                                       | 是否显示缩进线                         |            |

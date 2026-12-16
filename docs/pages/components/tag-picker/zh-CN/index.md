@@ -58,6 +58,8 @@
 
 默认仅在 `searchable={false}` 时，弹出层会在超小屏幕上转换为全宽 Drawer。设置 `responsive` 可强制启用支持搜索的 Drawer；设置 `responsive={false}` 则始终保持定位浮层。
 
+可通过 `responsive="mdDown"` 或 `responsive="(max-width: 1279px)"` 指定何时切换为抽屉。媒体查询匹配状态变化时，已打开的浮层也会随之调整。
+
 <!--{include:<example-responsive>}-->
 
 ## 可访问性
@@ -95,6 +97,8 @@
 | creatable          | boolean                                                                    | 是否可以创建新选项             |
 | data \*            | [Option][item][]                                                           | 选项数据                       |
 | defaultValue       | string[]                                                                   | 默认选中值（非受控）           |
+| form               | string                                                                     | 接收选中值的原生表单 ID            |
+| name               | string                                                                     | 原生表单提交时使用的字段名            |
 | disabled           | boolean                                                                    | 是否禁用组件                   |
 | disabledItemValues | string[]                                                                   | 禁用选项值                     |
 | groupBy            | string                                                                     | 选项分组依据的 `data` 中的键名 |
@@ -129,7 +133,7 @@
 | renderOption       | (label: ReactNode, item: [Option][item]) => ReactNode                      | 自定义选项渲染函数             |
 | renderOptionGroup  | (groupTitle: ReactNode, item: [Option][item]) => ReactNode                 | 自定义选项组渲染函数           |
 | renderValue        | (value: string[], items: [Option][item][], tags: ReactNode[]) => ReactNode | 自定义选中项渲染函数           |
-| responsive         | boolean                                                                    | 控制响应式 Drawer；省略时默认为 `!searchable` |
+| responsive         | boolean \| string                                                          | 在小屏幕、指定断点或媒体查询匹配时使用抽屉             |
 | searchable         | boolean `(true)`                                                           | 是否可以搜索                   |
 | searchBy           | (keyword: string, label: ReactNode, item: [Option][item]) => boolean       | 自定义搜索匹配函数             |
 | size               | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                      | 设置组件尺寸                   |

@@ -31,6 +31,22 @@ return (
 );
 ```
 
+### 自定义组件的 ref
+
+从 6.3.0 开始，TypeScript 会检查 `as` 指定的自定义组件是否接受 `ref`。在 React 18 中需要访问 DOM 节点时，请将 ref 转发给实际元素。React 19 也可以显式声明并传递 `ref` 属性。组件没有提供 ref 时，请移除传入的 ref。
+
+```tsx
+import React from 'react';
+import { Button } from 'rsuite';
+
+const LinkButton = React.forwardRef<HTMLAnchorElement, { href: string; children: React.ReactNode }>(
+  (props, ref) => <a {...props} ref={ref} />
+);
+
+const linkRef = React.createRef<HTMLAnchorElement>();
+<Button as={LinkButton} href="/docs" ref={linkRef}>Read the docs</Button>;
+```
+
 ## 第三方路由库
 
 React Suite 的导航组件支持 `as` 属性， 用于接收一个第三方路由库的组件类型。 包含的组件: `Dropdown`，`Breadcrumb`, `Menu` ，`Nav`。

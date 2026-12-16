@@ -6,6 +6,16 @@
         "isRequired": false,
         "description": "Default values of the selected items"
       },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "ID of the native form that receives the selected value"
+      },
+      "name": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Field name used when submitting the native form"
+      },
       "disabled": {
         "type": "boolean",
         "isRequired": false,

@@ -1,6 +1,6 @@
 # Timeline
 
-Vertical display timeline.
+Display a sequence of events vertically or horizontally.
 
 ## Import
 
@@ -11,6 +11,12 @@ Vertical display timeline.
 ### Basic
 
 <!--{include:`basic.md`}-->
+
+### Horizontal timeline
+
+Use `horizontal` for a sequence of milestones. With a horizontal timeline, `align="left"` puts the content below the line, `align="right"` above it, and `align="alternate"` alternates sides.
+
+<!--{include:`horizontal.md`}-->
 
 ### Custom active item
 
@@ -57,6 +63,7 @@ Reverse the order of Timeline items, so the newest item appears at the top.
 | children \*  | Timeline.Item[]                                     | The content of the component                         |             |
 | classPrefix  | string `('timeline')`                               | The prefix of the component CSS class                |             |
 | endless      | boolean                                             | Timeline endless                                     |             |
+| horizontal   | boolean `(false)`                                   | Arrange events horizontally                          | ![][6.3.0]  |
 | isItemActive | (index: number, totalItemsCount: number) => boolean | Determine whether an item should be marked as active |             |
 | reverse      | boolean                                             | Reverse the order of Timeline items                  | ![][6.2.0]  |
 

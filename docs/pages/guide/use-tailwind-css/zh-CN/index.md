@@ -4,7 +4,7 @@ React Suite 组件可以搭配 Tailwind 工具类实现布局和样式定制。�
 
 ## Tailwind CSS v4
 
-以下配置适用于已发布的 React Suite 6.2.5 样式。将 React Suite 放入 CSS 级联层后，普通 Tailwind 工具类即可覆盖组件样式，无需 `!important`。
+以下配置适用于已发布的 React Suite 6.3.0 样式。将 React Suite 放入 CSS 级联层后，普通 Tailwind 工具类即可覆盖组件样式，无需 `!important`。
 
 ### 安装和配置 PostCSS
 

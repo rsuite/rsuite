@@ -14,6 +14,8 @@ The default supported speaker components are `Tooltip` and `Popover`.
 
 <!--{include:`basic.md`}-->
 
+When the speaker is a `Tooltip` element, Whisper links the trigger to the mounted tooltip using `aria-describedby`. Keep the trigger focusable so keyboard users can reach the description.
+
 ### Custom Overlay
 
 You can customize the overlay content using the `speaker` prop. The following example demonstrates how to create a custom overlay component with delay support.

@@ -2,6 +2,12 @@
 
 提供了一种命令式 APIs 来打开不同类型的对话框（提醒、确认、输入框）或者自定义对话框。
 
+如果按需加载样式，只需导入一次以下样式即可覆盖提示、确认和输入对话框。
+
+```js
+import 'rsuite/useDialog/styles/index.css';
+```
+
 ## 使用
 
 <div class="rs-doc-steps">

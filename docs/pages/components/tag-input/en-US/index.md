@@ -41,6 +41,8 @@ Learn more in [Accessibility](/guide/accessibility).
 | Property     | Type`(Default)`                                      | Description                                             |
 | ------------ | ---------------------------------------------------- | ------------------------------------------------------- |
 | defaultValue | string[]                                             | Default values of the selected items                    |
+| form         | string                                               | ID of the native form that receives the selected value  |
+| name         | string                                               | Field name used when submitting the native form         |
 | disabled     | boolean                                              | Whether disabled component                              |
 | onChange     | (value:string[], event) => void                      | Callback fired when value change                        |
 | onClean      | (event) => void                                      | Callback fired when value clean                         |

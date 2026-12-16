@@ -1,6 +1,6 @@
 # Timeline 时间轴
 
-一个时间流信息显示组件
+沿垂直或水平方向展示一系列事件。
 
 ## 获取组件
 
@@ -11,6 +11,12 @@
 ### 默认
 
 <!--{include:`basic.md`}-->
+
+### 水平时间轴
+
+设置 `horizontal` 展示横向进度。此时 `align="left"` 将内容放在线下方，`align="right"` 放在上方，`align="alternate"` 则在上下两侧交替排列。
+
+<!--{include:`horizontal.md`}-->
 
 ### 自定义激活的条目
 
@@ -57,6 +63,7 @@
 | children \*  | Timeline.Item[]                                     | 组件的内容                             |             |
 | classPrefix  | string `('timeline')`                               | 组件 CSS 类的前缀                      |             |
 | endless      | boolean                                             | 时间轴无止境的                         |             |
+| horizontal   | boolean `(false)`                                   | 水平排列时间轴条目            | ![][6.3.0]  |
 | isItemActive | (index: number, totalItemsCount: number) => boolean | 确定某个条目是否应当被标记为”激活”状态 |             |
 | reverse      | boolean                                             | 反转时间轴条目的顺序                   | ![][6.2.0]  |
 

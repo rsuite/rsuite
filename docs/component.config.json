@@ -52,6 +52,14 @@
         "name": "Stack",
         "title": "堆叠",
         "components": ["Stack", "Stack.Item", "HStack", "VStack"]
+      },
+      {
+        "id": "splitter",
+        "name": "Splitter",
+        "title": "分割面板",
+        "components": ["Splitter", "Splitter.Panel"],
+        "keywords": ["resize", "panels", "分栏"],
+        "minVersion": "6.3.0"
       }
     ]
   },
@@ -65,13 +73,15 @@
         "id": "button",
         "name": "Button",
         "title": "按钮",
-        "components": ["Button"]
+        "components": ["Button"],
+        "updateVersion": "6.3.0"
       },
       {
         "id": "icon-button",
         "name": "IconButton",
         "title": "图标按钮",
-        "components": ["IconButton"]
+        "components": ["IconButton"],
+        "updateVersion": "6.3.0"
       },
       {
         "id": "button-group",
@@ -93,6 +103,14 @@
         "name": "Badge",
         "title": "徽标",
         "components": ["Badge"]
+      },
+      {
+        "id": "empty-state",
+        "name": "EmptyState",
+        "title": "空状态",
+        "components": ["EmptyState"],
+        "keywords": ["empty", "results", "无数据", "空状态"],
+        "minVersion": "6.3.0"
       },
       {
         "id": "loader",
@@ -186,6 +204,14 @@
         "name": "Drawer",
         "title": "抽屉",
         "components": ["Drawer", "Drawer.Header", "Drawer.Body", "Drawer.Footer"]
+      },
+      {
+        "id": "command-palette",
+        "name": "CommandPalette",
+        "title": "命令面板",
+        "components": ["CommandPalette"],
+        "keywords": ["command", "search", "命令", "搜索"],
+        "minVersion": "6.3.0"
       },
       {
         "id": "modal",
@@ -356,9 +382,10 @@
           "Form.Control",
           "Form.ControlLabel",
           "Form.HelpText",
-          "Form.ErrorMessage"
+          "Form.ErrorMessage",
+          "Form.ErrorSummary"
         ],
-        "updateVersion": "6.0.0"
+        "updateVersion": "6.3.0"
       },
       {
         "id": "form-validation",
@@ -582,6 +609,14 @@
         "keywords": ["multi", "tree", "array"]
       },
       {
+        "id": "color-picker",
+        "name": "ColorPicker",
+        "title": "颜色选择器",
+        "components": ["ColorPicker"],
+        "keywords": ["color", "swatch", "颜色", "透明度"],
+        "minVersion": "6.3.0"
+      },
+      {
         "id": "input-picker",
         "name": "InputPicker",
         "title": "输入选择器",
@@ -600,7 +635,8 @@
         "name": "SelectPicker",
         "title": "单项选择器",
         "components": ["SelectPicker"],
-        "keywords": ["select", "text", "combobox"]
+        "keywords": ["select", "text", "combobox"],
+        "updateVersion": "6.3.0"
       },
       {
         "id": "tag-picker",
@@ -644,7 +680,8 @@
         "name": "DatePicker",
         "title": "日期选择器",
         "components": ["DatePicker"],
-        "keywords": ["date", "time", "combobox"]
+        "keywords": ["date", "time", "combobox"],
+        "updateVersion": "6.3.0"
       },
       {
         "id": "date-range-input",
@@ -783,7 +820,8 @@
         "name": "Timeline",
         "title": "时间轴",
         "components": ["Timeline", "Timeline.Item"],
-        "keywords": ["time"]
+        "keywords": ["time"],
+        "updateVersion": "6.3.0"
       },
       {
         "id": "panel",
@@ -868,10 +906,35 @@
         "minVersion": "5.64.0"
       },
       {
+        "id": "use-async-search",
+        "name": "useAsyncSearch",
+        "title": "异步搜索",
+        "hooks": ["useAsyncSearch"],
+        "keywords": ["search", "abort", "取消"],
+        "minVersion": "6.3.0"
+      },
+      {
+        "id": "use-clipboard",
+        "name": "useClipboard",
+        "title": "剪贴板",
+        "hooks": ["useClipboard"],
+        "keywords": ["copy", "复制"],
+        "minVersion": "6.3.0"
+      },
+      {
         "id": "use-dialog",
         "name": "useDialog",
         "hooks": ["useDialog"],
-        "minVersion": "6.0.0"
+        "minVersion": "6.0.0",
+        "updateVersion": "6.3.0"
+      },
+      {
+        "id": "use-locale-search",
+        "name": "useLocaleSearch",
+        "title": "本地化搜索",
+        "hooks": ["useLocaleSearch"],
+        "keywords": ["search", "locale", "语言"],
+        "minVersion": "6.3.0"
       },
       {
         "id": "use-media-query",

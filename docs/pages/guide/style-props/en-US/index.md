@@ -22,6 +22,30 @@ Provided responsive values, for example:
 <Box p={{ xs: '10px', md: '20px' }} />
 ```
 
+## Server rendering
+
+Use `StyleRegistry` to include system prop styles in the initial HTML. Create a fresh registry for every request. Render the application first, then put the collected styles in the document head before the content.
+
+```jsx
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { Box, StyleRegistry, createStyleRegistry } from 'rsuite';
+
+function renderPage() {
+  const registry = createStyleRegistry();
+  const body = renderToString(
+    <StyleRegistry registry={registry}>
+      <Box p={{ xs: 7, md: 17 }} c="#123456">Welcome</Box>
+    </StyleRegistry>
+  );
+  const element = registry.getStyleElement();
+  const styles = element ? renderToStaticMarkup(element) : '';
+  registry.flush();
+  return `<!doctype html><html><head>${styles}</head><body><div id="root">${body}</div></body></html>`;
+}
+```
+
+When hydrating, use the same component tree and keep one registry instance for the lifetime of the client root. For streaming, call `getStyleElement()` before each insertion and `flush()` after inserting it. An empty registry returns `null`. Continue loading the base RSuite stylesheet or individual component styles.
+
 ## Style Props Reference
 
 | Property  | CSS Property           | Theme Values                |

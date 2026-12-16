@@ -1,0 +1,78 @@
+{
+  "ColorPicker": {
+    "props": {
+      "value": {
+        "type": "string | null",
+        "isRequired": false,
+        "description": "Controlled color"
+      },
+      "defaultValue": {
+        "type": "string | null",
+        "isRequired": false,
+        "description": "Initial color"
+      },
+      "label": {
+        "type": "ReactNode",
+        "isRequired": false,
+        "description": "Label before the current color"
+      },
+      "presets": {
+        "type": "(string | ColorPickerPreset)[]",
+        "isRequired": false,
+        "description": "Swatches as strings or `{ value, label }` objects"
+      },
+      "format": {
+        "type": "'hex' | 'rgb' | 'hsl'",
+        "isRequired": false,
+        "description": "Controlled output format"
+      },
+      "defaultFormat": {
+        "type": "'hex' | 'rgb' | 'hsl'",
+        "isRequired": false,
+        "description": "Initial output format",
+        "defaultValue": "hex"
+      },
+      "disableAlpha": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Hide opacity controls and make edits opaque",
+        "defaultValue": "false"
+      },
+      "name": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Native form field name"
+      },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "ID of the owning form"
+      },
+      "readOnly": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Keep the value and prevent editing"
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Disable editing and omit the field from submission"
+      },
+      "onChange": {
+        "type": "(value: string | null, event) => void",
+        "isRequired": false,
+        "description": "Called when the color changes"
+      },
+      "onFormatChange": {
+        "type": "(format: ColorFormat, event) => void",
+        "isRequired": false,
+        "description": "Called when the user switches format"
+      },
+      "onClean": {
+        "type": "(event) => void",
+        "isRequired": false,
+        "description": "Called when the selection is cleared"
+      }
+    }
+  }
+}

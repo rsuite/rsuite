@@ -92,6 +92,11 @@
         "isRequired": false,
         "description": "Sets the form to read-only mode",
         "defaultValue": "false"
+      },
+      "resolver": {
+        "type": "Resolver",
+        "isRequired": false,
+        "description": "Validation resolver for third-party schema libraries. Takes precedence over `model`."
       }
     }
   },
@@ -252,6 +257,31 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Toggles the visibility of the error message"
+      }
+    }
+  },
+  "Form.ErrorSummary": {
+    "props": {
+      "header": {
+        "type": "ReactNode",
+        "isRequired": true,
+        "description": "Application-localized heading for the summary"
+      },
+      "items": {
+        "type": "readonly FormErrorSummaryItem[]",
+        "isRequired": true,
+        "description": "Invalid fields in the desired display order; an empty array hides the summary"
+      },
+      "onSelect": {
+        "type": "(item: FormErrorSummaryItem, event: MouseEvent) => void",
+        "isRequired": false,
+        "description": "Called before navigation; prevent the default action to handle revealing or focusing the field yourself"
+      },
+      "tabIndex": {
+        "type": "number",
+        "isRequired": false,
+        "description": "Tab order of the summary root; the forwarded ref allows explicit application-controlled focus",
+        "defaultValue": "-1"
       }
     }
   }

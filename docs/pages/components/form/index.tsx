@@ -39,6 +39,7 @@ import {
   Center,
   Divider
 } from 'rsuite';
+import { SchemaModel, StringType } from 'rsuite/Schema';
 
 import { mockTreeData, mockTreeDataToString } from '@/utils/mock';
 
@@ -72,6 +73,8 @@ export default function Page() {
       dependencies={{
         Textarea,
         Form,
+        SchemaModel,
+        StringType,
         Input,
         InputGroup,
         NumberInput,

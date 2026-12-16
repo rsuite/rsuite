@@ -48,6 +48,8 @@ Single item selector with text box input.
 
 By default, the popup becomes a full-width Drawer on extra-small screens only when `searchable={false}`. Set `responsive` to force a searchable Drawer, or `responsive={false}` to always keep a positioned popup.
 
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
+
 <!--{include:<example-responsive>}-->
 
 ## Accessibility
@@ -85,6 +87,8 @@ By default, the popup becomes a full-width Drawer on extra-small screens only wh
 | creatable                 | boolean                                                              | Allow creating new options                               |
 | data \*                   | [Option][item][]                                                     | The data for the component                               |
 | defaultValue              | string                                                               | Default value (uncontrolled)                             |
+| form                      | string                                                               | ID of the native form that receives the selected value   |
+| name                      | string                                                               | Field name used when submitting the native form          |
 | disabled                  | boolean                                                              | Whether the component is disabled                        |
 | disabledItemValues        | string[]                                                             | Values of disabled items                                 |
 | groupBy                   | string                                                               | Key for grouping data items                              |
@@ -118,7 +122,7 @@ By default, the popup becomes a full-width Drawer on extra-small screens only wh
 | renderOption              | (label: ReactNode, item: [Option][item]) => ReactNode                | Custom render function for options                       |
 | renderOptionGroup         | (groupTitle: ReactNode, item: [Option][item]) => ReactNode           | Custom render function for option groups                 |
 | renderValue               | (value:string, item: [Option][item],selected:ReactNode) => ReactNode | Custom render function for selected value                |
-| responsive                | boolean                                                              | Controls the responsive Drawer; defaults to `!searchable` when omitted |
+| responsive                | boolean \| string                                                    | Use a Drawer on small screens, at a breakpoint or for a matching media query |
 | searchable                | boolean `(true)`                                                     | Whether the component is searchable                      |
 | searchBy                  | (keyword: string, label: ReactNode, item: [Option][item]) => boolean | Custom search function                                   |
 | shouldDisplayCreateOption | (searchKeyword: string, filteredData: InputOption[]) => boolean      | Function to determine whether to display "Create option" |

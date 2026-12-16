@@ -122,6 +122,11 @@
         "description": "Automatically sets the height when the body content is too long.",
         "defaultValue": "true"
       },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce motion; omitted uses the provider or system preference"
+      },
       "size": {
         "type": "'xs' | 'sm' | 'md' | lg' | 'full' | number | string",
         "isRequired": false,

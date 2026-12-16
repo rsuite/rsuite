@@ -72,6 +72,12 @@ The calendar panel can be displayed in different week start days via the `weekSt
 
 <!--{include:`editable.md`}-->
 
+### Separate opening button
+
+Set `openOnInputClick={false}` to type without opening the calendar. Focus the calendar button and press Enter or Space to open it. Setting `caretAs={null}` hides the button.
+
+<!--{include:`open-button.md`}-->
+
 ### Set the local language
 
 `DatePicker` supports local language custom configuration, but we recommend using the unified [i18n](/guide/i18n) configuration.
@@ -117,6 +123,8 @@ If you only need to meet the simple date selection function, you can use the nat
 ## Responsive
 
 On extra-small screens, the popup is displayed as a full-width Drawer by default. Set `responsive={false}` to keep a positioned popup, such as when the picker is already inside a Modal or Drawer.
+
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
 
 <!--{include:<example-responsive>}-->
 
@@ -184,6 +192,7 @@ Has keyboard interaction for the DateInput component by default.
 | onShortcutClick       | (shortcut: Range, event) => void                       | Callback fired when shortcut clicked                                                                             |             |
 | onToggleMonthDropdown | (open: boolean) => void                                | Callback function that switches to the month view                                                                |             |
 | onToggleTimeDropdown  | (open: boolean) => void                                | Callback function that switches to the time view                                                                 |             |
+| openOnInputClick      | boolean `(true)`                                       | Set to false to edit the input and open the popup with a separate button                                         | ![][6.3.0]  |
 | open                  | boolean                                                | Whether open the component                                                                                       |             |
 | placeholder           | string                                                 | Placeholder                                                                                                      |             |
 | placement             | [Placement](#code-ts-placement-code) `('bottomStart')` | The placement of component                                                                                       |             |
@@ -191,7 +200,7 @@ Has keyboard interaction for the DateInput component by default.
 | ranges                | [Range[]](#code-ts-range-code)                         | Custom shortcut options                                                                                          |             |
 | renderCell            | (date: Date) => ReactNode                              | Custom calendar cell rendering                                                                                   | ![][5.54.0] |
 | renderValue           | (date: Date, format: string) => string                 | Custom render value                                                                                              |             |
-| responsive            | boolean `(true)`                                       | Whether to display the popup as a full-width Drawer on extra-small screens                                       |             |
+| responsive            | boolean \| string `(true)`                             | Use a Drawer on small screens, at a breakpoint or for a matching media query                                     |             |
 | shouldDisableDate     | (date:Date) => boolean                                 | Disabled date                                                                                                    |             |
 | shouldDisableHour     | (hour:number, date:Date) => boolean                    | Disabled hours                                                                                                   |             |
 | shouldDisableMinute   | (minute:number, date:Date) => boolean                  | Disabled minutes                                                                                                 |             |

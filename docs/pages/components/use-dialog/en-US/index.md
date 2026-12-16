@@ -2,6 +2,12 @@
 
 Provides imperative APIs to open different types of dialogs (alert, confirm, prompt) or custom dialogs.
 
+If you load styles individually, import the styles for alert, confirm and prompt dialogs once.
+
+```js
+import 'rsuite/useDialog/styles/index.css';
+```
+
 ## Usage
 
 <div class="rs-doc-steps">

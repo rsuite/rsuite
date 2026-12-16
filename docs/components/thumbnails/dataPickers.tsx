@@ -296,3 +296,23 @@ export const Cascader: React.FC = () => (
     <rect x="44" y="52" width="22" height="4" rx="2" fill="var(--rs-thumbnail-color-primary)" />
   </svg>
 );
+
+export const ColorPicker: React.FC = () => (
+  <svg
+    width="80"
+    height="80"
+    viewBox="0 0 80 80"
+    fill="none"
+    stroke="var(--rs-thumbnail-color-primary)"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="9" y="13" width="62" height="54" rx="5" fill="var(--rs-thumbnail-bg)" strokeWidth="2" />
+    <rect x="15" y="19" width="50" height="24" rx="3" fill="var(--rs-blue-500)" stroke="none" />
+    <circle cx="47" cy="29" r="5" stroke="white" strokeWidth="2" />
+    {['red', 'orange', 'green', 'violet'].map((color, i) => (
+      <circle key={color} cx={19 + 14 * i} cy="55" r="5" fill={`var(--rs-${color}-500)`} stroke="none" />
+    ))}
+  </svg>
+);

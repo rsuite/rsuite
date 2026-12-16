@@ -141,3 +141,22 @@ export const ModalIntegrations: React.FC = () => (
     <path d="M24 36H56" stroke="var(--rs-thumbnail-color-primary)" strokeWidth="1.5" />
   </svg>
 );
+
+export const CommandPalette: React.FC = () => (
+  <svg
+    width="80"
+    height="80"
+    viewBox="0 0 80 80"
+    fill="none"
+    stroke="var(--rs-thumbnail-color-primary)"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="7" y="14" width="66" height="52" rx="6" fill="var(--rs-thumbnail-bg)" strokeWidth="2" />
+    <circle cx="19" cy="26" r="4" strokeWidth="2" />
+    <path d="M22 29l4 4m5-7h21" strokeWidth="2" />
+    <rect x="12" y="37" width="56" height="11" rx="3" fill="var(--rs-thumbnail-bg-secondary)" stroke="none" />
+    <path d="M17 42.5h21M17 56h33m7-13.5h6" strokeWidth="2" />
+  </svg>
+);

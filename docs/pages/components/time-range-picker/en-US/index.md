@@ -52,6 +52,8 @@ The TimeRangePicker component is used to select a time range.
 
 On extra-small screens, the popup is displayed as a full-width Drawer by default. Set `responsive={false}` to keep a positioned popup, such as when the picker is already inside a Modal or Drawer.
 
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
+
 <!--{include:<example-responsive>}-->
 
 ## Accessibility
@@ -63,6 +65,10 @@ Has all ARIA properties of the DateRangeInput component by default.
 - The `aria-invalid="true"` attribute is added to the `<input>` element when the value is invalid.
 - When `label` is set, the `aria-labelledby` attribute is added to the `<input>` element and the `dialog` element and is set to the value of the `id` attribute of `label`.
 - Has the `aria-haspopup="dialog"` attribute to indicate that the component has an interactive dialog.
+
+## Keyboard navigation
+
+Tab moves between time columns. Use Up and Down to change the time, Home and End to reach the first or last available option, or type a number. Disabled options are skipped.
 
 ## Props
 
@@ -99,13 +105,14 @@ Has all ARIA properties of the DateRangeInput component by default.
 | onOk            | (value: [Date, Date]) => void                          | Callback fired when clicked OK button                                               |             |
 | onOpen          | () => void                                             | Callback fired when open component                                                  |             |
 | onShortcutClick | (shortcut: Range, event) => void                       | Callback fired when shortcut clicked                                                |             |
+| openOnInputClick | boolean `(true)`                                       | Set to false to edit the input and open the popup with a separate button            | ![][6.3.0]  |
 | open            | boolean                                                | whether open the component                                                          |             |
 | placeholder     | string                                                 | Setting placeholders                                                                |             |
 | placement       | [Placement](#code-ts-placement-code) `('bottomStart')` | The placement of component                                                          |             |
 | preventOverflow | boolean                                                | Prevent floating element overflow                                                   |             |
 | ranges          | [Range[]](#code-ts-range-code) ([])                    | Set predefined date ranges the user can select from.                                |             |
 | renderValue     | (date: [Date, Date], format: string) => string         | Custom render value                                                                 |             |
-| responsive      | boolean `(true)`                                       | Whether to display the popup as a full-width Drawer on extra-small screens          |             |
+| responsive      | boolean \| string `(true)`                             | Use a Drawer on small screens, at a breakpoint or for a matching media query        |             |
 | showHeader      | boolean `(true)`                                       | Whether to display the formatted date range at the header of the calendar           | ![][5.52.0] |
 | showMeridiem    | boolean                                                | Display hours in 12 format                                                          |             |
 | size            | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                  | A picker can have different sizes                                                   |             |

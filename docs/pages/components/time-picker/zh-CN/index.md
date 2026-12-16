@@ -52,6 +52,8 @@ TimePicker 是一个允许用户选择时间值的组件。
 
 在超小屏幕上，弹出层默认显示为全宽 Drawer。当选择器已经位于 Modal 或 Drawer 中时，可设置 `responsive={false}` 保持定位浮层，避免嵌套遮罩。
 
+可通过 `responsive="mdDown"` 或 `responsive="(max-width: 1279px)"` 指定何时切换为抽屉。媒体查询匹配状态变化时，已打开的浮层也会随之调整。
+
 <!--{include:<example-responsive>}-->
 
 ## 可访问性
@@ -63,6 +65,10 @@ TimePicker 是一个允许用户选择时间值的组件。
 - 当值无效时，`aria-invalid="true"` 属性被添加到 `<input>` 元素。
 - 当设置了 `label`, `aria-labelledby` 属性被添加到 `<input>` 元素和 `dialog` 元素上，并将值设置为 `label` 的 `id` 属性值。
 - 拥有 `aria-haspopup="dialog"` 属性，用于指示组件拥有一个可交互的弹出层。
+
+## 键盘导航
+
+按 Tab 在时间列之间切换，上下方向键可调整时间，Home 和 End 可跳到首个或末个可选值，也可以直接输入数字。导航会跳过禁用项。
 
 ## Props
 
@@ -99,13 +105,14 @@ TimePicker 是一个允许用户选择时间值的组件。
 | onOpen              | () => void                                                      | 打开回调函数                                       |
 | onSelect            | (date: Date) => void                                            | 选择时间的回调函数                                 |
 | onShortcutClick     | (shortcut: Range, event) => void                                | 点击快捷项的回调函数                               |
+| openOnInputClick    | boolean `(true)`                                                | 设为 false 时，点击输入框仅编辑，使用独立按钮打开浮层                 |
 | open                | boolean                                                         | 打开 (受控)                                        |
 | placeholder         | string                                                          | 没有值时候默认显示内容                             |
 | placement           | [Placement](#code-ts-placement-code) `('bottomStart')`          | 显示位置                                           |
 | preventOverflow     | boolean                                                         | 防止浮动元素溢出                                   |
 | ranges              | [Range[]](#code-ts-range-code) ([Ranges](#code-ts-ranges-code)) | 快捷项配置                                         |
 | renderValue         | (date: Date) => ReactNode                                       | 自定义渲染值                                       |
-| responsive          | boolean `(true)`                                                | 是否在超小屏幕上将弹出层显示为全宽 Drawer          |
+| responsive          | boolean \| string `(true)`                                      | 在小屏幕、指定断点或媒体查询匹配时使用抽屉             |
 | shouldDisableHour   | (hour:number, date:Date) => boolean                             | 禁用小时                                           |
 | shouldDisableMinute | (minute:number, date:Date) => boolean                           | 禁用分钟                                           |
 | shouldDisableSecond | (second:number, date:Date) => boolean                           | 禁用秒                                             |

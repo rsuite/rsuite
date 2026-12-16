@@ -70,6 +70,12 @@ DatePicker 是一个高度可定制的组件，用户可以输入或选择不同
 
 <!--{include:`editable.md`}-->
 
+### 独立打开按钮
+
+设置 `openOnInputClick={false}` 后，点击输入框可以直接输入日期。聚焦日历按钮并按回车或空格打开日历。设置 `caretAs={null}` 会隐藏按钮。
+
+<!--{include:`open-button.md`}-->
+
 ### 设置本地语言
 
 `DatePicker` 支持本地语言自定义配置，但是我们更推荐使用统一[本地化语言](/guide/i18n)配置。
@@ -115,6 +121,8 @@ DatePicker 是一个高度可定制的组件，用户可以输入或选择不同
 ## 响应式
 
 在超小屏幕上，弹出层默认显示为全宽 Drawer。当选择器已经位于 Modal 或 Drawer 中时，可设置 `responsive={false}` 保持定位浮层，避免嵌套遮罩。
+
+可通过 `responsive="mdDown"` 或 `responsive="(max-width: 1279px)"` 指定何时切换为抽屉。媒体查询匹配状态变化时，已打开的浮层也会随之调整。
 
 <!--{include:<example-responsive>}-->
 
@@ -182,6 +190,7 @@ DatePicker 是一个高度可定制的组件，用户可以输入或选择不同
 | onShortcutClick       | (shortcut: Range, event) => void                       | 点击快捷项的回调函数                                                  |             |
 | onToggleMonthDropdown | (open: boolean) => void                                | 切换到月份视图的回调函数                                              |             |
 | onToggleTimeDropdown  | (open: boolean) => void                                | 切换到时间视图的回调函数                                              |             |
+| openOnInputClick      | boolean `(true)`                                       | 设为 false 时，点击输入框仅编辑，使用独立按钮打开浮层                                    | ![][6.3.0]  |
 | open                  | boolean                                                | 打开 (受控)                                                           |             |
 | placeholder           | string                                                 | 没有值时候默认显示内容                                                |             |
 | placement             | [Placement](#code-ts-placement-code) `('bottomStart')` | 显示位置                                                              |             |
@@ -191,7 +200,7 @@ DatePicker 是一个高度可定制的组件，用户可以输入或选择不同
 | ranges                | [Range[]](#code-ts-range-code)                         | 快捷项配置                                                            |             |
 | renderCell            | (date: Date) => ReactNode                              | 自定义渲染日历单元格                                                  | ![][5.54.0] |
 | renderValue           | (date: Date) => ReactNode                              | 自定义渲染值                                                          |             |
-| responsive            | boolean `(true)`                                       | 是否在超小屏幕上将弹出层显示为全宽 Drawer                             |             |
+| responsive            | boolean \| string `(true)`                             | 在小屏幕、指定断点或媒体查询匹配时使用抽屉                                |             |
 | shouldDisableDate     | (date:Date) => boolean                                 | 禁用日期                                                              |             |
 | shouldDisableHour     | (hour:number, date:Date) => boolean                    | 禁用小时                                                              |             |
 | shouldDisableMinute   | (minute:number, date:Date) => boolean                  | 禁用分钟                                                              |             |

@@ -48,6 +48,8 @@
 
 默认仅在 `searchable={false}` 时，弹出层会在超小屏幕上转换为全宽 Drawer。设置 `responsive` 可强制启用支持搜索的 Drawer；设置 `responsive={false}` 则始终保持定位浮层。
 
+可通过 `responsive="mdDown"` 或 `responsive="(max-width: 1279px)"` 指定何时切换为抽屉。媒体查询匹配状态变化时，已打开的浮层也会随之调整。
+
 <!--{include:<example-responsive>}-->
 
 ## 可访问性
@@ -88,6 +90,8 @@
 | creatable                 | boolean                                                               | 设置可以新建选项                                   |
 | data \*                   | [Option][item][]                                                      | 组件数据                                           |
 | defaultValue              | string                                                                | 默认值（非受控）                                   |
+| form                      | string                                                                | 接收选中值的原生表单 ID                                  |
+| name                      | string                                                                | 原生表单提交时使用的字段名                                  |
 | disabled                  | boolean                                                               | 禁用组件                                           |
 | disabledItemValues        | string[]                                                              | 禁用选项                                           |
 | groupBy                   | string                                                                | 设置分组条件在 `data` 中的 `key`                   |
@@ -121,7 +125,7 @@
 | renderOption              | (label: ReactNode, item: [Option][item]) => ReactNode                 | 自定义选项                                         |
 | renderOptionGroup         | (title: ReactNode, item: [Option][item]) => ReactNode                 | 自定义选项组                                       |
 | renderValue               | (value: string, item: [Option][item],selected:ReactNode) => ReactNode | 自定义渲染被选中的选项                             |
-| responsive                | boolean                                                               | 控制响应式 Drawer；省略时默认为 `!searchable`      |
+| responsive                | boolean \| string                                                     | 在小屏幕、指定断点或媒体查询匹配时使用抽屉                  |
 | searchable                | boolean `(true)`                                                      | 可以搜索                                           |
 | searchBy                  | (keyword: string, label: ReactNode, item: [Option][item]) => boolean  | 自定义搜索规则                                     |
 | shouldDisplayCreateOption | (searchKeyword: string, filteredData: InputOption[]) => boolean       | 自定义何时显示/隐藏"新建选项"操作                  |

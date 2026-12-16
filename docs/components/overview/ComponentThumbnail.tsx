@@ -28,6 +28,7 @@ const getSvgForComponent = (componentId: string): React.ReactNode => {
     frame: <thumbnails.Frame />,
     grid: <thumbnails.Grid />,
     stack: <thumbnails.Stack />,
+    splitter: <thumbnails.Splitter />,
 
     // Button components
     button: <thumbnails.Button />,
@@ -70,6 +71,7 @@ const getSvgForComponent = (componentId: string): React.ReactNode => {
     'multi-cascader': <thumbnails.MultiCascader />,
     'check-picker': <thumbnails.CheckPicker />,
     'check-tree-picker': <thumbnails.CheckTreePicker />,
+    'color-picker': <thumbnails.ColorPicker />,
     'input-picker': <thumbnails.InputPicker />,
     'select-picker': <thumbnails.SelectPicker />,
     'tag-picker': <thumbnails.TagPicker />,
@@ -112,11 +114,15 @@ const getSvgForComponent = (componentId: string): React.ReactNode => {
     'dom-helper': <thumbnails.DOMHelper />,
     'use-media-query': <thumbnails.Hooks />,
     'use-breakpoint-value': <thumbnails.Hooks />,
+    'use-async-search': <thumbnails.Hooks />,
+    'use-clipboard': <thumbnails.Hooks />,
+    'use-locale-search': <thumbnails.Hooks />,
     'use-dialog': <thumbnails.Hooks />,
     'use-toaster': <thumbnails.Hooks />,
 
     // Status components
     badge: <thumbnails.Badge />,
+    'empty-state': <thumbnails.EmptyState />,
     loader: <thumbnails.Loader />,
     message: <thumbnails.Message />,
     notification: <thumbnails.Notification />,
@@ -133,6 +139,7 @@ const getSvgForComponent = (componentId: string): React.ReactNode => {
 
     // Overlay components
     drawer: <thumbnails.Drawer />,
+    'command-palette': <thumbnails.CommandPalette />,
     modal: <thumbnails.Modal />,
     popover: <thumbnails.Popover />,
     tooltip: <thumbnails.Tooltip />,

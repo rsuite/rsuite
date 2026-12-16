@@ -74,6 +74,8 @@
 | disabled    | boolean                                              | 禁用                   |            |
 | href        | string                                               | 按钮跳转链接           |            |
 | icon        | Element&lt;typeof Icon&gt;                           | 设置图标               |            |
+| autoLoading | boolean `(false)`                                    | 在 onClick 返回的 Promise 完成前显示加载状态 | ![][6.3.0] |
+| onClickError | (error: unknown, event) => void                      | 处理自动加载期间抛出的错误或被拒绝的 Promise | ![][6.3.0] |
 | loading     | boolean                                              | 按钮可以显示加载指示器 |            |
 | onToggle    | (event: React.MouseEvent, active: boolean) => void   | 切换状态时的回调       | ![][6.0.0] |
 | placement   | 'left' \| 'right' \| 'start' \| 'end' `('start')`    | icon 的位置            |            |

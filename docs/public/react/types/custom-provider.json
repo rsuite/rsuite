@@ -36,10 +36,15 @@
         "isRequired": false,
         "description": "Return the date parsed from string using the given format string."
       },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce built-in transition motion; omitted follows the system preference"
+      },
       "rtl": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Text and other elements go from left to right."
+        "description": "Enables right-to-left behavior in RSuite components."
       },
       "theme": {
         "type": "'light' | 'dark' | 'high-contrast'",

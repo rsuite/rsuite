@@ -14,6 +14,8 @@
 
 <!--{include:`basic.md`}-->
 
+在支持的浏览器中，主按钮会自动选择对比度较高的文字颜色。使用渐变或半透明背景时，可通过 `--rs-btn-primary-text` 显式指定文字颜色。
+
 ### 外观
 
 `appearance` 属性设置按钮样式，选项包括: `default`, `primary`, `link`, `subtle`, `ghost`。
@@ -62,6 +64,12 @@
 
 <!--{include:`loading.md`}-->
 
+### 自动加载
+
+让 `onClick` 返回 Promise，`autoLoading` 会在等待期间显示加载状态并阻止重复点击。在表单中自行处理提交时，请使用 `type="button"`。如果显式设置了 `loading={true}`，Promise 完成后按钮仍会保持加载状态。
+
+<!--{include:`auto-loading.md`}-->
+
 ## 可访问性
 
 ### ARIA 属性
@@ -88,6 +96,8 @@
 | disabled    | boolean                                              | 禁用                       |            |
 | endIcon     | ReactNode                                            | 在按钮文字之后显示一个图标 |            |
 | href        | string                                               | 按钮跳转链接               |            |
+| autoLoading | boolean `(false)`                                    | 在 onClick 返回的 Promise 完成前显示加载状态 | ![][6.3.0] |
+| onClickError | (error: unknown, event) => void                      | 处理自动加载期间抛出的错误或被拒绝的 Promise | ![][6.3.0] |
 | loading     | boolean                                              | 按钮可以显示加载指示器     |            |
 | onToggle    | (event: React.MouseEvent, active: boolean) => void   | 切换状态时的回调           | ![][6.0.0] |
 | size        | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                | 设置按钮尺寸               |            |

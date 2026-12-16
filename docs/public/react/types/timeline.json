@@ -29,10 +29,21 @@
         "isRequired": false,
         "description": "Timeline endless"
       },
+      "horizontal": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Arrange events horizontally",
+        "defaultValue": "false"
+      },
       "isItemActive": {
         "type": "(index: number, totalItemsCount: number) => boolean",
         "isRequired": false,
         "description": "Determine whether an item should be marked as active"
+      },
+      "reverse": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reverse the order of Timeline items"
       }
     }
   },

@@ -1,0 +1,44 @@
+{
+  "EmptyState": {
+    "props": {
+      "title": {
+        "type": "ReactNode",
+        "isRequired": false,
+        "description": "Heading that describes the empty state"
+      },
+      "description": {
+        "type": "ReactNode",
+        "isRequired": false,
+        "description": "Additional guidance"
+      },
+      "icon": {
+        "type": "ReactNode",
+        "isRequired": false,
+        "description": "Decorative icon or illustration"
+      },
+      "children": {
+        "type": "ReactNode",
+        "isRequired": false,
+        "description": "Actions such as a reset button"
+      },
+      "size": {
+        "type": "'sm' | 'md' | 'lg'",
+        "isRequired": false,
+        "description": "Size of the empty state",
+        "defaultValue": "md"
+      },
+      "align": {
+        "type": "'start' | 'center'",
+        "isRequired": false,
+        "description": "Align to the logical start or center",
+        "defaultValue": "center"
+      },
+      "headingLevel": {
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "isRequired": false,
+        "description": "HTML heading level",
+        "defaultValue": "3"
+      }
+    }
+  }
+}

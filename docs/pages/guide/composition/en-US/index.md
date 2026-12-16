@@ -31,6 +31,22 @@ return (
 );
 ```
 
+### Refs on custom components
+
+Starting in 6.3.0, TypeScript checks whether a custom `as` target accepts a `ref`. If you need the DOM node in React 18, forward the ref to the element. In React 19 you can also explicitly declare and pass through the `ref` prop. Omit the ref when the component does not expose one.
+
+```tsx
+import React from 'react';
+import { Button } from 'rsuite';
+
+const LinkButton = React.forwardRef<HTMLAnchorElement, { href: string; children: React.ReactNode }>(
+  (props, ref) => <a {...props} ref={ref} />
+);
+
+const linkRef = React.createRef<HTMLAnchorElement>();
+<Button as={LinkButton} href="/docs" ref={linkRef}>Read the docs</Button>;
+```
+
 ## Third-party routing library
 
 The navigation component of React Suite supports the `as` prop, which is used to receive the component type of a third-party routing library. Included components: `Dropdown`, `Breadcrumb`,`Menu`,`Nav`.

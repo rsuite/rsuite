@@ -12,6 +12,24 @@ For a single data selection, support grouping.
 
 <!--{include:`basic.md`}-->
 
+### Submit to an external form
+
+The `form` prop references a form by ID, even when the picker is outside it. Only the selected value is submitted. Disabled fields are omitted, and read-only fields keep their value.
+
+```jsx
+<>
+  <form id="shipping">
+    <button type="submit">Submit</button>
+  </form>
+  <SelectPicker
+    name="country"
+    form="shipping"
+    aria-label="Country"
+    data={[{ value: 'GB', label: 'United Kingdom' }]}
+  />
+</>
+```
+
 ### With a label
 
 <!--{include:`with-label.md`}-->
@@ -79,6 +97,8 @@ Clicking a loading picker won't open its options menu.
 
 On extra-small screens, the popup is displayed as a full-width Drawer by default. Set `responsive={false}` to keep a positioned popup, such as when the picker is already inside a Modal or Drawer.
 
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
+
 <!--{include:<example-responsive>}-->
 
 ## Accessibility
@@ -113,6 +133,8 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | container          | HTMLElement \| (() => HTMLElement)                                             | Sets the rendering container                            |
 | data \*            | [Option][item][]                                                               | The data for the component                              |
 | defaultValue       | [Value][value]                                                                 | Default value (uncontrolled)                            |
+| form               | string                                                                         | ID of the native form that receives the selected value  |
+| name               | string                                                                         | Field name used when submitting the native form         |
 | disabled           | boolean                                                                        | Whether the component is disabled                       |
 | disabledItemValues | [Value][value][]                                                               | Values of disabled items                                |
 | groupBy            | string                                                                         | Key for grouping data items                             |
@@ -146,7 +168,7 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | renderOption       | (label: ReactNode, item: [Option][item]) => ReactNode                          | Custom render function for options                      |
 | renderOptionGroup  | (title: ReactNode, item: [Option][item]) => ReactNode                          | Custom render function for option groups                |
 | renderValue        | (value: [Value][value], item: [Option][item], selected:ReactNode) => ReactNode | Custom render function for selected value               |
-| responsive         | boolean `(true)`                                                               | Whether to display the popup as a full-width Drawer on extra-small screens |
+| responsive         | boolean \| string `(true)`                                                     | Use a Drawer on small screens, at a breakpoint or for a matching media query |
 | searchable         | boolean `(true)`                                                               | Whether the component is searchable                     |
 | searchBy           | (keyword:string, label:ReactNode, item: [Option][item]) => boolean             | Custom search function                                  |
 | size               | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                          | Size of the component                                   |

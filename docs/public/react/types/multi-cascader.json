@@ -67,6 +67,16 @@
         "isRequired": false,
         "description": "Default values of the selected items"
       },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "ID of the native form that receives the selected value"
+      },
+      "name": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Field name used when submitting the native form"
+      },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
@@ -223,9 +233,9 @@
         "description": "Custom render selected items"
       },
       "responsive": {
-        "type": "boolean",
+        "type": "boolean | string",
         "isRequired": false,
-        "description": "Whether to display the popup as a full-width Drawer on extra-small screens",
+        "description": "Use a Drawer on small screens, at a breakpoint or for a matching media query",
         "defaultValue": "true"
       },
       "searchable": {

@@ -122,6 +122,8 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 
 On extra-small screens, the popup is displayed as a full-width Drawer by default. Set `responsive={false}` to keep a positioned popup, such as when the picker is already inside a Modal or Drawer.
 
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
+
 <!--{include:<example-responsive>}-->
 
 ## Accessibility
@@ -183,6 +185,7 @@ Has keyboard interaction for the DateRangeInput component by default.
 | onOpen               | () => void                                                      | Callback fired when open component                                                                               |             |
 | onSelect             | (date:Date) => void                                             | Callback fired when date is selected                                                                             |             |
 | onShortcutClick      | (shortcut: Range, event) => void                                | Callback fired when shortcut clicked                                                                             |             |
+| openOnInputClick     | boolean `(true)`                                                | Set to false to edit the input and open the popup with a separate button                                         | ![][6.3.0]  |
 | open                 | boolean                                                         | whether open the component                                                                                       |             |
 | placeholder          | string                                                          | Setting placeholders                                                                                             |             |
 | placement            | [Placement](#code-ts-placement-code) `('bottomStart')`          | The placement of component                                                                                       |             |
@@ -191,7 +194,7 @@ Has keyboard interaction for the DateRangeInput component by default.
 | renderCell           | (date: Date) => ReactNode                                       | Custom calendar cell rendering                                                                                   | ![][5.77.0] |
 | renderTitle          | (date: Date, calendarKey: 'start' \| 'end') => ReactNode                                       | Custom render for month's title                                                                                  |             |
 | renderValue          | (date: [Date, Date], format: string) => string                  | Custom render value                                                                                              |             |
-| responsive           | boolean `(true)`                                                | Whether to display the popup as a full-width Drawer on extra-small screens                                       |             |
+| responsive           | boolean \| string `(true)`                                      | Use a Drawer on small screens, at a breakpoint or for a matching media query                                     |             |
 | shouldDisableDate    | [DisabledDateFunction](#code-ts-disabled-date-function-code)    | Disabled date                                                                                                    |             |
 | showHeader           | boolean `(true)`                                                | Whether to display the formatted date range at the header of the calendar                                        | ![][5.52.0] |
 | showMeridiem         | boolean                                                         | Display hours in 12 format                                                                                       |             |

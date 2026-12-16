@@ -181,3 +181,20 @@ export const ProgressCircle: React.FC = () => (
     />
   </svg>
 );
+
+export const EmptyState: React.FC = () => (
+  <svg
+    width="80"
+    height="80"
+    viewBox="0 0 80 80"
+    fill="none"
+    stroke="var(--rs-thumbnail-color-primary)"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 34l7-15h24l7 15v12H21z" fill="var(--rs-thumbnail-bg-secondary)" strokeWidth="2" />
+    <path d="M21 34h12a7 7 0 0014 0h12M18 54h44" strokeWidth="2" />
+    <path d="M32 63h16" strokeWidth="5" />
+  </svg>
+);

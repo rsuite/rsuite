@@ -54,6 +54,17 @@
         "isRequired": false,
         "description": "Providing a `href` will render an `a` element"
       },
+      "autoLoading": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Show loading feedback until the promise returned by onClick settles",
+        "defaultValue": "false"
+      },
+      "onClickError": {
+        "type": "(error: unknown, event) => void",
+        "isRequired": false,
+        "description": "Handle a thrown error or rejected promise with autoLoading"
+      },
       "loading": {
         "type": "boolean",
         "isRequired": false,

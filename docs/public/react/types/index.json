@@ -20,6 +20,8 @@
     "check-tree",
     "check-tree-picker",
     "checkbox",
+    "color-picker",
+    "command-palette",
     "custom-provider",
     "date-input",
     "date-picker",
@@ -28,6 +30,7 @@
     "divider",
     "drawer",
     "dropdown",
+    "empty-state",
     "form",
     "frame",
     "grid",
@@ -67,6 +70,7 @@
     "select-picker",
     "sidenav",
     "slider",
+    "splitter",
     "stack",
     "stat",
     "steps",
@@ -89,8 +93,11 @@
     "whisper"
   ],
   "hooks": [
+    "use-async-search",
     "use-breakpoint-value",
+    "use-clipboard",
     "use-dialog",
+    "use-locale-search",
     "use-media-query",
     "use-toaster"
   ]

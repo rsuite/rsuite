@@ -101,6 +101,11 @@
         "description": "The placement of Drawer",
         "defaultValue": "right"
       },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce motion; omitted uses the provider or system preference"
+      },
       "size": {
         "type": "'xs' | 'sm' | 'md' | lg' | 'full' | number | string",
         "isRequired": false,

@@ -56,6 +56,11 @@
         "isRequired": false,
         "description": "Callback fired as the component begins to transition out"
       },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce motion; omitted uses the provider or system preference"
+      },
       "timeout": {
         "type": "number",
         "isRequired": false,
@@ -150,6 +155,11 @@
         "isRequired": false,
         "description": "HTML role"
       },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce motion; omitted uses the provider or system preference"
+      },
       "timeout": {
         "type": "number",
         "isRequired": false,
@@ -225,6 +235,11 @@
         "isRequired": false,
         "description": "Callback fired as the component begins to transition out"
       },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce motion; omitted uses the provider or system preference"
+      },
       "timeout": {
         "type": "number",
         "isRequired": false,
@@ -299,6 +314,11 @@
         "type": "(node?: null, Element, Text) => void",
         "isRequired": false,
         "description": "Callback fired as the component begins to transition out"
+      },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce motion; omitted uses the provider or system preference"
       },
       "timeout": {
         "type": "number",
@@ -380,6 +400,11 @@
         "type": "(node?: null, Element, Text) => void",
         "isRequired": false,
         "description": "Callback fired as the component begins to transition out"
+      },
+      "reduceMotion": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Reduce motion; omitted uses the provider or system preference"
       },
       "timeout": {
         "type": "number",

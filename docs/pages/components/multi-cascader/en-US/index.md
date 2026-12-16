@@ -60,6 +60,8 @@ The `MultiCascader` component is used to select multiple values from cascading o
 
 On extra-small screens, the popup is displayed as a full-width Drawer by default. Set `responsive={false}` to keep a positioned popup, such as when the picker is already inside a Modal or Drawer.
 
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
+
 <!--{include:<example-responsive>}-->
 
 ## Accessibility
@@ -101,6 +103,8 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | data \*               | [Option][item][]                                                                          | The data of component                                                           |
 | defaultOpen           | boolean                                                                                   | Whether the component is open by default                                        |
 | defaultValue          | string[]                                                                                  | Default values of the selected items                                            |
+| form                  | string                                                                                    | ID of the native form that receives the selected value                          |
+| name                  | string                                                                                    | Field name used when submitting the native form                                 |
 | disabled              | boolean                                                                                   | Whether to disable the component                                                |
 | disabledItemValues    | string[]                                                                                  | Values of disabled items                                                        |
 | height                | number `(320)`                                                                            | The height of Dropdown                                                          |
@@ -131,7 +135,7 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | renderExtraFooter     | () => ReactNode                                                                           | Custom render extra footer                                                      |
 | renderTreeNode        | (node: ReactNode, item: [Option][item]) => ReactNode                                      | Custom render tree node                                                         |
 | renderValue           | (value: string, selectedItems: [Option][item][], selectedElement: ReactNode) => ReactNode | Custom render selected items                                                    |
-| responsive            | boolean `(true)`                                                                          | Whether to display the popup as a full-width Drawer on extra-small screens      |
+| responsive            | boolean \| string `(true)`                                                                | Use a Drawer on small screens, at a breakpoint or for a matching media query    |
 | searchable            | boolean `(true)`                                                                          | Whether can be searched                                                         |
 | size                  | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                                     | A picker can have different sizes                                               |
 | toggleAs              | ElementType `('a')`                                                                       | You can use a custom element for this component                                 |

@@ -161,3 +161,21 @@ export const Stack: React.FC = () => (
     <rect x="20" y="50" width="40" height="10" rx="2" fill="var(--rs-thumbnail-color-primary)" opacity="0.3" />
   </svg>
 );
+
+export const Splitter: React.FC = () => (
+  <svg
+    width="80"
+    height="80"
+    viewBox="0 0 80 80"
+    fill="none"
+    stroke="var(--rs-thumbnail-color-primary)"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="8" y="14" width="23" height="52" rx="4" fill="var(--rs-thumbnail-bg-secondary)" />
+    <rect x="39" y="14" width="33" height="52" rx="4" fill="var(--rs-thumbnail-bg-secondary)" />
+    <path d="M35 13v54" strokeWidth="2" />
+    <path d="M23 36l-4 4 4 4m-4-4h9m19-4 4 4-4 4m4-4h-9" strokeWidth="2" />
+  </svg>
+);

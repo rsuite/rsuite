@@ -14,6 +14,8 @@ Commonly used operating buttons。
 
 <!--{include:`basic.md`}-->
 
+Primary buttons choose a contrasting foreground color in supported browsers. For gradients or translucent backgrounds, set `--rs-btn-primary-text` to a readable color.
+
 ### Appearance
 
 `appearance` property sets the button style, options includes: `default`, `primary`, `link`, `subtle`, `ghost`.
@@ -68,6 +70,12 @@ The Button is `toggleable`, allowing you to switch its state between active and 
 
 <!--{include:`loading.md`}-->
 
+### Automatic loading
+
+Return a promise from `onClick`. While it is pending, `autoLoading` shows progress and prevents repeated clicks. Use `type="button"` inside a form when the handler owns submission. An explicit `loading={true}` keeps the button busy after the promise settles.
+
+<!--{include:`auto-loading.md`}-->
+
 ## Accessibility
 
 ### ARIA Properties
@@ -94,6 +102,8 @@ The Button is `toggleable`, allowing you to switch its state between active and 
 | disabled    | boolean                                              | A button can show it is currently unable to be interacted with         |            |
 | endIcon     | ReactNode                                            | Display an icon after buttont text                                     |            |
 | href        | string                                               | Providing a `href` will render an `a` element                          |            |
+| autoLoading | boolean `(false)`                                    | Show loading feedback until the promise returned by onClick settles    | ![][6.3.0] |
+| onClickError | (error: unknown, event) => void                      | Handle a thrown error or rejected promise with autoLoading             | ![][6.3.0] |
 | loading     | boolean                                              | A button can show a loading indicator                                  |            |
 | onToggle    | (active: boolean, event: MouseEvent) => void         | Callback when the button is toggled between active and inactive states | ![][6.0.0] |
 | size        | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                | A button can have different sizes                                      |            |

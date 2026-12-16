@@ -74,6 +74,8 @@ Icon button renders an icon within in a button.
 | disabled    | boolean                                              | A button can show it is currently unable to be interacted with         |            |
 | href        | string                                               | Providing a `href` will render an `a` element                          |            |
 | icon        | Element&lt;typeof Icon&gt;                           | Set the icon of button                                                 |            |
+| autoLoading | boolean `(false)`                                    | Show loading feedback until the promise returned by onClick settles    | ![][6.3.0] |
+| onClickError | (error: unknown, event) => void                      | Handle a thrown error or rejected promise with autoLoading             | ![][6.3.0] |
 | loading     | boolean                                              | A button can show a loading indicator                                  |            |
 | onToggle    | (active: boolean, event: MouseEvent) => void         | Callback when the button is toggled between active and inactive states | ![][6.0.0] |
 | placement   | 'left' \| 'right' \| 'start' \| 'end' `('start')`    | The placement of icon                                                  |            |

@@ -124,6 +124,8 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 
 在超小屏幕上，弹出层默认显示为全宽 Drawer。当选择器已经位于 Modal 或 Drawer 中时，可设置 `responsive={false}` 保持定位浮层，避免嵌套遮罩。
 
+可通过 `responsive="mdDown"` 或 `responsive="(max-width: 1279px)"` 指定何时切换为抽屉。媒体查询匹配状态变化时，已打开的浮层也会随之调整。
+
 <!--{include:<example-responsive>}-->
 
 ## 可访问性
@@ -186,6 +188,7 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 | onOpen               | () => void                                                      | 打开回调函数                                                                 |             |
 | onSelect             | (data:Date) => void                                             | 选择日期的回调函数                                                           |             |
 | onShortcutClick      | (shortcut: Range, event) => void                                | 点击快捷项的回调函数                                                         |             |
+| openOnInputClick     | boolean `(true)`                                                | 设为 false 时，点击输入框仅编辑，使用独立按钮打开浮层                                           | ![][6.3.0]  |
 | open                 | boolean                                                         | 打开 (受控)                                                                  |             |
 | placeholder          | string                                                          | 没有值时候默认显示内容                                                       |             |
 | placement            | [Placement](#code-ts-placement-code) `('bottomStart')`          | 显示位置                                                                     |             |
@@ -194,7 +197,7 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 | renderCell           | (date: Date) => ReactNode                                       | 自定义渲染日历面板上的日期单元格                                             | ![][5.77.0] |
 | renderTitle          | (date: Date, calendarKey: 'start' \| 'end') => ReactNode                                       | 自定义渲染日历面板上的月份标题                                               |             |
 | renderValue          | (date: [Date, Date], format: string) => string                  | 自定义渲染值                                                                 |             |
-| responsive           | boolean `(true)`                                                | 是否在超小屏幕上将弹出层显示为全宽 Drawer                                |             |
+| responsive           | boolean \| string `(true)`                                      | 在小屏幕、指定断点或媒体查询匹配时使用抽屉                                   |             |
 | shouldDisableDate    | [DisabledDateFunction](#code-ts-disabled-date-function-code)    | 禁用日期                                                                     |             |
 | showHeader           | boolean `(true)`                                                | 是否在日历面板的头部显示格式化的日期范围                                     | ![][5.52.0] |
 | showMeridiem         | boolean                                                         | 显示 12 小时制的时间格式                                                     |             |

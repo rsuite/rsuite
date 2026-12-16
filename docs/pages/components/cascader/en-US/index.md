@@ -54,6 +54,8 @@ This tree allows the use of the `getChildren` option and the length of the child
 
 On extra-small screens, the popup is displayed as a full-width Drawer by default. Set `responsive={false}` to keep a positioned popup, such as when the picker is already inside a Modal or Drawer.
 
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
+
 <!--{include:<example-responsive>}-->
 
 ## Accessibility
@@ -93,6 +95,8 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | container          | HTMLElement \| (() => HTMLElement)                                                | Sets the rendering container                                |
 | data \*            | [Option][item][]                                                                  | The data of component                                       |
 | defaultValue       | string                                                                            | Default values of the selected items                        |
+| form               | string                                                                            | ID of the native form that receives the selected value      |
+| name               | string                                                                            | Field name used when submitting the native form             |
 | disabled           | boolean                                                                           | Whether to disable the component                            |
 | disabledItemValues | string[]                                                                          | Values of disabled items                                    |
 | getChildren        | (item: [Option][item]) => Promise&lt;[Option][item][]&gt;                         | Asynchronously load the children of the tree node           |
@@ -124,7 +128,7 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | renderSearchItem   | (node: ReactNode, items: [Option][item][]) => ReactNode                           | Custom render function for search result items              |
 | renderTreeNode     | (node: ReactNode, item: [Option][item]) => ReactNode                              | Custom render function for tree nodes                       |
 | renderValue        | (value: string, selectedPaths: [Option][item][], selected:ReactNode) => ReactNode | Custom render function for selected items                   |
-| responsive         | boolean `(true)`                                                                  | Whether to display the popup as a full-width Drawer on extra-small screens |
+| responsive         | boolean \| string `(true)`                                                        | Use a Drawer on small screens, at a breakpoint or for a matching media query |
 | searchable         | boolean `(true)`                                                                  | Whether the component is searchable                         |
 | size               | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                             | Size of the component                                       |
 | toggleAs           | ElementType `('a')`                                                               | Custom element for the component                            |

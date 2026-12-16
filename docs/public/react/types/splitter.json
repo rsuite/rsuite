@@ -1,0 +1,81 @@
+{
+  "Splitter": {
+    "props": {
+      "orientation": {
+        "type": "'horizontal' | 'vertical'",
+        "isRequired": false,
+        "description": "Arrange panels side by side or top to bottom",
+        "defaultValue": "horizontal"
+      },
+      "defaultSizes": {
+        "type": "number[]",
+        "isRequired": false,
+        "description": "Initial percentages, equal by default"
+      },
+      "sizes": {
+        "type": "number[]",
+        "isRequired": false,
+        "description": "Controlled percentages in panel order"
+      },
+      "keyboardStep": {
+        "type": "number",
+        "isRequired": false,
+        "description": "Percentage points per arrow key press",
+        "defaultValue": "1"
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Disable all separators",
+        "defaultValue": "false"
+      },
+      "dir": {
+        "type": "'ltr' | 'rtl'",
+        "isRequired": false,
+        "description": "Override the provider’s layout direction"
+      },
+      "onResizeStart": {
+        "type": "(sizes: number[], event) => void",
+        "isRequired": false,
+        "description": "Called when resizing starts"
+      },
+      "onResize": {
+        "type": "(sizes: number[], event) => void",
+        "isRequired": false,
+        "description": "Called with the new percentages"
+      },
+      "onResizeEnd": {
+        "type": "(sizes: number[], event) => void",
+        "isRequired": false,
+        "description": "Called after a pointer gesture or keyboard step"
+      }
+    }
+  },
+  "Splitter.Panel": {
+    "props": {
+      "minSize": {
+        "type": "number",
+        "isRequired": false,
+        "description": "Smallest allowed percentage",
+        "defaultValue": "0"
+      },
+      "maxSize": {
+        "type": "number",
+        "isRequired": false,
+        "description": "Largest allowed percentage",
+        "defaultValue": "100"
+      },
+      "resizable": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Allow adjacent separators to resize this panel",
+        "defaultValue": "true"
+      },
+      "id": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Connect the panel and its separator"
+      }
+    }
+  }
+}

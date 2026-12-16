@@ -74,6 +74,8 @@ Use `onlyLeafSelectable` to control the selection of leaf nodes.
 
 On extra-small screens, the popup is displayed as a full-width Drawer by default. Set `responsive={false}` to keep a positioned popup, such as when the picker is already inside a Modal or Drawer.
 
+Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when the popup switches to a Drawer. An open popup follows changes to the query.
+
 <!--{include:<example-responsive>}-->
 
 ## Accessibility
@@ -129,6 +131,8 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | defaultExpandItemValues | string[]                                                                                      | Set the value of the default expanded node                 |            |
 | defaultOpen             | boolean                                                                                       | Default open                                               |            |
 | defaultValue            | string                                                                                        | Default selected value                                     |            |
+| form                    | string                                                                                        | ID of the native form that receives the selected value     | ![][6.3.0] |
+| name                    | string                                                                                        | Field name used when submitting the native form            | ![][6.3.0] |
 | disabled                | boolean                                                                                       | Whether to disable the component                           |            |
 | disabledItemValues      | string[]                                                                                      | Set the value of the disabled node                         |            |
 | expandItemValues        | string[]                                                                                      | Set the value of the expanded node (controlled)            |            |
@@ -161,7 +165,7 @@ On extra-small screens, the popup is displayed as a full-width Drawer by default
 | renderTreeIcon          | (node: [TreeNode][node], expanded: boolean) => ReactNode                                      | Custom render tree node icon                               |            |
 | renderTreeNode          | (node: [TreeNode][node]) => ReactNode                                                         | Custom render tree node                                    |            |
 | renderValue             | (value: string, node:[TreeNode][node], selected:ReactNode) => ReactNode                       | Custom render selected value                               |            |
-| responsive              | boolean `(true)`                                                                              | Whether to display the popup as a full-width Drawer on extra-small screens |            |
+| responsive              | boolean \| string `(true)`                                                                    | Use a Drawer on small screens, at a breakpoint or for a matching media query |            |
 | searchable              | boolean `(true)`                                                                              | Whether to show the search box                             |            |
 | searchBy                | (keyword: string, label: ReactNode, node: [TreeNode][node]) => boolean                        | Custom search method                                       |            |
 | showIndentLine          | boolean                                                                                       | Whether to show the indent line                            |            |
