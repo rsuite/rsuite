@@ -21,6 +21,11 @@
         "isRequired": false,
         "description": "Whether the component is disabled"
       },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "ID of the form that submits the value"
+      },
       "indicator": {
         "type": "'pill' | 'underline' (`'pill'`)",
         "isRequired": false,
