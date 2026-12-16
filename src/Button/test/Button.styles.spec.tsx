@@ -8,7 +8,7 @@ import { rgba } from '../../../test/browser/contrast';
 
 import '../styles/index.scss';
 
-const { H500, H700, H900 } = getDefaultPalette();
+const { H700, H900 } = getDefaultPalette();
 
 describe('Button styles', () => {
   it('Default button should render the correct styles', () => {
@@ -21,8 +21,8 @@ describe('Button styles', () => {
   it('Primary button should render the correct styles', () => {
     render(<Button appearance="primary">Title</Button>);
 
-    expect(screen.getByRole('button')).to.have.style('background-color', H500);
-    expect(rgba(getComputedStyle(screen.getByRole('button')).color)).toEqual([0, 0, 0, 1]);
+    expect(screen.getByRole('button')).to.have.style('background-color', H700);
+    expect(rgba(getComputedStyle(screen.getByRole('button')).color)).toEqual([255, 255, 255, 1]);
   });
 
   it('Link button should render the correct font color', () => {
@@ -131,8 +131,8 @@ describe('Button styles', () => {
         Title
       </Button>
     );
-    expect(screen.getByRole('button')).to.have.style('background-color', H700);
-    expect(rgba(getComputedStyle(screen.getByRole('button')).color)).toEqual([0, 0, 0, 1]);
+    expect(screen.getByRole('button')).to.have.style('background-color', H900);
+    expect(rgba(getComputedStyle(screen.getByRole('button')).color)).toEqual([255, 255, 255, 1]);
   });
 
   it('Link button should render the correct font color when set active', () => {

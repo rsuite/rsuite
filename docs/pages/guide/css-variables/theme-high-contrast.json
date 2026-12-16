@@ -586,7 +586,7 @@
     "theme": "high-contrast"
   },
   {
-    "name": "--rs-btn-primary-text",
+    "name": "--rs-btn-primary-text-fallback",
     "value": "var(--rs-gray-900)",
     "type": "btn",
     "category": "components",

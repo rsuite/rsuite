@@ -67,9 +67,13 @@ describe.each(['light', 'dark', 'high-contrast'] as const)(
           expect(contrast(rotor, surface)).toBeGreaterThanOrEqual(3);
           expect(rgba(getComputedStyle(button).color)[3]).toBe(0);
         } else {
-          expect(contrast(rgba(getComputedStyle(button).color), surface)).toBeGreaterThanOrEqual(
-            4.5
-          );
+          const foreground = rgba(getComputedStyle(button).color);
+          expect(contrast(foreground, surface)).toBeGreaterThanOrEqual(4.5);
+          if (!color) {
+            expect(foreground).toEqual(
+              theme === 'high-contrast' ? [0, 0, 0, 1] : [255, 255, 255, 1]
+            );
+          }
           const glyph = button.querySelector('[data-glyph]');
           if (glyph)
             expect(

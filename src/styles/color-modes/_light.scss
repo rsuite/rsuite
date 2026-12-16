@@ -110,12 +110,12 @@
   --rs-btn-default-active-text: var(--rs-gray-900);
   --rs-btn-default-disabled-bg: var(--rs-gray-50);
   --rs-btn-default-disabled-text: var(--rs-gray-600);
-  --rs-btn-primary-bg: var(--rs-primary-500);
+  --rs-btn-primary-bg: var(--rs-primary-700);
   --rs-btn-primary-text: initial;
   --rs-btn-primary-text-fallback: var(--rs-gray-0);
-  --rs-btn-primary-border-color: var(--rs-primary-600);
-  --rs-btn-primary-hover-bg: var(--rs-primary-600);
-  --rs-btn-primary-active-bg: var(--rs-primary-700);
+  --rs-btn-primary-border-color: var(--rs-primary-800);
+  --rs-btn-primary-hover-bg: var(--rs-primary-800);
+  --rs-btn-primary-active-bg: var(--rs-primary-900);
   --rs-btn-subtle-text: var(--rs-gray-800);
   --rs-btn-subtle-hover-bg: var(--rs-gray-200);
   --rs-btn-subtle-hover-text: var(--rs-gray-800);
@@ -136,9 +136,9 @@
   --rs-iconbtn-addon: var(--rs-gray-100);
   --rs-iconbtn-activated-addon: var(--rs-gray-300);
   --rs-iconbtn-pressed-addon: var(--rs-gray-400);
-  --rs-iconbtn-primary-addon: var(--rs-primary-600);
-  --rs-iconbtn-primary-activated-addon: var(--rs-primary-700);
-  --rs-iconbtn-primary-pressed-addon: var(--rs-primary-800);
+  --rs-iconbtn-primary-addon: var(--rs-primary-800);
+  --rs-iconbtn-primary-activated-addon: var(--rs-primary-900);
+  --rs-iconbtn-primary-pressed-addon: var(--rs-primary-900);
 
   // Divider
   --rs-divider-border: var(--rs-gray-200);

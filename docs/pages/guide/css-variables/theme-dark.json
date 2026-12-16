@@ -548,13 +548,13 @@
   },
   {
     "name": "--rs-btn-primary-bg",
-    "value": "var(--rs-primary-700)",
+    "value": "var(--rs-primary-900)",
     "type": "btn",
     "category": "components",
     "theme": "dark"
   },
   {
-    "name": "--rs-btn-primary-text",
+    "name": "--rs-btn-primary-text-fallback",
     "value": "var(--rs-gray-0)",
     "type": "btn",
     "category": "components",
@@ -569,14 +569,14 @@
   },
   {
     "name": "--rs-btn-primary-hover-bg",
-    "value": "var(--rs-primary-600)",
+    "value": "color-mix(in srgb, var(--rs-primary-800) 40%, var(--rs-primary-900))",
     "type": "btn",
     "category": "components",
     "theme": "dark"
   },
   {
     "name": "--rs-btn-primary-active-bg",
-    "value": "var(--rs-primary-400)",
+    "value": "color-mix(\n      in srgb,\n      var(--rs-primary-800) 75%,\n      var(--rs-primary-900)\n    )",
     "type": "btn",
     "category": "components",
     "theme": "dark"
@@ -709,21 +709,21 @@
   },
   {
     "name": "--rs-iconbtn-primary-addon",
-    "value": "var(--rs-primary-600)",
+    "value": "color-mix(in srgb, var(--rs-primary-900) 85%, black)",
     "type": "iconbtn",
     "category": "components",
     "theme": "dark"
   },
   {
     "name": "--rs-iconbtn-primary-activated-addon",
-    "value": "var(--rs-primary-500)",
+    "value": "var(--rs-primary-900)",
     "type": "iconbtn",
     "category": "components",
     "theme": "dark"
   },
   {
     "name": "--rs-iconbtn-primary-pressed-addon",
-    "value": "var(--rs-primary-400)",
+    "value": "var(--rs-btn-primary-hover-bg)",
     "type": "iconbtn",
     "category": "components",
     "theme": "dark"

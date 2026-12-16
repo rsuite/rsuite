@@ -40,18 +40,8 @@ describe.each(['light', 'dark', 'high-contrast'] as const)(
                 <span style={{ color: 'red' }}>Action</span>
               </Button>
             )}
-            <span
-              data-testid="ring"
-              style={{
-                color: appearance === 'primary' ? 'rgba(0, 0, 0, 0.3)' : 'var(--rs-loader-ring)'
-              }}
-            />
-            <span
-              data-testid="rotor"
-              style={{
-                color: appearance === 'primary' ? '#000' : 'var(--rs-loader-rotor)'
-              }}
-            />
+            <span data-testid="ring" style={{ color: 'var(--rs-loader-ring)' }} />
+            <span data-testid="rotor" style={{ color: 'var(--rs-loader-rotor)' }} />
           </CustomProvider>
         );
         const button = screen.getByRole('button', { name: 'Action' });
@@ -61,14 +51,15 @@ describe.each(['light', 'dark', 'high-contrast'] as const)(
           expect(style.width).toBe(size === 'xs' ? '16px' : '18px');
           expect(style.height).toBe(size === 'xs' ? '16px' : '18px');
         }
+        const primary = theme === 'high-contrast' ? [0, 0, 0] : [255, 255, 255];
         expect(rgba(getComputedStyle(spinner, '::before').borderTopColor)).toEqual(
           appearance === 'primary'
-            ? [0, 0, 0, 0.3]
+            ? [...primary, 0.3]
             : rgba(getComputedStyle(screen.getByTestId('ring')).color)
         );
         expect(rgba(getComputedStyle(spinner, '::after').borderTopColor)).toEqual(
           appearance === 'primary'
-            ? [0, 0, 0, 1]
+            ? [...primary, 1]
             : rgba(getComputedStyle(screen.getByTestId('rotor')).color)
         );
         expect(button).toHaveAttribute('aria-busy', 'true');

@@ -20,7 +20,7 @@ Automatic loading prevents duplicate activation of this button. It is not a serv
 
 # Primary foreground colors
 
-Primary buttons select black or white text from their current opaque background, including hover and pressed states. `IconButton` selects its segmented icon's foreground from the icon segment's background. Loading indicators use the button's foreground without revealing the hidden label. These styles require relative CSS colors and `sign()`; older browsers retain the theme's fixed foreground.
+Default blue primary buttons use white text in light and dark themes. Primary buttons prefer white text when it reaches a contrast ratio of 4.5:1 against the current opaque background and use black on lighter backgrounds. This applies to hover and pressed states too. `IconButton` selects its segmented icon's foreground from the icon segment's background. Loading indicators use the button's foreground without revealing the hidden label. These styles require relative CSS colors and `sign()`; older browsers retain the theme's fixed foreground.
 
 Set `--rs-btn-primary-bg`, `--rs-btn-primary-hover-bg` and `--rs-btn-primary-active-bg` to customize backgrounds. The foreground updates when these tokens or palette colors change, without rendering React again. Color transitions animate the background and derive the foreground at each frame, rather than fading black text through gray into white.
 
