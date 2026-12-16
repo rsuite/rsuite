@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '../../internals/Box/styles/index';
 @use '../../styles/colors/colors-base' as c;
 @use '../../styles/mixins/utilities' as utils;
@@ -190,12 +191,23 @@
   }
 }
 
+// Use shades that support white text in both themes. The brightest palettes
+// need a deeper gold and a redder orange to keep them visually distinct.
+$primary-shades: (
+  'red': 700,
+  'orange': 900,
+  'yellow': 900,
+  'green': 900,
+  'cyan': 900,
+  'blue': 700,
+  'violet': 500
+);
+
 // Spectrum buttons
 @each $color in c.$spectrum {
   // 将颜色名称作为字符串处理
   $color-str: '#{$color}';
   $C200: var(--rs-#{$color-str}-200);
-  $C300: var(--rs-#{$color-str}-300);
   $C400: var(--rs-#{$color-str}-400);
   $C500: var(--rs-#{$color-str}-500);
   $C600: var(--rs-#{$color-str}-600);
@@ -204,9 +216,7 @@
   $C900: var(--rs-#{$color-str}-900);
 
   .rs-btn[data-color='#{$color-str}'] {
-    --rs-btn-primary-bg: #{$C500};
-    --rs-btn-primary-hover-bg: #{$C700};
-    --rs-btn-primary-active-bg: #{$C800};
+    --rs-btn-primary-bg: var(--rs-#{$color-str}-#{map.get($primary-shades, $color-str)});
     --rs-btn-primary-border-color: #{$C700};
     --rs-btn-subtle-hover-bg: #{$C500};
     --rs-btn-subtle-hover-text: var(--rs-body-200);
@@ -221,14 +231,20 @@
     --rs-btn-link-text: #{$C700};
     --rs-btn-link-hover-text: #{$C800};
     --rs-btn-link-active-text: #{$C900};
-    --rs-iconbtn-primary-addon: #{$C600};
-    --rs-iconbtn-primary-activated-addon: #{$C800};
-    --rs-iconbtn-primary-pressed-addon: #{$C900};
+
+    @supports not (color: color-mix(in srgb, black, white)) {
+      --rs-btn-primary-hover-bg: #{$C800};
+      --rs-btn-primary-active-bg: #{$C900};
+      --rs-iconbtn-primary-addon: #{$C800};
+      --rs-iconbtn-primary-activated-addon: #{$C900};
+      --rs-iconbtn-primary-pressed-addon: #{$C900};
+    }
 
     @include color-modes.dark-mode {
-      --rs-btn-primary-bg: #{$C700};
-      --rs-btn-primary-hover-bg: #{$C500};
-      --rs-btn-primary-active-bg: #{$C400};
+      @if $color-str == 'blue' {
+        --rs-btn-primary-bg: #{$C800};
+      }
+
       --rs-btn-primary-border-color: #{$C800};
       --rs-btn-subtle-hover-bg: #{$C600};
       --rs-btn-subtle-hover-text: #fff;
@@ -243,12 +259,12 @@
       --rs-btn-link-text: #{$C500};
       --rs-btn-link-hover-text: #{$C400};
       --rs-btn-link-active-text: #{$C200};
-      --rs-iconbtn-primary-addon: #{$C600};
-      --rs-iconbtn-primary-activated-addon: #{$C400};
-      --rs-iconbtn-primary-pressed-addon: #{$C300};
     }
 
     @include color-modes.high-contrast-mode {
+      --rs-iconbtn-primary-addon: #{$C600};
+      --rs-iconbtn-primary-activated-addon: #{$C800};
+      --rs-iconbtn-primary-pressed-addon: #{$C900};
       --rs-btn-primary-bg: #{$C700};
       --rs-btn-primary-hover-bg: #{$C600};
       --rs-btn-primary-active-bg: #{$C400};
@@ -266,6 +282,24 @@
       --rs-btn-link-hover-text: #{$C400};
       --rs-btn-link-active-text: #{$C200};
     }
+  }
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  .rs-btn[data-color] {
+    --rs-btn-primary-hover-bg: color-mix(in srgb, var(--rs-btn-primary-bg) 88%, black);
+    --rs-btn-primary-active-bg: color-mix(in srgb, var(--rs-btn-primary-bg) 76%, black);
+    --rs-iconbtn-primary-addon: var(--rs-btn-primary-hover-bg);
+    --rs-iconbtn-primary-activated-addon: var(--rs-btn-primary-active-bg);
+    --rs-iconbtn-primary-pressed-addon: color-mix(in srgb, var(--rs-btn-primary-bg) 65%, black);
+  }
+
+  .rs-btn[data-color='orange'] {
+    --rs-btn-primary-bg: color-mix(in srgb, var(--rs-orange-500) 45%, var(--rs-red-900));
+  }
+
+  .rs-btn[data-color='yellow'] {
+    --rs-btn-primary-bg: color-mix(in srgb, var(--rs-yellow-900) 95%, black);
   }
 }
 

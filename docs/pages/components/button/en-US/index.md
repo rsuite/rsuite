@@ -14,7 +14,7 @@ Commonly used operating buttons。
 
 <!--{include:`basic.md`}-->
 
-The default primary button uses white text on blue in light and dark themes. In supported browsers, the text switches to black when white would have less than 4.5:1 contrast against the background. For gradients or translucent backgrounds, set `--rs-btn-primary-text` to a readable color.
+In light and dark themes, primary buttons use white text on the default blue and all seven preset colors. In supported browsers, the text switches to black when white would have less than 4.5:1 contrast against the background. For gradients or translucent backgrounds, set `--rs-btn-primary-text` to a readable color.
 
 ### Appearance
 

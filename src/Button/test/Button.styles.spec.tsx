@@ -68,8 +68,8 @@ describe('Button styles', () => {
         </Button>
       );
 
-      expect(screen.getByRole('button')).to.have.style('background-color', toRGB('#f44336'));
-      expect(rgba(getComputedStyle(screen.getByRole('button')).color)).toEqual([0, 0, 0, 1]);
+      expect(screen.getByRole('button')).to.have.style('background-color', toRGB('#d62915'));
+      expect(rgba(getComputedStyle(screen.getByRole('button')).color)).toEqual([255, 255, 255, 1]);
     });
 
     it('Subtle button should render the correct styles', () => {

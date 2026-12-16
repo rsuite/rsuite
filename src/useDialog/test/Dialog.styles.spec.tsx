@@ -8,12 +8,12 @@ import '../styles/index.scss';
 
 const palette = {
   light: {
-    primary: 'rgb(52, 152, 255)',
-    severity: 'rgb(244, 67, 54)',
+    primary: 'rgb(22, 117, 224)',
+    severity: 'rgb(214, 41, 21)',
     error: 'rgb(244, 67, 54)'
   },
   dark: {
-    primary: 'rgb(22, 157, 224)',
+    primary: 'rgb(0, 97, 153)',
     severity: 'rgb(209, 47, 29)',
     error: 'rgb(240, 79, 67)'
   },

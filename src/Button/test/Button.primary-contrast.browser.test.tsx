@@ -33,7 +33,10 @@ describe('Primary button contrast during native pointer interaction', () => {
           if (value.spinnerContrast !== null) {
             expect(value.spinnerContrast).toBeGreaterThanOrEqual(3);
             expect(value.foreground[3]).toBe(0);
-          } else expect(value.textContrast).toBeGreaterThanOrEqual(4.5);
+          } else {
+            expect(value.textContrast).toBeGreaterThanOrEqual(4.5);
+            if (theme !== 'high-contrast') expect(value.foreground).toEqual([255, 255, 255, 1]);
+          }
           if (value.glyphContrast !== null) expect(value.glyphContrast).toBeGreaterThanOrEqual(3);
         };
         for (let index = 0; index < 8; index++) {

@@ -65,20 +65,22 @@ describe.each(['light', 'dark', 'high-contrast'] as const)(
           const spinner = button.querySelector('.rs-btn-spin')!;
           const rotor = rgba(getComputedStyle(spinner, '::after').borderTopColor);
           expect(contrast(rotor, surface)).toBeGreaterThanOrEqual(3);
+          if (theme !== 'high-contrast') expect(rotor).toEqual([255, 255, 255, 1]);
           expect(rgba(getComputedStyle(button).color)[3]).toBe(0);
         } else {
           const foreground = rgba(getComputedStyle(button).color);
           expect(contrast(foreground, surface)).toBeGreaterThanOrEqual(4.5);
-          if (!color) {
+          if (!color || theme !== 'high-contrast') {
             expect(foreground).toEqual(
               theme === 'high-contrast' ? [0, 0, 0, 1] : [255, 255, 255, 1]
             );
           }
           const glyph = button.querySelector('[data-glyph]');
-          if (glyph)
-            expect(
-              contrast(rgba(getComputedStyle(glyph).color), background(glyph))
-            ).toBeGreaterThanOrEqual(3);
+          if (glyph) {
+            const iconColor = rgba(getComputedStyle(glyph).color);
+            expect(contrast(iconColor, background(glyph))).toBeGreaterThanOrEqual(3);
+            if (theme !== 'high-contrast') expect(iconColor).toEqual([255, 255, 255, 1]);
+          }
         }
       }
     });
