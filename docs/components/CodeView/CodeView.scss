@@ -34,6 +34,17 @@
   background-color: var(--rs-bg-well);
   color: var(--rs-text-primary);
 
+  // In the dark themes the well and the page share the same background.
+  .rs-theme-dark &,
+  .rs-theme-high-contrast & {
+    background-color: var(--rs-bg-card);
+    border: 1px solid var(--rs-border-secondary);
+  }
+
+  .rs-theme-high-contrast & {
+    border-color: var(--rs-border-primary);
+  }
+
   // Static examples and Markdown share one surface before and after highlighting.
   pre {
     margin: 0;

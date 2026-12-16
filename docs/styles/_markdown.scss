@@ -232,13 +232,6 @@ code:not(.rcv-highlight) {
     padding-inline-start: 2.5rem;
   }
 
-  // Code blocks within steps
-  pre {
-    margin-top: 1rem;
-    margin-bottom: 1.5rem;
-    border-radius: 6px;
-  }
-
   // Dark theme styles
   .rs-theme-dark &,
   .rs-theme-high-contrast & {
