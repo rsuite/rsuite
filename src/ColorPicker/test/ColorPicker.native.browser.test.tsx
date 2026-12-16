@@ -133,6 +133,34 @@ describe('ColorPicker native browser interaction', () => {
     }
   );
 
+  it.each(['', 'rtl', 'mobile'])(
+    'aligns the editor and fits long color values (%s)',
+    async mode => {
+      const { page, errors } = await open(mode);
+      try {
+        await page.getByRole('combobox', { name: 'Brand', exact: true }).click();
+        const format = page.getByRole('combobox', { name: 'Format' });
+        const input = page.getByRole('textbox', { name: 'Color value' });
+        const popup = page.locator('.rs-color-picker-popup');
+        await input.waitFor();
+        const selectBounds = (await format.boundingBox())!;
+        const inputBounds = (await input.boundingBox())!;
+        expect(selectBounds.y).toBeCloseTo(inputBounds.y, 0);
+        expect(selectBounds.height).toEqual(inputBounds.height);
+
+        await input.fill('#1675e080');
+        await input.press('Enter');
+        await format.selectOption('hsl');
+        expect(await input.inputValue()).toMatch(/^hsla\(/);
+        expect(await input.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+        expect(await popup.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    }
+  );
+
   it('commits text with Enter without submitting the form and recovers from invalid input', async () => {
     const { page, errors } = await open();
     try {
@@ -167,6 +195,8 @@ describe('ColorPicker native browser interaction', () => {
         const doneBounds = (await dialog
           .getByRole('button', { name: 'Done', exact: true })
           .boundingBox())!;
+        const body = (await dialog.locator('.rs-color-picker-body').boundingBox())!;
+        expect(body.y + body.height).toBeLessThanOrEqual(doneBounds.y);
         expect(doneBounds.y + doneBounds.height).toBeLessThanOrEqual(page.viewportSize()!.height);
         await dialog.getByRole('button', { name: 'Success', exact: true }).click();
         expect(await value(page)).toEqual(['#00ff00']);
