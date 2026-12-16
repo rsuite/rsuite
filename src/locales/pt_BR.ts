@@ -55,10 +55,10 @@ export default {
     loading: 'Carregando...',
     emptyMessage: 'Nenhum dado encontrado',
     remove: 'Remover',
-    clear: 'Claro'
+    clear: 'Limpar'
   },
   Plaintext: {
-    unfilled: 'sin llenar',
+    unfilled: 'Não preenchido',
     notSelected: 'Não selecionado',
     notUploaded: 'Não carregado'
   },
@@ -70,7 +70,7 @@ export default {
     last: 'Último',
     limit: '{0} / página',
     total: 'Total: {0}',
-    skip: 'Ir{0}'
+    skip: 'Ir para{0}'
   },
   DateTimeFormats,
   Calendar,
@@ -92,7 +92,7 @@ export default {
     removeFile: 'Remover arquivo'
   },
   CloseButton: {
-    closeLabel: 'Apagar'
+    closeLabel: 'Fechar'
   },
   Breadcrumb: {
     expandText: 'Mostrar caminho'
