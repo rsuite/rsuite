@@ -18,7 +18,7 @@
   }
 
   .submenu-close {
-    :global(.rs-nav) {
+    :global(#sidebar-drawer .rs-nav) {
       display: none;
     }
   }

@@ -70,7 +70,7 @@ const LiveExample = (props: LiveExampleProps) => {
     sandboxDependencies,
     ...rest
   } = props;
-  const { locales } = useApp();
+  const { locales, theme } = useApp();
   const [showEditor, setShowEditor] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
 
@@ -250,7 +250,12 @@ const LiveExample = (props: LiveExampleProps) => {
       {showEditor && (
         <>
           <div className="rcv-editor" dir="ltr">
-            <CodeEditor code={sourceCode} onChange={updateCode} language="jsx" theme="dark" />
+            <CodeEditor
+              code={sourceCode}
+              onChange={updateCode}
+              language="jsx"
+              theme={theme?.[0] === 'light' ? 'light' : 'dark'}
+            />
             <CopyCodeButton aria-label="Copy code" code={sourceCode} />
           </div>
           <AdCarbonInline />
