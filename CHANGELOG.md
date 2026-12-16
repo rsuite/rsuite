@@ -1,3 +1,22 @@
+## [6.3.1](https://github.com/rsuite/rsuite/compare/v6.3.0...v6.3.1) (2026-12-16)
+
+RSuite 6.3.1 restores white labels on primary buttons and makes it easier to switch color formats without losing your place in the editor.
+
+### Bug fixes
+
+- **[Button and IconButton](https://rsuitejs.com/components/button/)** — Loading spinners keep rotating after CSS optimization and still respect reduced motion preferences. ([40a79b5](https://github.com/rsuite/rsuite/commit/40a79b59d))
+- **[Primary button colors](https://rsuitejs.com/components/button/#colors)** — The default blue and all seven presets use white text in light and dark themes. Some backgrounds are darker to keep text contrast at or above 4.5:1. High contrast themes and custom backgrounds retain adaptive foregrounds. You can still override the text color with `--rs-btn-primary-text`. ([50173d0](https://github.com/rsuite/rsuite/commit/50173d0b8), [7222c98](https://github.com/rsuite/rsuite/commit/7222c98a7))
+- **[ColorPicker](https://rsuitejs.com/components/color-picker/)** — Choose HEX, RGB, or HSL with a click or the arrow keys. The full-width input stays in place when switching formats. Channel gradients reflect the current color, and Clear and Done stay accessible on short screens. ([34f7958](https://github.com/rsuite/rsuite/commit/34f795813), [6086bf4](https://github.com/rsuite/rsuite/commit/6086bf4c0))
+- **[SegmentedControl](https://rsuitejs.com/components/segmented-control/)** — The `form` attribute now reaches the underlying radio inputs. When a ColorPicker popup is rendered inside a form, switching formats keeps the submitted color unchanged and adds no extra field. ([3142a83](https://github.com/rsuite/rsuite/commit/3142a8318))
+
+### Documentation
+
+Code blocks use a single background in light mode and a distinct surface with a subtle border in dark mode. Import tabs remain visible when the sidebar is collapsed.
+
+### Upgrade
+
+Run `npm install rsuite@6.3.1`. If you serve RSuite styles separately, update the CSS to 6.3.1 as well.
+
 # [6.3.0](https://github.com/rsuite/rsuite/compare/v6.2.5...v6.3.0) (2026-12-16)
 
 RSuite 6.3.0 adds a command palette, resizable panels, color selection and empty states. It also improves keyboard navigation, form validation and server rendering.
