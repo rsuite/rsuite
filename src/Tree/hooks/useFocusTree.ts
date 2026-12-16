@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { KEY_VALUES } from '@/internals/constants';
 import { useEventCallback, useCustom } from '@/internals/hooks';
 import { onMenuKeyDown } from '@/internals/Picker';
+import { shallowEqual } from '@/internals/utils';
 import { useItemDataKeys, useRegisterTreeMethods } from '@/internals/Tree/TreeProvider';
 import {
   isSearching,
@@ -69,6 +70,15 @@ function useFocusTree(props: UseFocusTreeProps<TreeNode>) {
       focusNode
     };
   };
+
+  const getActiveFocusableItem = useEventCallback(() => {
+    if (isNil(focusItemValue)) return null;
+
+    const { focusableItems } = getFocusProps();
+    const isFocusable = focusableItems.some(item => shallowEqual(item[valueKey], focusItemValue));
+
+    return isFocusable ? getActiveItem(focusItemValue, flattenedNodes, valueKey) : null;
+  });
 
   const handleFocusItem = useEventCallback((key: string) => {
     const focusProps = getFocusProps();
@@ -179,7 +189,11 @@ function useFocusTree(props: UseFocusTreeProps<TreeNode>) {
   }, [onFocused, valueKey]);
 
   useEffect(() => {
-    const unregister = register?.({ focusTreeFirstNode, focusTreeActiveNode });
+    const unregister = register?.({
+      focusTreeFirstNode,
+      focusTreeActiveNode,
+      getActiveFocusableItem
+    });
 
     return () => {
       unregister?.();
@@ -194,6 +208,7 @@ function useFocusTree(props: UseFocusTreeProps<TreeNode>) {
     treeViewRef,
     focusTreeFirstNode,
     focusItemValue,
+    getActiveFocusableItem,
     treeNodesRefs,
     saveTreeNodeRef,
     setFocusItemValue,

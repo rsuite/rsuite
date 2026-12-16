@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef } from 'react';
-import isNil from 'lodash/isNil';
 import TreeViewNode from './TreeNode';
 import IndentLine from './IndentLine';
 import useTreeSearch from './hooks/useTreeSearch';
@@ -21,7 +20,7 @@ import { forwardRef, mergeRefs } from '@/internals/utils';
 import VirtualizedTreeNode, { NodeRendererProvider } from '@/internals/Tree/VirtualizedTreeNode';
 import { getPathTowardsItem, getKeyParentMap } from '@/internals/Tree/utils';
 import { useStyles, useCustom, useEventCallback } from '@/internals/hooks';
-import { isExpand, hasVisibleChildren, getActiveItem } from './utils';
+import { isExpand, hasVisibleChildren } from './utils';
 import { onMenuKeyDown } from '@/internals/Picker';
 import { TreeView as BaseTreeView } from '@/internals/Tree';
 import { useTreeContextProps } from '@/internals/Tree/TreeProvider';
@@ -223,6 +222,7 @@ const TreeView = forwardRef<'div', TreeViewInnerProps>((props, ref) => {
 
   const {
     focusItemValue,
+    getActiveFocusableItem,
     setFocusItemValue,
     onTreeKeydown,
     treeNodesRefs,
@@ -279,9 +279,7 @@ const TreeView = forwardRef<'div', TreeViewInnerProps>((props, ref) => {
   });
 
   const selectActiveItem = useEventCallback((event: React.SyntheticEvent) => {
-    if (isNil(focusItemValue)) return;
-    const activeItem = getActiveItem(focusItemValue, flattenedNodes, valueKey);
-    handleSelect(activeItem, event);
+    handleSelect(getActiveFocusableItem(), event);
   });
 
   const handleTreeKeyDown = useEventCallback((event: React.KeyboardEvent<any>) => {

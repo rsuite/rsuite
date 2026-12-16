@@ -34,7 +34,7 @@ import {
   getFormattedTree,
   isNodeUncheckable
 } from './utils';
-import { hasVisibleChildren, getActiveItem, isExpand, formatNodeRefKey } from '../Tree/utils';
+import { hasVisibleChildren, isExpand, formatNodeRefKey } from '../Tree/utils';
 import { useTreeContextProps } from '@/internals/Tree/TreeProvider';
 import type { TreeNode, TreeNodeMap } from '@/internals/Tree/types';
 import type { WithAsProps, Option, ToArray, DataProps } from '@/internals/types';
@@ -226,6 +226,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
 
   const {
     focusItemValue,
+    getActiveFocusableItem,
     setFocusItemValue,
     onTreeKeydown,
     saveTreeNodeRef,
@@ -331,12 +332,8 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
   });
 
   const selectActiveItem = (event: React.KeyboardEvent<any>) => {
-    if (isNil(focusItemValue)) return;
-    const activeItem = getActiveItem(focusItemValue, flattenedNodes, valueKey);
-    if (
-      !isNodeUncheckable(activeItem, { uncheckableItemValues, valueKey }) &&
-      activeItem !== null
-    ) {
+    const activeItem = getActiveFocusableItem();
+    if (activeItem && !isNodeUncheckable(activeItem, { uncheckableItemValues, valueKey })) {
       handleSelect(activeItem, event);
     }
   };
