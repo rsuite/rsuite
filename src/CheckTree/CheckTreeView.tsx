@@ -34,7 +34,7 @@ import {
   getFormattedTree,
   isNodeUncheckable
 } from './utils';
-import { hasVisibleChildren, getActiveItem, isExpand, formatNodeRefKey } from '../Tree/utils';
+import { hasVisibleChildren, isExpand, formatNodeRefKey } from '../Tree/utils';
 import { useTreeContextProps } from '@/internals/Tree/TreeProvider';
 import type { TreeNode, TreeNodeMap } from '@/internals/Tree/types';
 import type { WithAsProps, Option, ToArray, DataProps } from '@/internals/types';
@@ -167,7 +167,8 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
 
   const { getLocale } = useCustom();
   const { searchPlaceholder, noResultsText } = getLocale('Combobox', overrideLocale);
-  const { childrenKey, valueKey, virtualized, scrollShadow } = useTreeContextProps();
+  const { childrenKey, valueKey, virtualized, scrollShadow, expandControlled } =
+    useTreeContextProps();
   const { prefix, merge, withPrefix } = useStyles(classPrefix);
 
   const { getCheckedValues } = useTreeCheckState({
@@ -225,6 +226,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
 
   const {
     focusItemValue,
+    getActiveFocusableItem,
     setFocusItemValue,
     onTreeKeydown,
     saveTreeNodeRef,
@@ -234,6 +236,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
     filteredData,
     disabledItemValues,
     expandItemValues,
+    expandControlled,
     searchKeyword: keyword,
     flattenedNodes,
     focusNode: virtualized ? focusNode : undefined,
@@ -329,12 +332,8 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
   });
 
   const selectActiveItem = (event: React.KeyboardEvent<any>) => {
-    if (isNil(focusItemValue)) return;
-    const activeItem = getActiveItem(focusItemValue, flattenedNodes, valueKey);
-    if (
-      !isNodeUncheckable(activeItem, { uncheckableItemValues, valueKey }) &&
-      activeItem !== null
-    ) {
+    const activeItem = getActiveFocusableItem();
+    if (activeItem && !isNodeUncheckable(activeItem, { uncheckableItemValues, valueKey })) {
       handleSelect(activeItem, event);
     }
   };
@@ -349,8 +348,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
   const renderNode = (node: TreeNode, layer: number) => {
     const { visible, refKey, parent } = node;
 
-    // when searching, all nodes should be expand
-    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]));
+    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]), expandControlled);
 
     if (!visible) {
       return null;
@@ -400,7 +398,7 @@ const CheckTreeView = forwardRef<'div', CheckTreeViewInnerProps>((props, ref) =>
   const renderVirtualListNode = ({ index, style, data }: ListChildComponentProps) => {
     const node = data[index];
     const { layer, refKey, visible, hasChildren, parent } = node;
-    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]));
+    const expanded = isExpand(keyword, expandItemValues.includes(node[valueKey]), expandControlled);
 
     const treeNodeProps = {
       // The spread operator does not copy non-enumerable properties,

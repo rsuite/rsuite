@@ -83,6 +83,7 @@ const Tree = forwardRef<'div', TreeProps>((props, ref) => {
     }
   );
 
+  const expandControlled = controlledExpandItemValues !== undefined;
   const treeContext = useMemo(
     () => ({
       props: {
@@ -90,12 +91,22 @@ const Tree = forwardRef<'div', TreeProps>((props, ref) => {
         labelKey,
         valueKey,
         virtualized,
+        expandControlled,
         scrollShadow,
         renderTreeIcon,
         renderTreeNode
       }
     }),
-    [childrenKey, labelKey, valueKey, scrollShadow, virtualized, renderTreeIcon, renderTreeNode]
+    [
+      childrenKey,
+      labelKey,
+      valueKey,
+      scrollShadow,
+      virtualized,
+      expandControlled,
+      renderTreeIcon,
+      renderTreeNode
+    ]
   );
 
   return (

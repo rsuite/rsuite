@@ -10,7 +10,7 @@ import TreeView, { TreeViewProps } from '../Tree/TreeView';
 import { PickerLocale } from '../locales';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
 import { forwardRef, createChainedFunction, mergeRefs } from '@/internals/utils';
-import { formatNodeRefKey, getActiveItem, getTreeActiveNode } from '../Tree/utils';
+import { formatNodeRefKey, getTreeActiveNode } from '../Tree/utils';
 import {
   PickerToggle,
   PickerPopup,
@@ -144,7 +144,8 @@ const TreePicker = forwardRef<'div', TreePickerProps>((props, ref) => {
   const { prefix, merge } = useStyles(classPrefix);
   const activeNode = getTreeActiveNode(flattenedNodes, value, valueKey);
 
-  const { register, focusFirstNode, focusActiveNode } = useTreeImperativeHandle();
+  const { register, focusFirstNode, focusActiveNode, getActiveFocusableItem } =
+    useTreeImperativeHandle();
   const { active, focusItemValue, setFocusItemValue, triggerProps } = useFocusState({
     focusActiveNode,
     target,
@@ -186,9 +187,11 @@ const TreePicker = forwardRef<'div', TreePickerProps>((props, ref) => {
       return;
     }
 
-    const activeItem = getActiveItem(focusItemValue, flattenedNodes, valueKey);
+    const activeItem = getActiveFocusableItem();
 
-    handleSelect(activeItem, focusItemValue, event);
+    if (activeItem) {
+      handleSelect(activeItem, focusItemValue, event);
+    }
   });
 
   const handleTreeKeyDown = useEventCallback((event: React.KeyboardEvent<any>) => {
@@ -223,12 +226,30 @@ const TreePicker = forwardRef<'div', TreePickerProps>((props, ref) => {
     }
   );
 
+  const expandControlled = controlledExpandItemValues !== undefined;
   const treeContext = useMemo(
     () => ({
       register,
-      props: { labelKey, valueKey, childrenKey, virtualized, renderTreeIcon, renderTreeNode }
+      props: {
+        labelKey,
+        valueKey,
+        childrenKey,
+        virtualized,
+        expandControlled,
+        renderTreeIcon,
+        renderTreeNode
+      }
     }),
-    [childrenKey, labelKey, valueKey, virtualized, register, renderTreeIcon, renderTreeNode]
+    [
+      childrenKey,
+      labelKey,
+      valueKey,
+      virtualized,
+      expandControlled,
+      register,
+      renderTreeIcon,
+      renderTreeNode
+    ]
   );
 
   const tree = (

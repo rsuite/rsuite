@@ -11,6 +11,8 @@ interface RegisterMethods {
    * Focuses on the active node in the tree.
    */
   focusTreeActiveNode: () => void;
+
+  getActiveFocusableItem: () => TreeNode | null;
 }
 
 type Unregister = () => void;
@@ -22,6 +24,7 @@ interface TreeContextValue {
     valueKey: string;
     childrenKey: string;
     virtualized?: boolean;
+    expandControlled?: boolean;
     scrollShadow?: boolean;
     renderTreeNode?: (nodeData: TreeNode) => React.ReactNode;
     renderTreeIcon?: (nodeData: TreeNode, expanded?: boolean) => React.ReactNode;
@@ -74,20 +77,27 @@ export const useTreeContextProps = () => {
 export const useTreeImperativeHandle = () => {
   const focusFirstNodeRef = useRef<(() => void) | null>(null);
   const focusActiveNodeRef = useRef<(() => void) | null>(null);
+  const getActiveFocusableItemRef = useRef<(() => TreeNode | null) | null>(null);
 
-  const register = useCallback(({ focusTreeFirstNode, focusTreeActiveNode }) => {
-    focusFirstNodeRef.current = focusTreeFirstNode;
-    focusActiveNodeRef.current = focusTreeActiveNode;
+  const register = useCallback(
+    ({ focusTreeFirstNode, focusTreeActiveNode, getActiveFocusableItem }) => {
+      focusFirstNodeRef.current = focusTreeFirstNode;
+      focusActiveNodeRef.current = focusTreeActiveNode;
+      getActiveFocusableItemRef.current = getActiveFocusableItem;
 
-    return () => {
-      focusFirstNodeRef.current = null;
-      focusActiveNodeRef.current = null;
-    };
-  }, []);
+      return () => {
+        focusFirstNodeRef.current = null;
+        focusActiveNodeRef.current = null;
+        getActiveFocusableItemRef.current = null;
+      };
+    },
+    []
+  );
 
   return {
     register,
     focusFirstNode: () => focusFirstNodeRef.current?.(),
-    focusActiveNode: () => focusActiveNodeRef.current?.()
+    focusActiveNode: () => focusActiveNodeRef.current?.(),
+    getActiveFocusableItem: () => getActiveFocusableItemRef.current?.() ?? null
   };
 };

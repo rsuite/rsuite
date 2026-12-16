@@ -83,6 +83,7 @@ const CheckTree = forwardRef<'div', CheckTreeProps>((props, ref: React.Ref<HTMLD
     onChange?.(nextValue, event);
   });
 
+  const expandControlled = controlledExpandItemValues !== undefined;
   const treeContext = useMemo(
     () => ({
       props: {
@@ -90,12 +91,22 @@ const CheckTree = forwardRef<'div', CheckTreeProps>((props, ref: React.Ref<HTMLD
         valueKey,
         childrenKey,
         virtualized,
+        expandControlled,
         scrollShadow,
         renderTreeIcon,
         renderTreeNode
       }
     }),
-    [childrenKey, labelKey, valueKey, virtualized, scrollShadow, renderTreeIcon, renderTreeNode]
+    [
+      childrenKey,
+      labelKey,
+      valueKey,
+      virtualized,
+      expandControlled,
+      scrollShadow,
+      renderTreeIcon,
+      renderTreeNode
+    ]
   );
 
   return (
