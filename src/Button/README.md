@@ -27,5 +27,3 @@ Set `--rs-btn-primary-bg`, `--rs-btn-primary-hover-bg` and `--rs-btn-primary-act
 An explicit `--rs-btn-primary-text` on the button or an ancestor overrides automatic colors for labels, icon segments and loading indicators. Inline `color` still overrides label text; an icon's own inline `color` overrides its segmented foreground. For translucent colors, gradients or a direct `background` override, choose an explicit foreground that suits the actual background.
 
 Validation targets normal text at [4.5:1](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and meaningful icons at [3:1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), across the stock themes, palettes and active states. The loading rotor also uses a 3:1 visibility target. This does not establish conformance for arbitrary author overrides or the entire application; inactive controls have separate WCAG exceptions.
-
-Production documentation continues to use the published RSuite version until this change is released.
