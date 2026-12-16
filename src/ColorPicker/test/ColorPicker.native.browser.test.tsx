@@ -139,18 +139,31 @@ describe('ColorPicker native browser interaction', () => {
       const { page, errors } = await open(mode);
       try {
         await page.getByRole('combobox', { name: 'Brand', exact: true }).click();
-        const format = page.getByRole('combobox', { name: 'Format' });
+        const format = page.getByRole('radiogroup', { name: 'Format' });
         const input = page.getByRole('textbox', { name: 'Color value' });
         const popup = page.locator('.rs-color-picker-popup');
         await input.waitFor();
-        const selectBounds = (await format.boundingBox())!;
+        const formatBounds = (await format.boundingBox())!;
         const inputBounds = (await input.boundingBox())!;
-        expect(selectBounds.y).toBeCloseTo(inputBounds.y, 0);
-        expect(selectBounds.height).toEqual(inputBounds.height);
+        expect(formatBounds.y + formatBounds.height).toBeLessThan(inputBounds.y);
+        expect(await format.getByRole('radio').count()).toBe(3);
+        const hex = format.getByRole('radio', { name: 'HEX' });
+        expect(await hex.isChecked()).toBe(true);
 
         await input.fill('#1675e080');
         await input.press('Enter');
-        await format.selectOption('hsl');
+        await hex.press('ArrowDown');
+        expect(await format.getByRole('radio', { name: 'RGB' }).isChecked()).toBe(true);
+        expect(await input.inputValue()).toMatch(/^rgba\(/);
+        await format.getByText('HSL').click();
+        expect(await format.getByRole('radio', { name: 'HSL' }).isChecked()).toBe(true);
+        expect(await value(page)).toEqual(['#1675e080']);
+        expect((await input.boundingBox())!.width).toBeCloseTo(inputBounds.width, 0);
+        const selected = (await format.getByText('HSL').boundingBox())!;
+        const highlight = (await format.locator('.rs-segmented-control-indicator').boundingBox())!;
+        expect(
+          Math.abs(selected.x + selected.width / 2 - highlight.x - highlight.width / 2)
+        ).toBeLessThan(2);
         expect(await input.inputValue()).toMatch(/^hsla\(/);
         expect(await input.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
         expect(await popup.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);

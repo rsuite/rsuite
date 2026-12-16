@@ -128,9 +128,10 @@ describe('ColorPicker', () => {
         onFormatChange={onFormatChange}
       />
     );
-    fireEvent.change(screen.getByRole('combobox', { name: 'Format' }), {
-      target: { value: 'rgb' }
-    });
+    const formats = within(screen.getByRole('radiogroup', { name: 'Format' }));
+    expect(formats.getByRole('radio', { name: 'HEX' })).to.be.checked;
+    fireEvent.click(formats.getByRole('radio', { name: 'RGB' }));
+    expect(formats.getByRole('radio', { name: 'RGB' })).to.be.checked;
     expect(screen.getByRole('textbox', { name: 'Color value' })).to.have.value('rgb(255, 0, 0)');
     expect(onChange).not.toHaveBeenCalled();
     expect(onFormatChange.mock.calls[0][0]).toBe('rgb');
@@ -138,12 +139,29 @@ describe('ColorPicker', () => {
     expect(onChange.mock.calls[0][0]).toBe('rgb(0, 255, 0)');
   });
 
+  it('submits only the color when the format control is rendered inside a form', async () => {
+    const ref = React.createRef<HTMLFormElement>();
+    render(
+      <form ref={ref}>
+        <ColorPicker
+          name="accent"
+          defaultValue="#1675e0"
+          responsive={false}
+          container={() => ref.current!}
+        />
+      </form>
+    );
+    const form = ref.current!;
+    fireEvent.click(within(form).getByRole('combobox'));
+    fireEvent.click(await within(form).findByRole('radio', { name: 'HSL' }));
+    expect(Array.from(new FormData(form).entries())).toEqual([['accent', '#1675e0']]);
+  });
+
   it('honors a controlled output format', () => {
     const onChange = vi.fn();
     render(<ColorPicker {...opened} defaultValue="#ff0000" format="hsl" onChange={onChange} />);
-    fireEvent.change(screen.getByRole('combobox', { name: 'Format' }), {
-      target: { value: 'hex' }
-    });
+    fireEvent.click(screen.getByRole('radio', { name: 'HEX' }));
+    expect(screen.getByRole('radio', { name: 'HSL' })).to.be.checked;
     changeChannel('Hue', 120);
     expect(onChange.mock.calls[0][0]).toBe('hsl(120, 100%, 50%)');
   });

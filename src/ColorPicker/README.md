@@ -33,7 +33,7 @@ The component is available from the package root and as the default or named exp
 
 `value` controls the selection; `defaultValue` supplies an uncontrolled initial value. Values accept short or long hex strings, hex with alpha, `rgb()`/`rgba()`, `hsl()`/`hsla()`, and `transparent`. RGB and HSL accept comma-separated and modern space-separated syntax. CSS variables, other named colors, wide-gamut colors, and gradients are outside this sRGB value contract.
 
-`format` controls the output format for subsequent edits. `defaultFormat` initializes it to `hex`, `rgb`, or `hsl`; the default is `hex`. Changing the format updates the text editor and calls `onFormatChange(format, event)`. It preserves the selected value until the next color edit. Controlled values and formats remain authoritative if a parent declines an update.
+`format` controls the output format for subsequent edits. `defaultFormat` initializes it to `hex`, `rgb`, or `hsl`; the default is `hex`. Click HEX, RGB, or HSL in the segmented control or use the arrow keys to switch formats. Changing the format updates the text editor and calls `onFormatChange(format, event)`. It preserves the selected value until the next color edit. Controlled values and formats remain authoritative if a parent declines an update.
 
 Text commits on Enter or blur. Invalid text displays a linked error without replacing the selection, and Enter does not submit the surrounding form. `onChange(value, event)` fires when an edit changes the serialized value. Clearing produces `null` and also calls `onClean(event)`. `cleanable={false}` removes the clear controls.
 

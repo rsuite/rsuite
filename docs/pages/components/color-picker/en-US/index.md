@@ -16,7 +16,7 @@ Use a string or a labeled swatch in `presets`. Values accept hex, `rgb()`, `hsl(
 
 ### Keyboard and forms
 
-Give the trigger a label. Enter, Space or Arrow Down opens the editor. Use the arrow keys to adjust a channel. Text commits on Enter or blur. Invalid text leaves the last valid selection intact. A named picker submits the color string or an empty string when cleared.
+Give the trigger a label. Enter, Space or Arrow Down opens the editor. Use the arrow keys to adjust a channel. In the format control, choose HEX, RGB, or HSL with a click or the arrow keys. Text commits on Enter or blur. Invalid text leaves the last valid selection intact. A named picker submits the color string or an empty string when cleared.
 
 ## Props
 

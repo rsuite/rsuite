@@ -1,7 +1,9 @@
 @use '../../internals/Picker/styles/index' as picker;
 @use '../../Input/styles/index' as input;
 @use '../../Button/styles/index' as button;
+@use '../../SegmentedControl/styles/index' as segmented;
 @use '../../styles/mixins/utilities' as utils;
+@use '../../styles/mixins/color-modes';
 
 @mixin channel-track {
   height: 8px;
@@ -217,45 +219,48 @@
     }
   }
 
+  &-entry,
   &-format,
   &-value-input {
-    min-width: 0;
     display: grid;
-    gap: 6px;
+    min-width: 0;
+    gap: 12px;
     overflow-wrap: anywhere;
   }
 
-  &-entry {
-    display: grid;
+  &-format {
     grid-template-columns: var(--rs-color-picker-label-width) minmax(0, 1fr);
-    gap: 12px;
-    align-items: start;
+    align-items: center;
 
-    // Leave room for all four channels of an HSLA value.
-    &[data-format='hsl'] {
-      grid-template-columns: minmax(0, 1fr);
+    // The sliding indicator is measured from the physical left edge in both directions.
+    .rs-segmented-control-indicator {
+      left: var(--rs-segmented-control-padding);
+    }
 
-      .rs-color-picker-format {
-        grid-template-columns: var(--rs-color-picker-label-width) minmax(0, 1fr);
-        gap: 12px;
-        align-items: center;
+    @include color-modes.high-contrast-mode {
+      .rs-segmented-control-item[data-active] {
+        outline: 1px solid var(--rs-primary-500);
+        outline-offset: -1px;
       }
+    }
+
+    .rs-segmented-control-item:has(input:focus-visible) {
+      @include utils.focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --rs-segmented-control-indicator-transition: none;
     }
   }
 
-  &-format select,
-  &-value-input input {
-    min-width: 0;
-    width: 100%;
-    height: 36px;
-  }
+  &-value-input {
+    gap: 6px;
 
-  &-format select {
-    padding-inline: 8px;
-    border: 1px solid var(--rs-border-primary);
-    border-radius: var(--rs-input-border-radius);
-    color: var(--rs-text-primary);
-    background: var(--rs-input-bg);
+    input {
+      min-width: 0;
+      width: 100%;
+      height: 36px;
+    }
   }
 
   &-value-input [role='alert'] {
@@ -296,7 +301,7 @@
     padding: 8px 16px 16px;
   }
 
-  &-panel :where(input, select, button):focus-visible {
+  &-panel :where(input:not([type='radio']), button):focus-visible {
     @include utils.focus-ring;
   }
 }
@@ -309,6 +314,11 @@
   .rs-color-picker-area,
   .rs-color-picker-swatch {
     forced-color-adjust: none;
+  }
+
+  .rs-color-picker-format .rs-segmented-control-item[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 
   .rs-color-picker-preset[aria-pressed='true'] {

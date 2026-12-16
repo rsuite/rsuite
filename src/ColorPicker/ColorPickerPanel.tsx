@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '../Button';
+import SegmentedControl from '../SegmentedControl';
 import ColorArea from './ColorArea';
 import ColorValueInput from './ColorValueInput';
 import ColorSwatch from './ColorSwatch';
@@ -8,6 +9,12 @@ import { useStyles } from '@/internals/hooks';
 import { useCombobox } from '@/internals/Picker';
 import type { ColorPickerPreset } from './types';
 import type enGB from '../locales/en_GB';
+
+const formats = [
+  { value: 'hex', label: 'HEX' },
+  { value: 'rgb', label: 'RGB' },
+  { value: 'hsl', label: 'HSL' }
+];
 
 interface ColorPickerPanelProps {
   color: ColorChannels;
@@ -107,19 +114,20 @@ export default function ColorPickerPanel(props: ColorPickerPanelProps) {
             </label>
           ))}
         </div>
-        <div className={prefix('entry')} data-format={format}>
-          <label className={prefix('format')}>
-            <span>{locale.format}</span>
-            <select
+        <div className={prefix('entry')}>
+          <div className={prefix('format')}>
+            <span id={`${id}-format`}>{locale.format}</span>
+            {/* Format is a display preference, even when the popup is inside a form. */}
+            <SegmentedControl
+              block
+              aria-labelledby={`${id}-format`}
+              form=""
+              data={formats}
               value={format}
               disabled={disabled}
-              onChange={event => onFormatChange(event.target.value as ColorFormat, event)}
-            >
-              <option value="hex">HEX</option>
-              <option value="rgb">RGB</option>
-              <option value="hsl">HSL</option>
-            </select>
-          </label>
+              onChange={(next, event) => onFormatChange(next as ColorFormat, event)}
+            />
+          </div>
           <ColorValueInput
             value={display}
             hue={color.h}
