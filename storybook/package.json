@@ -38,7 +38,7 @@
     "storybook": "^10.6.3",
     "storybook-dark-mode": "^5.0.0",
     "typescript": "^5.2.2",
-    "vite": "^8.3.4"
+    "vite": "^8.4.4"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
