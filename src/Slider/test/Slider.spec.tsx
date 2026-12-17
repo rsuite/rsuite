@@ -207,6 +207,18 @@ describe('Slider', () => {
     expect(onChange).toHaveBeenLastCalledWith(0.1, expect.any(Object));
   });
 
+  it('Should keep the precision of a tiny step when stepping with the keyboard', () => {
+    const onChange = vi.fn();
+    render(<Slider defaultValue={1e-11} max={1e-8} step={1e-11} onChange={onChange} />);
+    const handle = screen.getByTestId('slider-handle');
+
+    fireEvent.keyDown(handle, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith(2e-11, expect.any(Object));
+
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith(1e-11, expect.any(Object));
+  });
+
   it('Should not add floating-point noise when adding min to a clicked value', () => {
     const onChange = vi.fn();
     render(<Slider min={0.1} max={1.1} step={0.1} onChange={onChange} />);

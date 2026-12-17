@@ -218,6 +218,20 @@ describe('RangeSlider', () => {
     expect(onChange).toHaveBeenLastCalledWith([0.3, 0.7], expect.any(Object));
   });
 
+  it('Should keep the precision of a tiny step when stepping with the keyboard', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <RangeSlider defaultValue={[1e-11, 5e-11]} max={1e-8} step={1e-11} onChange={onChange} />
+    );
+    const handles = container.querySelectorAll('.rs-slider-handle');
+
+    fireEvent.keyDown(handles[0], { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith([2e-11, 5e-11], expect.any(Object));
+
+    fireEvent.keyDown(handles[1], { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith([2e-11, 4e-11], expect.any(Object));
+  });
+
   it('Should handle keyboard operations', () => {
     const { container } = render(<RangeSlider defaultValue={[10, 50]} />);
 

@@ -10,7 +10,7 @@ import Plaintext from '@/internals/Plaintext';
 import Box from '@/internals/Box';
 import { forwardRef } from '@/internals/utils';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
-import { precisionMath, checkValue, getPosition } from '../Slider/utils';
+import { precisionMath, addStep, checkValue, getPosition } from '../Slider/utils';
 import type { SliderProps } from '../Slider';
 import type { Offset } from '@/internals/types';
 
@@ -250,12 +250,12 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
         break;
       case increaseKey:
       case 'ArrowUp':
-        nextValue[valueIndex] = Math.min(max, precisionMath(value[valueIndex] + step));
+        nextValue[valueIndex] = Math.min(max, addStep(value[valueIndex], step));
         break;
 
       case decreaseKey:
       case 'ArrowDown':
-        nextValue[valueIndex] = Math.max(min, precisionMath(value[valueIndex] - step));
+        nextValue[valueIndex] = Math.max(min, addStep(value[valueIndex], -step));
         break;
       default:
         return;
