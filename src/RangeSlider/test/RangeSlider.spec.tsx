@@ -232,6 +232,32 @@ describe('RangeSlider', () => {
     expect(onChange).toHaveBeenLastCalledWith([2e-11, 4e-11], expect.any(Object));
   });
 
+  it('Should keep the precision of min when adding it to a clicked value', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <RangeSlider
+        defaultValue={[0.5, 0.75]}
+        min={6e-11}
+        max={1.1}
+        step={0.125}
+        onChange={onChange}
+      />
+    );
+    const bar = container.querySelector('.rs-slider-bar') as HTMLElement;
+    vi.spyOn(bar, 'getBoundingClientRect').mockReturnValue({
+      top: 0,
+      left: 0,
+      width: 100,
+      height: 10
+    } as DOMRect);
+
+    fireEvent.click(bar, { clientX: 0 });
+    expect(onChange).toHaveBeenLastCalledWith([6e-11, 0.75], expect.any(Object));
+
+    fireEvent.click(bar, { clientX: 25 });
+    expect(onChange).toHaveBeenLastCalledWith([0.25000000006, 0.75], expect.any(Object));
+  });
+
   it('Should handle keyboard operations', () => {
     const { container } = render(<RangeSlider defaultValue={[10, 50]} />);
 

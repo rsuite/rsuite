@@ -139,7 +139,7 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
       const offset = vertical ? barOffset.top + barOffset.height - pageY : pageX - barOffset.left;
       const val = rtl && !vertical ? barOffset.width - offset : offset;
 
-      return precisionMath(getValueByOffset(val) + min);
+      return addStep(getValueByOffset(val), min);
     },
     [getValueByOffset, min, rtl, vertical]
   );

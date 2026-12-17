@@ -217,7 +217,7 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
         }
       }
 
-      return precisionMath(getValueByOffset(offset) + min);
+      return addStep(getValueByOffset(offset), min);
     },
     [getValueByOffset, min, rtl, vertical]
   );
