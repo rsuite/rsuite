@@ -4,9 +4,13 @@ import Pagination from '../../Pagination';
 import Calendar from '../../Calendar';
 import zhCN from '../../locales/zh_CN';
 import ruRU from '../../locales/ru_RU';
+import ptBR from '../../locales/pt_BR';
 import TreePicker from '../../TreePicker';
 import CheckTreePicker from '../../CheckTreePicker';
 import Button from '../../Button';
+import Input from '../../Input';
+import Message from '../../Message';
+import SelectPicker from '../../SelectPicker';
 import AddOutline from '@rsuite/icons/AddOutline';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
@@ -62,6 +66,22 @@ describe('CustomProvider', () => {
       </div>
     );
     expect(screen.getByText('мая, 2021')).to.exist;
+  });
+
+  it('Should render the Brazilian Portuguese labels', () => {
+    render(
+      <CustomProvider locale={ptBR}>
+        <Input plaintext />
+        <Message closable>Mensagem</Message>
+        <SelectPicker data={[{ label: 'Item', value: 1 }]} defaultValue={1} />
+        <Pagination layout={['skip']} total={10} activePage={1} />
+      </CustomProvider>
+    );
+
+    expect(screen.getByText('Não preenchido')).to.exist;
+    expect(screen.getByRole('button', { name: 'Fechar' })).to.exist;
+    expect(screen.getByRole('button', { name: 'Limpar' })).to.exist;
+    expect(screen.getByText('Ir para')).to.exist;
   });
 
   it('Should be rendered as a dark theme', () => {
