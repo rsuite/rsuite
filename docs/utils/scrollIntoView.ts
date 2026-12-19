@@ -7,7 +7,7 @@ export default function scrollIntoView(arg?: boolean | ScrollIntoViewOptions): v
 
   if (location.hash) {
     try {
-      document.querySelector(decodeURIComponent(location.hash))?.scrollIntoView(arg);
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(arg);
     } catch (error) {
       console.log(error);
     }

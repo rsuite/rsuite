@@ -2,6 +2,8 @@ import React from 'react';
 import NextLink, { LinkProps } from 'next/link';
 
 interface MyLinkProps extends LinkProps {
+  target?: string;
+  rel?: string;
   className?: string;
   children?: React.ReactNode;
 }

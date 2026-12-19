@@ -1,0 +1,29 @@
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100cqw, 100cqh);
+    aspect-ratio: 1;
+    background: url('/images/alpine.webp') 0 0/201% 201% no-repeat;
+  }
+  &[data-crew='true']::before {
+    background-image: url('/images/alpine-crew.webp');
+  }
+  &[data-tile='1']::before {
+    background-position: 100% 0;
+  }
+  &[data-tile='2']::before {
+    background-position: 0 100%;
+  }
+  &[data-tile='3']::before {
+    background-position: 100% 100%;
+  }
+}

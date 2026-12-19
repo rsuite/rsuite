@@ -1,8 +1,8 @@
 import React from 'react';
-import { Panel, Row, Col, Stack, IconButton } from 'rsuite';
 import Page from '@/components/layout/Page';
 import { useApp } from '@/hooks/useApp';
 import GitHubIcon from '@rsuite/icons/legacy/Github';
+import styles from '@/components/resources/ResourceCards.module.scss';
 
 interface CardProps {
   name: string;
@@ -17,32 +17,27 @@ const Card = (props: CardProps) => {
   const { name, description, children, imgUrl, href, sourceUrl } = props;
 
   return (
-    <Panel bordered bodyFill style={{ display: 'block', height: 286, marginBottom: 10 }}>
-      <div style={{ textAlign: 'center' }}>
+    <article className={styles.card}>
+      <div>
         <a href={href} target="_blank" rel="noreferrer">
-          <img src={imgUrl} height={150} style={{ objectFit: 'cover' }} />
+          <img className={styles.media} src={imgUrl} height={150} alt="" loading="lazy" />
         </a>
       </div>
-      <Panel bodyFill>
-        <div style={{ padding: 10 }}>
+      <div className={styles.content}>
+        <div className={styles.links}>
           <a href={sourceUrl} target="_blank" rel="noreferrer">
             {name}
           </a>
-          <div style={{ height: 70 }}>
-            <small>
-              {children}
-              {description}
-            </small>
-          </div>
-          <Stack justifyContent="space-between">
-            <a href={`https://www.npmjs.com/package/${name}`} target="_blank" rel="noreferrer">
-              <img src={`https://badge.fury.io/js/${encodeURIComponent(name)}.svg`} />
-            </a>
-            <IconButton icon={<GitHubIcon />} size="xs" href={sourceUrl} target="_blank" />
-          </Stack>
+          <a href={sourceUrl} target="_blank" rel="noreferrer" aria-label={`GitHub source for ${name}`}>
+            <GitHubIcon />
+          </a>
         </div>
-      </Panel>
-    </Panel>
+        <p>{children || description}</p>
+        <a href={`https://www.npmjs.com/package/${name}`} target="_blank" rel="noreferrer">
+          View package ↗
+        </a>
+      </div>
+    </article>
   );
 };
 
@@ -120,15 +115,11 @@ export default function Index() {
 
   return (
     <Page hidePageNav>
-      <Row gutter={20}>
+      <div className={styles.grid}>
         {resources.map((item, index) => {
-          return (
-            <Col md={6} sm={12} xs={24} key={index}>
-              <Card {...item}>{locales.extensions[item.name]}</Card>
-            </Col>
-          );
+          return <Card {...item} key={index}>{locales.extensions[item.name]}</Card>;
         })}
-      </Row>
+      </div>
     </Page>
   );
 }

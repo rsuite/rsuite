@@ -1,16 +1,27 @@
 .rs-sorted-list {
   .rs-sorted-title {
-    border-bottom: 1px solid var(--rs-border-primary);
-    margin: 10px 0;
+    border-bottom: 1px solid var(--home-line);
+    margin: 26px 0 10px;
+    padding-bottom: 8px;
+    font: 600 18px var(--font-family-mono);
   }
-
   :global(.rs-list) {
     box-shadow: none;
+    background: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   }
-
   :global(.rs-list-item) {
-    width: 200px;
-    display: inline-block;
-    margin-inline-end: 10px;
+    background: none;
+    box-shadow: none;
+    padding: 8px 0;
+    a {
+      color: var(--docs-text);
+      font: 13px var(--font-family-mono);
+      overflow-wrap: anywhere;
+    }
+    a:hover {
+      color: var(--home-accent);
+    }
   }
 }

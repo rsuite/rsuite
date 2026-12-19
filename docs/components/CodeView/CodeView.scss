@@ -1,75 +1,61 @@
 @use '../../styles/variables' as vars;
-
-.shiki {
-  color: var(--shiki-light);
-
-  span {
-    color: var(--shiki-light);
-    font-style: var(--shiki-light-font-style);
-    font-weight: var(--shiki-light-font-weight);
-    text-decoration: var(--shiki-light-text-decoration);
-  }
-}
-
-.rs-theme-dark,
-.rs-theme-high-contrast {
-  .shiki {
-    color: var(--shiki-dark);
-
-    span {
-      color: var(--shiki-dark);
-      font-style: var(--shiki-dark-font-style);
-      font-weight: var(--shiki-dark-font-weight);
-      text-decoration: var(--shiki-dark-text-decoration);
-    }
-  }
-}
+@use 'codemirror/lib/codemirror.css';
+@use 'codemirror/theme/base16-light.css';
+@use 'codemirror/theme/base16-dark.css';
 
 .rcv-highlight {
   direction: ltr;
   position: relative;
-  margin: 1em 0;
-  padding: 12px 14px;
-  border-radius: var(--rs-radius-md);
-  background-color: var(--rs-bg-well);
-  color: var(--rs-text-primary);
-
-  // In the dark themes the well and the page share the same background.
-  .rs-theme-dark &,
-  .rs-theme-high-contrast & {
-    background-color: var(--rs-bg-card);
-    border: 1px solid var(--rs-border-secondary);
+  background-color: vars.$doc-highlight-bg;
+  color: #e0e5ef;
+  padding: 18px 44px 18px 20px;
+  margin: 16px 0;
+  border: 1px solid #28292f;
+  border-radius: 11px;
+  font-size: 14px;
+  line-height: 1.7;
+  .hljs-keyword {
+    color: #ff9e84;
   }
-
-  .rs-theme-high-contrast & {
-    border-color: var(--rs-border-primary);
+  .hljs-string {
+    color: #9bcbff;
   }
-
-  // Static examples and Markdown share one surface before and after highlighting.
+  .hljs-comment {
+    color: #9a9fa9;
+  }
   pre {
     margin: 0;
     background: transparent;
-    line-height: 20px;
-    overflow-x: auto;
-  }
-
-  pre > code {
     padding: 0;
-    margin: 0;
-    font-family: var(--font-family-mono);
+    overflow: auto;
     white-space: pre;
     color: inherit;
+    font: inherit;
+  }
+  pre code:not(.rcv-highlight) {
+    color: inherit;
+    font: 14px/1.7 var(--font-family-mono);
+    white-space: pre;
+  }
+  code,
+  .hljs-title {
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
-  .static-code-view &,
-  &.rcv-code-renderer {
-    padding-right: 44px;
+  .rs-theme-dark &,
+  .rs-theme-high-contrast & {
+    background-color: vars.$doc-highlight-bg;
   }
 
   button[data-type='copy'] {
-    right: 10px;
-    top: 10px;
+    right: 8px;
+    top: 8px;
   }
+}
+code.bash {
+  background-color: vars.$doc-highlight-bg;
+  color: #eee;
 }
 
 a code {
@@ -94,20 +80,57 @@ a code {
   padding: 0;
   border-width: 1px;
   border-style: solid;
-  border-color: vars.$code-view-wrapper-border-color;
-  background-color: vars.$code-view-wrapper-bg;
-  border-radius: 6px;
+  border-color: var(--home-line);
+  background: var(--docs-canvas);
+  border-radius: 12px;
+
+  .CodeMirror {
+    direction: ltr;
+    padding: 10px;
+    margin: 0;
+    background-color: vars.$doc-highlight-bg;
+    height: auto !important;
+  }
+
+  .CodeMirror-gutters {
+    background-color: vars.$doc-highlight-bg;
+  }
 
   hr {
     border-top-color: var(--rs-border-primary);
   }
 
   .rcv-toolbar {
-    right: 0;
-    bottom: 0;
-    text-align: right;
-    padding: 8px;
-    border-color: vars.$code-view-wrapper-border-color;
+    display: flex;
+    align-items: center;
+    padding: 7px 10px;
+    gap: 2px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--home-line);
+    border-radius: 0 0 12px 12px;
+    background: var(--home-surface);
+    .docs-code-toggle {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: var(--docs-text);
+      margin-inline-end: auto;
+      background: transparent;
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+      &:hover,
+      &[aria-checked='true'] {
+        color: var(--home-accent);
+        background: var(--docs-canvas);
+      }
+    }
 
     .rs-btn {
       font-size: 0;
@@ -124,7 +147,8 @@ a code {
   }
 
   .rcv-render {
-    padding: 18px;
+    padding: clamp(16px, 2.3vw, 32px);
+    border-radius: 12px 12px 0 0;
     position: relative;
 
     .notification-container {
@@ -133,20 +157,11 @@ a code {
       align-items: flex-start;
     }
   }
-
-  .rs-theme-dark &,
-  .rs-theme-high-contrast & {
-    border-color: #1a1d24;
-
-    .rcv-toolbar {
-      border-color: #1a1d24;
-    }
-  }
 }
 
 .rcv-editor {
   direction: ltr;
-  border-radius: 0 0 6px 6px;
+  border-radius: 0 0 12px 12px;
   height: auto;
   overflow: hidden;
   position: relative;
@@ -155,19 +170,15 @@ a code {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: var(--rs-bg-card);
+    background: #ffffff;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .cm-editor {
+  .CodeMirror {
     direction: ltr;
-
-    .cm-content {
-      padding-right: 40px;
-    }
   }
 
   button[data-type='copy'] {
@@ -179,25 +190,18 @@ a code {
 
 button[data-type='copy'] {
   position: absolute !important;
-  color: var(--rs-text-secondary);
+  color: #aeb3bf !important;
 }
 
 .rs-code-transparent .rcv-render {
-  background-image: linear-gradient(45deg, rgb(249, 249, 250) 25%, transparent 25%),
-    linear-gradient(135deg, rgb(249, 249, 250) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgb(249, 249, 250) 75%),
-    linear-gradient(135deg, transparent 75%, rgb(249, 249, 250) 75%);
+  background-image: linear-gradient(45deg, var(--home-line) 25%, transparent 25%),
+    linear-gradient(135deg, var(--home-line) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--home-line) 75%),
+    linear-gradient(135deg, transparent 75%, var(--home-line) 75%);
   background-size: 20px 20px;
   background-position:
     0px 0px,
     10px 0px,
     10px -10px,
     0px 10px;
-}
-
-.rs-theme-dark,
-.rs-theme-high-contrast {
-  .rcv-container .rcv-render {
-    background: transparent;
-  }
 }

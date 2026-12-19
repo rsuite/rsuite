@@ -2,6 +2,8 @@
 
 UI support for right-to-left (RTL) languages such as Arabic and Hebrew.
 
+<!--{include:<rtl-illustration>}-->
+
 ## Usage
 
 <div class="rs-doc-steps">

@@ -1,12 +1,12 @@
 # 关于 React Suite
 
-👋 您好！欢迎访问 React Suite 文档！
+从安装依赖到搭建第一个界面，了解如何在项目中使用 React Suite。
 
 ## React Suite 是什么？
 
-React Suite 是一套 React 组件库。致力于提供高质量并且全面的 React 组件，以帮助开发者快速构建 Web 应用。
+React Suite 是一套用于构建仪表盘、表单和数据表格的 React 组件库，提供 TypeScript 类型定义、无障碍支持和内置主题。
 
-![React Suite](https://rsuitejs.com/images/react-suite.png)
+<!--{include:<start-links>}-->
 
 ## 版本更新说明
 

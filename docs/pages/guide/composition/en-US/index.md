@@ -2,6 +2,8 @@
 
 React Suite has always been looking for a balance between the flexibility and simplicity of components, making component packaging as simple and flexible as possible.
 
+<!--{include:<composition-illustration>}-->
+
 ## Component prop
 
 ### `as` prop

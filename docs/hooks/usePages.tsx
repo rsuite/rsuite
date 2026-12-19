@@ -20,7 +20,27 @@ export interface MenuItem {
   minVersion?: string;
   updateVersion?: string;
   keywords?: string[];
-  designHash?: string;
+  designHash?: Record<string, string>;
+}
+
+export function matchesPage(item: MenuItem, query: string) {
+  const terms = [
+    item.name,
+    item.id,
+    item.title,
+    item.keywords,
+    item.apis,
+    item.components,
+    item.hooks
+  ]
+    .flat()
+    .join(' ')
+    .toLowerCase();
+  return query
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .every(word => terms.includes(word));
 }
 
 export default function usePages(): MenuItem[] {
@@ -31,6 +51,10 @@ export default function usePages(): MenuItem[] {
       name: locales?.common?.guide,
       icon: <Icon as={() => <Guide />} style={{ fontSize: 20 }} />,
       children: [
+        {
+          id: 'overview',
+          name: locales?.common?.guideOverview
+        },
         {
           group: true,
           id: 'getting-started',
@@ -184,6 +208,10 @@ export default function usePages(): MenuItem[] {
       name: locales?.common?.resources,
       icon: <Icon as={() => <Ecology />} style={{ fontSize: 20 }} />,
       children: [
+        {
+          id: 'overview',
+          name: locales?.common?.resourcesOverview
+        },
         {
           id: 'templates',
           name: locales?.common?.templates

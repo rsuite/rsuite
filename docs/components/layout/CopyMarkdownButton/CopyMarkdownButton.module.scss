@@ -1,13 +1,21 @@
-@use '../../../styles/variables' as vars;
-
 .copy-markdown-button {
-  position: absolute;
-  top: 20px;
-  right: 6px;
-  z-index: 10;
-
-  // Hide on mobile devices
-  @media (max-width: vars.$screen-md) {
-    display: none;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  :global(.rs-btn-group) {
+    display: flex;
+    border: 1px solid var(--home-line);
+    border-radius: 7px;
+  }
+  :global(.rs-btn) {
+    font-size: 12px;
+    color: var(--home-body);
+    background: var(--home-surface);
+    &:hover {
+      color: var(--home-title);
+      background: var(--docs-canvas);
+    }
+    & + :global(.rs-btn) {
+      border-inline-start: 1px solid var(--home-line);
+    }
   }
 }

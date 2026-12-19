@@ -1,91 +1,135 @@
 import React from 'react';
-import classNames from 'classnames';
-import canUseDOM from 'dom-lib/canUseDOM';
-import PageToolbar from '../PageToolbar';
-import CopyMarkdownButton from '../CopyMarkdownButton';
-import { Content as PageContent, Nav as PageNav } from '@rsuite/document-nav';
-import { Row, Col, Box } from 'rsuite';
+import { LuList } from 'react-icons/lu';
 import { useApp } from '@/hooks/useApp';
 import styles from './PageContainer.module.scss';
 
 interface ContainerProps {
   hidePageNav?: boolean;
-  designHash?: any;
-  routerId?: string;
+  toolbar: React.ReactNode;
   children: React.ReactNode;
 }
 
-export default function PageContainer(props: ContainerProps) {
-  const { children, designHash: designHashConfig = {}, routerId, hidePageNav, ...rest } = props;
-  // Resolve server render is not same with the client problem.
-  // reference https://itnext.io/tips-for-server-side-rendering-with-react-e42b1b7acd57
-  const [ssrDone, setSsrDone] = React.useState(false);
+function Outline({ article }: { article: React.RefObject<HTMLElement> }) {
+  const {
+    locales: { docs }
+  } = useApp();
+  const [headings, setHeadings] = React.useState<HTMLElement[]>([]);
+  const [active, setActive] = React.useState('');
+  const links = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    setSsrDone(canUseDOM);
-  }, []);
-
-  const {
-    theme: [themeName, direction]
-  } = useApp();
-
-  const designHash = designHashConfig[themeName];
-  const rtl = direction === 'rtl';
-
-  const classes = classNames(styles['page-context-wrapper'], {
-    [styles['hide-page-nav']]: hidePageNav
-  });
-
-  // Extract page info from routerId
-  const getPageInfo = () => {
-    if (!routerId) return null;
-
-    const parts = routerId.split('/').filter(Boolean);
-    if (parts.length < 2) return null;
-
-    const [category, pageName] = parts;
-
-    // Only show copy button for these categories
-    if (['components', 'guide', 'resources'].includes(category)) {
-      return { category, pageName };
+    const root = article.current;
+    const selector = 'h2,h3,h4';
+    function refresh() {
+      const sections = Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(
+        el => !el.closest('.rcv-container,[hidden]')
+      );
+      sections.forEach((el, index) => {
+        if (!el.id) el.id = el.textContent.trim() || 'section-' + index;
+      });
+      setHeadings(sections);
     }
+    refresh();
+    const observer = new MutationObserver(changes => {
+      if (
+        changes.some(change =>
+          [...Array.from(change.addedNodes), ...Array.from(change.removedNodes)].some(
+            node =>
+              node instanceof Element && (node.matches(selector) || node.querySelector(selector))
+          )
+        )
+      ) {
+        refresh();
+      }
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [article]);
 
-    return null;
-  };
+  React.useEffect(() => {
+    if (!headings.length) return;
+    const mobile = window.matchMedia('(max-width: 940px)');
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const next = headings.findIndex(
+        el => el.getBoundingClientRect().top > (mobile.matches ? 140 : 100)
+      );
+      setActive(headings[next < 0 ? headings.length - 1 : Math.max(0, next - 1)].id);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener('scroll', schedule);
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [headings]);
 
-  const pageInfo = getPageInfo();
+  React.useEffect(() => {
+    const list = links.current;
+    const link = list?.querySelector<HTMLElement>('[aria-current]');
+    if (!link) return;
+    const top = link.offsetTop;
+    if (top < list.scrollTop || top + link.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = top - list.clientHeight / 3;
+    }
+  }, [active]);
 
+  if (!headings.length) return null;
+  const title = (el: HTMLElement) =>
+    (el.querySelector('.page-heading-text') || el).textContent.trim();
   return (
-    <>
-      <PageToolbar designHash={designHash} routerId={routerId} />
-      <div className={styles['page-main']}>
-        <Row {...rest} className={classes} data-key={ssrDone ? 'client' : 'server'}>
-          <Col span={24} className={styles['main-container']}>
-            {pageInfo && <CopyMarkdownButton category={pageInfo.category} pageName={pageInfo.pageName} />}
-            <PageContent>{children}</PageContent>
-          </Col>
-        </Row>
-
-        {hidePageNav ? null : (
-          <Box showFrom="sm" w={210}>
-            <PageNav
-              as={Col}
-              showOrderNumber={false}
-              width={180}
-              scrollBar="left"
-              rtl={rtl}
-              once={false}
-              deep={4}
-              offset={{
-                top: 80,
-                position: 'sticky',
-                insetInlineStart: 10,
-                maxHeight: 'max-content'
-              }}
-            />
-          </Box>
-        )}
+    <nav className={styles.outline} aria-label={docs.onThisPage}>
+      <strong>
+        <LuList />
+        {docs.onThisPage}
+      </strong>
+      <select
+        aria-label={docs.onThisPage}
+        value=""
+        onChange={event => {
+          location.hash = event.target.value;
+        }}
+      >
+        <option value="" disabled>
+          {docs.onThisPage}
+        </option>
+        {headings.map((el, i) => (
+          <option key={i} value={el.id}>
+            {title(el)}
+          </option>
+        ))}
+      </select>
+      <div ref={links}>
+        {headings.map((el, i) => (
+          <a
+            key={i}
+            href={'#' + encodeURIComponent(el.id)}
+            data-level={el.tagName}
+            aria-current={el.id === active ? 'location' : undefined}
+          >
+            {title(el)}
+          </a>
+        ))}
       </div>
-    </>
+    </nav>
+  );
+}
+
+export default function PageContainer({ children, toolbar, hidePageNav }: ContainerProps) {
+  const article = React.useRef<HTMLElement>(null);
+  return (
+    <main className={styles.main} data-wide={!!hidePageNav}>
+      {toolbar}
+      {!hidePageNav && <Outline article={article} />}
+      <article ref={article} className="rs-document-nav-content">
+        {children}
+      </article>
+    </main>
   );
 }

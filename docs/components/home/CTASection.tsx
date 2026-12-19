@@ -1,56 +1,75 @@
+import React, { useState } from 'react';
+import useClipboard from '@/hooks/useClipboard';
+import Logo from '@/components/Logo';
+import ComponentParts from './ComponentParts';
+import { LuArrowRight, LuCheck, LuCopy } from 'react-icons/lu';
+import { FaGithub, FaNpm } from 'react-icons/fa';
+import { SiGitee } from 'react-icons/si';
+import { useApp } from '@/hooks/useApp';
 import Link from '@/components/Link';
-import { Stack, Button } from 'rsuite';
-import GithubIcon from '@rsuite/icons/legacy/Github';
 import styles from './CTASection.module.scss';
 
-interface CTASectionProps {
-  locales: any;
-}
+export default function CTASection() {
+  const {
+    locales: { home }
+  } = useApp();
 
-function CTASection({ locales }: CTASectionProps) {
+  const [manager, setManager] = useState('npm');
+  const [last, setLast] = useState('');
+  const { copied, copyToClipboard } = useClipboard();
+  const command = manager + (manager === 'npm' ? ' install' : ' add') + ' rsuite';
+  const done = copied && last === command;
   return (
-    <section className={styles['cta-section']} id="cta">
-      <div className={styles['cta-bg-gradient']}></div>
-      <div className={styles['cta-content']}>
-        <div className={styles['cta-text']}>
-          <div className={styles['section-badge']}>{locales?.home?.ctaBadge}</div>
-          <h2 className={styles['section-title']}>{locales?.home?.ctaTitle}</h2>
-          <p className={styles['section-description']}>
-            {locales?.home?.ctaSubtitle}
-          </p>
-          <Stack spacing={20} justifyContent="center" className={styles['cta-actions']}>
-            <Button
-              size="lg"
-              appearance="primary"
-              as={Link}
-              href="/guide/introduction"
-              className={styles['cta-btn-primary']}
+    <section className={styles.section} id="cta">
+      <ComponentParts />
+      <div className={styles.mark} aria-hidden="true">
+        <Logo width={44} height={51} />
+      </div>
+      <h2>{home.ctaTitle}</h2>
+      <div className={styles.install} dir="ltr">
+        <div className={styles.managers}>
+          {['npm', 'pnpm', 'yarn', 'bun'].map(value => (
+            <button
+              type="button"
+              className={styles.manager}
+              key={value}
+              aria-pressed={value === manager}
+              onClick={() => setManager(value)}
             >
-              {locales?.common?.gettingStarted || 'Get Started'}
-            </Button>
-            <Button
-              size="lg"
-              as="a"
-              href="https://github.com/rsuite/rsuite"
-              target="_blank"
-              className={styles['cta-btn-secondary']}
-            >
-              <GithubIcon style={{ marginRight: 8 }} />
-              {locales?.home?.ctaGithub}
-            </Button>
-          </Stack>
-          <div className={styles['cta-badges']}>
-            <a href="https://www.npmjs.com/package/rsuite" target="_blank" rel="noopener noreferrer">
-              <img alt="npm package version" src="https://badge.fury.io/js/rsuite.svg" />
-            </a>
-            <a href="https://github.com/rsuite/rsuite" target="_blank" rel="noopener noreferrer">
-              <img alt="GitHub stars" src="https://img.shields.io/github/stars/rsuite/rsuite?style=social" />
-            </a>
-          </div>
+              {value}
+            </button>
+          ))}
         </div>
+        <div className={styles.actions}>
+          <button
+            className={styles.command}
+            type="button"
+            aria-label={done ? home.themeCopied : home.copyInstall}
+            onClick={() => {
+              setLast(command);
+              copyToClipboard(command);
+            }}
+          >
+            <span>$</span>
+            {command}
+            <span role="status">{done ? <LuCheck /> : <LuCopy />}</span>
+          </button>
+          <Link className={styles.start} href="/guide/introduction">
+            {home.getStarted} <LuArrowRight />
+          </Link>
+        </div>
+      </div>
+      <div className={styles.links}>
+        <a href="https://github.com/rsuite/rsuite" target="_blank" rel="noreferrer">
+          <FaGithub size={19} /> GitHub
+        </a>
+        <a href="https://www.npmjs.com/package/rsuite" target="_blank" rel="noreferrer">
+          <FaNpm size={28} /> v{process.env.VERSION}
+        </a>
+        <a href="https://gitee.com/rsuite/rsuite" target="_blank" rel="noreferrer">
+          <SiGitee size={18} /> Gitee
+        </a>
       </div>
     </section>
   );
 }
-
-export default CTASection;

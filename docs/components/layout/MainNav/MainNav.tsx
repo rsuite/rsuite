@@ -1,117 +1,21 @@
-import React, { useCallback, useMemo } from 'react';
-import classNames from 'classnames';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { FaGithub } from 'react-icons/fa';
+import { LuMenu, LuSearch, LuX } from 'react-icons/lu';
 import Logo from '@/components/Logo';
 import Link from '@/components/Link';
-import Icon from '@rsuite/icons/Icon';
-import ArrowRightLineIcon from '@rsuite/icons/ArrowRightLine';
-import ArrowLeftLineIcon from '@rsuite/icons/ArrowLeftLine';
-import { Search, Guide, Component, Ecology } from '@/components/icons';
-import { FaGithub } from 'react-icons/fa';
-import { createPortal } from 'react-dom';
-import { Whisper, WhisperInstance, Tooltip, Button, IconButton, NavbarToggle } from 'rsuite';
-import { isMobile } from 'react-device-detect';
-import { useApp } from '@/hooks/useApp';
+import PageToolbar from '@/components/layout/PageToolbar';
 import { useRouter } from 'next/router';
+import { createPortal } from 'react-dom';
 import { DocSearchModal, useDocSearchKeyboardEvents } from '@docsearch/react';
+import { useApp } from '@/hooks/useApp';
 import styles from './MainNav.module.scss';
 
-interface ButtonWithTooltipProps {
-  children: React.ReactNode;
-  tip: React.ReactNode;
-  className?: string;
-  as?: React.ElementType;
-  [key: string]: any;
-}
-
-const ButtonWithTooltip = React.forwardRef(function ButtonWithTooltip(
-  { children, as = 'a', tip, className, ...props }: ButtonWithTooltipProps,
-  ref: React.Ref<WhisperInstance>
-) {
-  const btn = (
-    <Button
-      {...props}
-      size="lg"
-      title={typeof tip === 'string' ? tip : undefined}
-      className={classNames(styles['icon-btn-circle'], className)}
-      as={as}
-    >
-      {children}
-    </Button>
-  );
-  if (isMobile) {
-    return btn;
-  }
-  return (
-    <Whisper ref={ref} speaker={<Tooltip>{tip}</Tooltip>} placement="right" trigger="hover">
-      {btn}
-    </Whisper>
-  );
-});
-
-const SearchButton = React.forwardRef(function SearchButton({ tip, ...rest }: any, ref) {
-  return (
-    <ButtonWithTooltip tip={tip} {...rest} ref={ref}>
-      <Icon as={() => <Search />} style={{ fontSize: 20 }} />
-    </ButtonWithTooltip>
-  );
-});
-
-interface MainNavProps {
-  onToggleMenu?: (show: boolean) => void;
-  showSubmenu?: boolean;
-  hideToggle?: boolean;
-  children?: React.ReactNode;
-}
-
-function getNavItems(messages) {
-  return [
-    {
-      key: 'guide',
-      tip: messages?.common?.guide,
-      to: '/guide/introduction',
-      icon: <Icon as={() => <Guide />} />
-    },
-    {
-      key: 'components',
-      tip: messages?.common?.components,
-      to: '/components/overview',
-      icon: <Icon as={() => <Component />} />
-    },
-
-    {
-      key: 'resources',
-      tip: messages?.common?.resources,
-      to: '/resources/templates',
-      icon: <Icon as={() => <Ecology />} />
-    }
-  ];
-}
-
-const MainNav = React.forwardRef(function MainNav(
-  props: MainNavProps,
-  ref: React.Ref<HTMLDivElement>
-) {
-  const { children, showSubmenu, hideToggle, onToggleMenu: onToggleMenuProp } = props;
+export function useDocSearch() {
+  const { language } = useApp();
   const router = useRouter();
-
   const [searchModalOpen, setSearchModalOpen] = React.useState<boolean>(false);
   const [initialQuery, setInitialQuery] = React.useState(undefined);
   const searchButtonRef = React.useRef(null);
-
-  const onToggleMenu = useCallback(
-    (_event, show?: boolean) => {
-      onToggleMenuProp?.(show);
-    },
-    [onToggleMenuProp]
-  );
-  const {
-    locales,
-    language,
-    theme: [, direction]
-  } = useApp();
-
-  const navItems = getNavItems(locales);
-  const rtl = direction === 'rtl';
 
   const onOpen = () => {
     setSearchModalOpen(true);
@@ -147,88 +51,106 @@ const MainNav = React.forwardRef(function MainNav(
     }
   };
 
-  const arrow = useMemo(() => (rtl ? !showSubmenu : showSubmenu), [showSubmenu, rtl]);
+  const searchModal =
+    searchModalOpen &&
+    createPortal(
+      <DocSearchModal
+        appId="FS7O6PO8BY"
+        indexName="rsuitejs"
+        apiKey="ea7cf5ab3e88bea1526aad7b15e74a09"
+        initialQuery={initialQuery}
+        onClose={onClose}
+        initialScrollY={typeof window !== 'undefined' ? window.scrollY : undefined}
+        searchParameters={searchParameters}
+        navigator={navigator}
+      />,
+      document.body
+    );
+
+  return { searchModal, searchButtonRef, onOpen };
+}
+
+interface MainNavProps {
+  routerId?: string;
+  designHash?: string;
+}
+
+export default function MainNav({ routerId, designHash }: MainNavProps) {
+  const current = routerId?.split('/')[1];
+  const {
+    locales: { common, home }
+  } = useApp();
+  const { searchModal, searchButtonRef, onOpen } = useDocSearch();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [common, routerId]);
 
   return (
-    <nav aria-label="Primary navigation" className={styles['main-nav']} ref={ref}>
-      {!hideToggle && (
-        <IconButton
-          circle
-          className={styles['btn-nav-toggle']}
-          appearance="default"
-          icon={arrow ? <ArrowLeftLineIcon /> : <ArrowRightLineIcon />}
-          size="xs"
-          style={{ [rtl ? 'right' : 'left']: showSubmenu ? 310 : 70, width: '24px' }}
-          title={showSubmenu ? locales?.common?.closeMenu : locales?.common?.openMenu}
-          onClick={onToggleMenu}
-        />
-      )}
-
-      <Link href="/">
-        <Logo width={26} height={30} className={styles['logo-sm']} />
-      </Link>
-      <div className={styles['main-nav-header']}>
-        <SearchButton tip={locales?.common?.search} ref={searchButtonRef} onClick={onOpen} />
-        {navItems.map(item => (
-          <ButtonWithTooltip
-            tip={item.tip}
-            key={item.key}
-            href={item.to}
-            as={Link}
-            onClick={event => {
-              onToggleMenu(event, true);
-            }}
-          >
-            {React.cloneElement(
-              item.icon,
-              router.pathname.indexOf(`/${item.key}`) === 0
-                ? {
-                    style: {
-                      fill: '#169de0'
-                    }
-                  }
-                : null
-            )}
-          </ButtonWithTooltip>
-        ))}
-
-        <ButtonWithTooltip
-          tip="GitHub"
-          href="https://github.com/rsuite/rsuite"
-          style={{ padding: 11 }}
-          as="a"
-          target="_blank"
-          className={styles['visible-xs']}
+    <header
+      className={styles.header}
+      data-docs={!!routerId}
+      onKeyDown={event => {
+        if (event.key === 'Escape') setOpen(false);
+      }}
+    >
+      <div className={styles.bar}>
+        <Link href="/" className={styles.brand} aria-label="React Suite">
+          <Logo width={28} height={32} />
+          React Suite
+        </Link>
+        <button
+          className={styles.menu}
+          aria-label={open ? common.closeMenu : common.openMenu}
+          aria-expanded={open}
+          aria-controls="site-navigation"
+          onClick={() => setOpen(!open)}
         >
-          <FaGithub size={16} />
-        </ButtonWithTooltip>
-
-        <NavbarToggle
-          open={showSubmenu}
-          className={classNames(styles['btn-menu-toggle'], 'btn-menu-burger')}
-          onClick={onToggleMenu}
-          aria-controls="sidebar-drawer"
-        />
+          {open ? <LuX /> : <LuMenu />}
+        </button>
+        <nav id="site-navigation" className={styles.links} data-open={open}>
+          <Link
+            href="/guide/overview"
+            aria-current={current === 'guide' ? 'location' : undefined}
+          >
+            {common.guide}
+          </Link>
+          <Link
+            href="/components/overview"
+            aria-current={current === 'components' ? 'location' : undefined}
+          >
+            {common.components}
+          </Link>
+          <Link
+            href="/resources/overview"
+            aria-current={current === 'resources' ? 'location' : undefined}
+          >
+            {home.resources}
+          </Link>
+          <PageToolbar className={styles.toolbar} designHash={designHash} routerId={routerId} />
+        </nav>
+        <button
+          className={styles.search}
+          ref={searchButtonRef}
+          onClick={() => {
+            setOpen(false);
+            onOpen();
+          }}
+          aria-label={common.search}
+        >
+          <LuSearch />
+          <span>{home.search}</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <a
+          className={styles.github}
+          aria-label="GitHub"
+          href="https://github.com/rsuite/rsuite"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <FaGithub />
+        </a>
       </div>
-      <div className={styles['main-nav-footer']}></div>
-      {children}
-
-      {searchModalOpen &&
-        createPortal(
-          <DocSearchModal
-            appId="FS7O6PO8BY"
-            indexName="rsuitejs"
-            apiKey="ea7cf5ab3e88bea1526aad7b15e74a09"
-            initialQuery={initialQuery}
-            onClose={onClose}
-            initialScrollY={typeof window !== 'undefined' ? window.scrollY : undefined}
-            searchParameters={searchParameters}
-            navigator={navigator}
-          />,
-          document.body
-        )}
-    </nav>
+      {searchModal}
+    </header>
   );
-});
-
-export default MainNav;
+}

@@ -1,166 +1,134 @@
-import React, { useEffect, useCallback } from 'react';
-import classNames from 'classnames';
+import React from 'react';
+import { LuArrowUpRight, LuListFilter, LuX } from 'react-icons/lu';
+import { MdOutlineIntegrationInstructions } from 'react-icons/md';
+import { useRouter } from 'next/router';
 import NavGroup from './NavGroup';
 import Link from '@/components/Link';
-import usePages, { type MenuItem } from '@/hooks/usePages';
-import debounce from 'lodash/debounce';
-import scrollTop from 'dom-lib/scrollTop';
+import { matchesPage, type MenuItem } from '@/hooks/usePages';
 import { useApp } from '@/hooks/useApp';
-import { useRouter } from 'next/router';
-import { Sidebar, Nav, Badge } from 'rsuite';
-import { MdOutlineIntegrationInstructions, MdOutlineOpenInNew } from 'react-icons/md';
 import { isNewComponent, isUpdatedComponent } from '@/utils/version';
-import type { Color } from 'rsuite/esm/internals/types';
 import styles from './SideNavbar.module.scss';
 
-const icons = { MdOutlineIntegrationInstructions };
 interface SideNavbarProps {
-  style: React.CSSProperties;
-  onToggleMenu?: (show: boolean) => void;
-  showSubmenu?: boolean;
+  section: MenuItem;
+  onClose?: () => void;
 }
 
-function setSidebarScrollTop() {
-  const sidebar = document.getElementById('sidebar');
-  const top = scrollTop(sidebar);
+export default function SideNavbar({ section, onClose }: SideNavbarProps) {
+  const { pathname } = useRouter();
+  const {
+    language,
+    locales: { docs, common }
+  } = useApp();
+  const [filter, setFilter] = React.useState('');
+  const input = React.useRef<HTMLInputElement>(null);
+  const nav = React.useRef<HTMLElement>(null);
+  const filtering = !!filter.trim();
+  const storageKey = 'SIDEBAR-TOP-' + section.id;
 
-  sessionStorage.setItem('SIDEBAR-TOP', `${top}`);
-}
-
-function initSidebarScrollTop() {
-  const sidebar = document.getElementById('sidebar');
-  const top = sessionStorage.getItem('SIDEBAR-TOP') || 0;
-  if (sidebar) {
-    scrollTop(sidebar, +top);
-  }
-}
-
-export default function SideNavbar(props: SideNavbarProps) {
-  const { onToggleMenu, showSubmenu, style } = props;
-  const router = useRouter();
-  const activeKey = router.pathname.split('/')?.[1];
-  const { language } = useApp();
-
-  const navItems = [];
-  const menuList = usePages();
-  const data = menuList.find(item => item.id === activeKey);
-
-  const { name: activeTitle, icon, children = [] } = data;
-
-  const handleCloseMediaSidebar = useCallback(() => {
-    onToggleMenu(false);
-  }, [onToggleMenu]);
-
-  useEffect(initSidebarScrollTop, []);
-
-  const renderTag = (item: MenuItem) => {
-    if (item.tag) {
-      return (
-        <Badge
-          content={item.tag}
-          color={(item.tagColor as Color) ?? 'blue'}
-          style={{ marginLeft: 5 }}
-        />
-      );
-    }
-
-    if (isNewComponent(item.minVersion)) {
-      return <Badge content="New" color="green" ml={5} />;
-    }
-
-    if (isUpdatedComponent(item.updateVersion)) {
-      return <Badge content="Updated" color="orange" ml={5} />;
-    }
-
-    return null;
-  };
-
-  const renderIcon = (icon?: string) => {
-    if (icon) {
-      const Icon = icons[icon];
-      if (Icon) {
-        return <Icon />;
+  React.useEffect(() => {
+    const list = nav.current;
+    if (!list || onClose) return;
+    list.scrollTop = Number(sessionStorage.getItem(storageKey)) || 0;
+    const active = list.querySelector('[aria-current]');
+    if (active) {
+      const rect = active.getBoundingClientRect();
+      const bounds = list.getBoundingClientRect();
+      if (rect.top < bounds.top || rect.bottom > bounds.bottom) {
+        list.scrollTop += rect.top - bounds.top - list.clientHeight / 3;
       }
     }
-    return null;
-  };
+    return () => sessionStorage.setItem(storageKey, String(list.scrollTop));
+  }, [pathname, storageKey, onClose]);
 
-  const renderItem = (child: MenuItem) => {
-    const pathname = child.url ? child.url : `/${data.id}/${child.id}`;
-    const active = router.pathname === pathname;
+  function renderItem(item: MenuItem) {
+    const href = item.url || `/${section.id}/${item.id}`;
+    const tag =
+      item.tag ||
+      (isNewComponent(item.minVersion)
+        ? 'New'
+        : isUpdatedComponent(item.updateVersion)
+          ? 'Updated'
+          : null);
 
-    const title =
-      language === 'en' || !child.title ? null : (
-        <span className={styles['title-zh']}>{child.title}</span>
-      );
-
-    if (child.target === '_blank' && child.url) {
-      return (
-        <Nav.Item key={child.id} href={child.url} target="_blank">
-          {child.name} {title}
-          <MdOutlineOpenInNew />
-        </Nav.Item>
-      );
-    } else {
-      return (
-        <Nav.Item key={child.id} href={pathname} active={active} as={Link}>
-          {child.name}
-          {title}
-          {renderTag(child)}
-          {renderIcon(child.icon)}
-        </Nav.Item>
-      );
-    }
-  };
-
-  if (children) {
-    children.forEach(child => {
-      if (child.group) {
-        navItems.push(
-          <NavGroup key={child.id} title={child.name}>
-            {child.children?.map(item => {
-              return renderItem(item);
-            })}
-          </NavGroup>
-        );
-        return;
-      }
-
-      navItems.push(renderItem(child));
-    });
+    return (
+      <Link
+        key={item.id}
+        href={href}
+        className={styles.item}
+        target={item.target}
+        aria-current={pathname === href ? 'page' : undefined}
+        onClick={onClose}
+      >
+        <span>{item.name}</span>
+        {language === 'zh' && item.title && <small>{item.title}</small>}
+        {tag && <em>{tag}</em>}
+        {item.icon === 'MdOutlineIntegrationInstructions' && <MdOutlineIntegrationInstructions />}
+        {item.target === '_blank' && <LuArrowUpRight />}
+      </Link>
+    );
   }
+
+  const items = section.children.map(group => {
+    const match = matchesPage(group, filter);
+    if (!group.group) return match ? renderItem(group) : null;
+    const children = group.children.filter(item => match || matchesPage(item, filter));
+    if (!children.length) return null;
+    return (
+      <NavGroup
+        key={group.id}
+        filtering={filtering}
+        title={language === 'zh' && group.title ? group.title : group.name}
+      >
+        {children.map(renderItem)}
+      </NavGroup>
+    );
+  });
 
   return (
-    <>
-      <div
-        id="sidebar-drawer"
-        className={classNames(styles['rs-sidebar-wrapper'], styles['fixed'], {
-          [styles['sidebar-show']]: showSubmenu
-        })}
-        style={style}
-      >
-        <Sidebar>
-          <div className={styles['title-wrapper']}>
-            {icon} {activeTitle}
-          </div>
-          <Nav
-            as="nav"
-            aria-label="Secondary navigation"
-            id="sidebar"
-            className={styles['nav-docs']}
-            vertical
-            onScroll={debounce(setSidebarScrollTop, 500)}
-          >
-            {navItems}
-          </Nav>
-        </Sidebar>
+    <div className={styles.sidebar}>
+      <div className={styles.heading}>
+        <span>Section</span>
+        <strong>{section.name}</strong>
       </div>
-      <div
-        className={classNames(styles['rs-sidebar-backdrop'], {
-          [styles['sidebar-show']]: showSubmenu
-        })}
-        onClick={handleCloseMediaSidebar}
-      />
-    </>
+      <div className={styles.controls}>
+        <div className={styles.filter}>
+          <LuListFilter />
+          <input
+            ref={input}
+            placeholder={docs.filterPages}
+            aria-label={docs.filterPages}
+            value={filter}
+            onChange={event => setFilter(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === 'Escape' && filter) {
+                event.preventDefault();
+                setFilter('');
+              }
+            }}
+          />
+          {filter && (
+            <button
+              type="button"
+              aria-label={docs.clearFilter}
+              onClick={() => {
+                setFilter('');
+                input.current.focus();
+              }}
+            >
+              <LuX />
+            </button>
+          )}
+        </div>
+        {onClose && (
+          <button type="button" aria-label={common.closeMenu} onClick={onClose}>
+            <LuX />
+          </button>
+        )}
+      </div>
+      <nav ref={nav} className={styles.list} aria-label={section.name}>
+        {items.some(Boolean) ? items : <p role="status">{docs.noPages}</p>}
+      </nav>
+    </div>
   );
 }

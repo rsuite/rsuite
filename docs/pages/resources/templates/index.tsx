@@ -1,6 +1,7 @@
 import Page from '@/components/layout/Page';
 import GitHubIcon from '@rsuite/icons/legacy/Github';
-import { Panel, Row, Col, Stack, Button, IconButton } from 'rsuite';
+import { LuArrowUpRight } from 'react-icons/lu';
+import { useApp } from '@/hooks/useApp';
 import styles from './index.module.scss';
 
 interface CardProps {
@@ -13,16 +14,22 @@ interface CardProps {
 const Card = (props: CardProps) => {
   const { viewUrl, sourceUrl, imgUrl, name } = props;
 
+  const {
+    locales: { docs }
+  } = useApp();
   return (
-    <Panel bordered bodyFill className={styles['tpl-card']}>
-      <img src={imgUrl} width="100%" />
-      <Stack className={styles['preview-actions']} justify="center" spacing={6}>
-        <Button appearance="primary" href={viewUrl} target="_blank">
-          View {name}
-        </Button>
-        <IconButton icon={<GitHubIcon />} href={sourceUrl} target="_blank" />
-      </Stack>
-    </Panel>
+    <div className={styles.card}>
+      <a href={viewUrl} target="_blank" rel="noreferrer">
+        <img src={imgUrl} alt="" />
+        <strong>{name}</strong>
+        <span>
+          {docs.viewTemplate} <LuArrowUpRight />
+        </span>
+      </a>
+      <a href={sourceUrl} target="_blank" rel="noreferrer">
+        <GitHubIcon /> {docs.sourceCode}
+      </a>
+    </div>
   );
 };
 
@@ -44,15 +51,11 @@ const resources = [
 export default function Index() {
   return (
     <Page hidePageNav>
-      <Row gutter={20}>
-        {resources.map((item, index) => {
-          return (
-            <Col span={{ xs: 24, sm: 12 }} key={index}>
-              <Card {...item} />
-            </Col>
-          );
-        })}
-      </Row>
+      <div className={styles.grid}>
+        {resources.map(item => (
+          <Card key={item.name} {...item} />
+        ))}
+      </div>
     </Page>
   );
 }

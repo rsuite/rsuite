@@ -1,0 +1,169 @@
+.footer {
+  container-type: inline-size;
+  margin-inline: clamp(20px, 4vw, 50px);
+  padding-block: 48px 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rs-text-secondary);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: clamp(24px, 4cqw, 52px);
+  border-block: 1px solid var(--rs-border-primary);
+  padding-block: clamp(32px, 4cqw, 52px);
+}
+
+.brand,
+.license,
+.bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.identity {
+  p {
+    max-width: 30ch;
+    margin: 14px 0 18px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .brand {
+    color: var(--rs-text-primary);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    vertical-align: top;
+
+    .mark {
+      display: flex;
+    }
+  }
+}
+
+.license {
+  font-size: 13px;
+
+  svg {
+    font-size: 16px;
+  }
+}
+
+.group {
+  h2 {
+    margin: 0 0 12px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--rs-text-primary);
+    line-height: 30px;
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+  }
+}
+
+.bottom {
+  padding-block: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  font-size: 13px;
+
+  > span {
+    margin-inline-end: auto;
+  }
+
+  a {
+    flex-shrink: 0;
+    min-height: 36px;
+  }
+
+  svg {
+    font-size: 16px;
+  }
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: var(--rs-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer .brand:hover {
+  text-decoration: none;
+}
+
+@container (width < 960px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px 16px;
+  }
+
+  .identity {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+
+    p {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin: 12px 0 0;
+      max-width: none;
+    }
+  }
+}
+
+@container (width < 650px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .group {
+    h2 {
+      margin-bottom: 6px;
+    }
+
+    a {
+      min-height: 38px;
+    }
+  }
+
+  .bottom {
+    gap: 12px;
+    flex-wrap: wrap;
+
+    > span {
+      flex-basis: 100%;
+    }
+  }
+}
+
+@container (width < 300px) {
+  .identity {
+    display: block;
+
+    p {
+      margin-bottom: 10px;
+    }
+  }
+}

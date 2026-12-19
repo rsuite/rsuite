@@ -16,10 +16,7 @@ export default function Logo({ width, height, className = '', style }: LogoProps
   return (
     <div
       style={styles}
-      className={classNames(
-        'rsuite-logo logo-animated logo-animated-delay-half-seconds bounce-in',
-        className
-      )}
+      className={classNames('rsuite-logo', className)}
     >
       <svg
         viewBox="0 0 120 138"

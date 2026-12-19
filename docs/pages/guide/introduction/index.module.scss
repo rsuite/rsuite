@@ -1,0 +1,67 @@
+.start {
+  container-type: inline-size;
+  margin: 26px 0;
+  border-radius: 16px;
+  border: 1px solid var(--home-line);
+  overflow: hidden;
+  background: #000;
+  > div {
+    background: url('/images/component-deck.webp') right -5cqw top 40% / 55% auto no-repeat;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #fff;
+    padding: clamp(24px, 7cqw, 56px) 5cqw;
+  }
+  strong {
+    flex-basis: 100%;
+    font-weight: 550;
+    font-size: clamp(27px, 7cqw, 54px);
+    letter-spacing: -0.05em;
+    line-height: 1.18;
+    margin-bottom: 12px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 32px;
+    font-weight: 500;
+    font-size: 14px;
+    background: #141416;
+    color: white;
+    border: 1px solid #333;
+    padding: 10px 15px;
+    text-decoration: none;
+    &:first-of-type {
+      background: #fff;
+      color: #000;
+      border-color: white;
+    }
+    &:hover {
+      background: #cce2ff;
+      color: #111;
+    }
+  }
+  &:dir(rtl) > div {
+    background-position: left -5cqw top 40%;
+  }
+  &:dir(rtl) a:first-of-type svg {
+    transform: rotate(180deg);
+  }
+  @container (width < 580px) {
+    a {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+    strong {
+      flex-basis: auto;
+    }
+    > div {
+      flex-direction: column;
+      align-items: start;
+      gap: 8px;
+    }
+  }
+}

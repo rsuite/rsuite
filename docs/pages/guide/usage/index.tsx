@@ -11,14 +11,14 @@ const frameworks = [
     name: 'Next.js(App)',
     icon: SiNextdotjs,
     link: '/guide/use-next-app/',
-    color: '#000'
+    color: 'var(--rs-text-primary)'
   },
 
   {
     name: 'Next.js(Pages)',
     icon: SiNextdotjs,
     link: '/guide/use-next-pages/',
-    color: '#000'
+    color: 'var(--rs-text-primary)'
   },
   {
     name: 'Vite',

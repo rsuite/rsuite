@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 import React, { useEffect } from 'react';
 import Head from './Head';
-import PageContainer from './PageContainer';
+import Frame from './Frame';
 import components from '@/component.config.json';
 import scrollIntoView from '@/utils/scrollIntoView';
 import CustomCodeView, { CustomCodeViewProps } from '@/components/CodeView';
@@ -12,9 +12,21 @@ import { useApp } from '@/hooks/useApp';
 import { getTitle, getDescription } from '@/utils/parseHTML';
 import { installCarbon, installBadges } from '@/components/scripts';
 import type { MenuItem } from '@/hooks/usePages';
+import {
+  AccessibilityIllustration,
+  CompositionIllustration,
+  PerformanceIllustration,
+  RtlIllustration,
+  ThemeIllustration
+} from './DocIllustration';
 
 const defaultInDocsComponents = {
-  'install-guide': InstallGuide
+  'install-guide': InstallGuide,
+  'composition-illustration': CompositionIllustration,
+  'accessibility-illustration': AccessibilityIllustration,
+  'performance-illustration': PerformanceIllustration,
+  'rtl-illustration': RtlIllustration,
+  'theme-illustration': ThemeIllustration
 };
 
 export interface PageContentProps extends CustomCodeViewProps {
@@ -24,12 +36,14 @@ export interface PageContentProps extends CustomCodeViewProps {
   tabExamples?: any[];
   children?: React.ReactNode;
   hidePageNav?: boolean;
+  submenu?: boolean;
   inDocsComponents?: Record<string, React.ComponentType>;
 }
 
 const PageContent = (props: PageContentProps) => {
+  const { pathname } = useRouter();
   const {
-    category = 'components',
+    category = pathname.split('/')[1],
     dependencies,
     children,
     hidePageNav,
@@ -39,20 +53,13 @@ const PageContent = (props: PageContentProps) => {
   } = props;
 
   const { localePath } = useApp();
-  const router = useRouter();
-  const pathname = router.pathname;
-  const id = pathname.match(new RegExp(`/${category}/(\\S*)`))?.[1];
-
-  // Find component metadata first
-  let component: MenuItem;
-
-  components.forEach(group => {
-    group.children?.forEach(item => {
-      if (item.id === id || item.name === id) {
-        component = item;
-      }
-    });
-  });
+  const id = pathname.split('/')[2];
+  const component: MenuItem =
+    category === 'components'
+      ? components
+          .flatMap<MenuItem>(group => group.children || [])
+          .find(item => item.id === id || item.name === id)
+      : undefined;
 
   const context = require(`../../pages${pathname}${localePath}/index.md`).default;
   const title = getTitle(context);
@@ -80,7 +87,7 @@ const PageContent = (props: PageContentProps) => {
   }, []);
 
   return (
-    <PageContainer designHash={designHash} routerId={pathname} hidePageNav={hidePageNav}>
+    <Frame submenu={props.submenu} designHash={designHash} hidePageNav={hidePageNav}>
       {pageHead}
 
       {fragments.map((item, index) => {
@@ -134,7 +141,7 @@ const PageContent = (props: PageContentProps) => {
       })}
 
       {children}
-    </PageContainer>
+    </Frame>
   );
 };
 

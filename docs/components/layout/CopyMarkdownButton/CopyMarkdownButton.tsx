@@ -4,7 +4,8 @@ import { FaMarkdown, FaCheck } from 'react-icons/fa';
 import ArrowDownIcon from '@rsuite/icons/ArrowDown';
 import { SiOpenai, SiAnthropic } from 'react-icons/si';
 import { BsFiletypeTxt } from 'react-icons/bs';
-import useClipboard from '@/hooks/useClipboard';
+import copy from 'copy-to-clipboard';
+import { useApp } from '@/hooks/useApp';
 import styles from './CopyMarkdownButton.module.scss';
 
 interface CopyMarkdownButtonProps {
@@ -13,7 +14,15 @@ interface CopyMarkdownButtonProps {
 }
 
 export default function CopyMarkdownButton({ category, pageName }: CopyMarkdownButtonProps) {
-  const { copied, copyToClipboard } = useClipboard();
+  const {
+    locales: { docs }
+  } = useApp();
+  const [status, setStatus] = React.useState<'copyPage' | 'copied' | 'copyError'>('copyPage');
+  React.useEffect(() => {
+    if (status === 'copyPage') return;
+    const timer = setTimeout(() => setStatus('copyPage'), 2000);
+    return () => clearTimeout(timer);
+  }, [status]);
 
   if (!category || !pageName) return null;
 
@@ -25,9 +34,9 @@ export default function CopyMarkdownButton({ category, pageName }: CopyMarkdownB
       }
 
       const markdown = await response.text();
-      copyToClipboard(markdown);
-    } catch (error) {
-      console.error('Failed to copy markdown:', error);
+      setStatus(copy(markdown) ? 'copied' : 'copyError');
+    } catch {
+      setStatus('copyError');
     }
   };
 
@@ -91,13 +100,14 @@ export default function CopyMarkdownButton({ category, pageName }: CopyMarkdownB
       <ButtonGroup>
         <Button
           size="sm"
-          startIcon={copied ? <FaCheck /> : <FaMarkdown />}
+          aria-live="polite"
+          startIcon={status === 'copied' ? <FaCheck /> : <FaMarkdown />}
           onClick={handleCopyMarkdown}
         >
-          Copy Page
+          {docs[status]}
         </Button>
         <Whisper placement="bottomEnd" trigger="click" speaker={renderMenu}>
-          <IconButton size="sm" icon={<ArrowDownIcon />} />
+          <IconButton aria-label={docs.pageActions} size="sm" icon={<ArrowDownIcon />} />
         </Whisper>
       </ButtonGroup>
     </div>

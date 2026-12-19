@@ -1,201 +1,257 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Button, Dropdown, ProgressCircle, Slider, Toggle } from 'rsuite';
+import tinycolor from 'tinycolor2';
+import Link from '@/components/Link';
+import {
+  LuArrowUpRight,
+  LuChevronDown,
+  LuRotateCcw,
+  LuCheck,
+  LuCopy,
+  LuSun,
+  LuSunrise,
+  LuMoon,
+  LuLayoutDashboard
+} from 'react-icons/lu';
 import ColorPicker from '@/components/ColorPicker';
-import AdminFrame from '@/components/resources/palette/AdminFrame/AdminFrame';
-import FakeBrowser from '@/components/FakeBrowser';
+import { ColorModal, ColorMeta } from '@/components/ColorPalette';
+import PhotoStudio from './PhotoStudio';
 import useClipboard from '@/hooks/useClipboard';
-import { readThemeName } from '@/utils/themeHelpers';
-import { Grid, HStack, Dropdown, ModalProps } from 'rsuite';
-import { ColorMeta, ColorGroup, ColorModal } from '@/components/ColorPalette';
-import { getPalette } from '@/utils/palette';
 import { useApp } from '@/hooks/useApp';
+import { getPalette } from '@/utils/palette';
+import { generatePaletteCss } from '@/utils/generatePaletteCss';
+import AlpineLandscape from './AlpineLandscape';
 import styles from './ThemeSection.module.scss';
 
-const colors: ColorMeta[] = [
-  '50',
-  '100',
-  '200',
-  '300',
-  '400',
-  '500',
-  '600',
-  '700',
-  '800',
-  '900'
-].map(level => ({
-  level,
-  cssVar: `--rs-primary-${level}`
-}));
+const colors = ['#347BFF', '#F36449', '#975CFC', '#16B592', '#E59A2E'];
 
-const getThemeIsDefault = () => ['light', null].includes(readThemeName());
+const defaultLight = 72;
 
-interface PreviewProps {
-  themeColor: string;
+interface ControlsProps {
+  palette: ColorMeta[];
+  onSelect: (color: ColorMeta) => void;
+  expanded: boolean;
+  onExpand: () => void;
 }
 
-function ColorCards(props: { container: ModalProps['container'] }) {
-  const { container } = props;
-  const [color, setColor] = useState<ColorMeta | null>(null);
-  const { locales } = useApp();
-  return (
-    <>
-      <ColorGroup
-        colors={colors}
-        useCssVar
-        className={styles['theme-color-row']}
-        colorboxClassName={styles['theme-color-box']}
-        onShowColor={(color, event) => {
-          const colorVal = getComputedStyle(event.target as HTMLElement).backgroundColor;
-
-          color.rgb = colorVal;
-
-          setColor(color);
-        }}
-      />
-      <ColorModal
-        color={color}
-        open={!!color}
-        title={locales?.home?.themePrimaryColor}
-        onClose={() => setColor(null)}
-        container={container}
-      />
-    </>
-  );
-}
-
-function colorLog(key: string, value: string) {
-  const keyStyle = 'background: #606060; color: #fff; border-radius: 3px 0 0 3px;';
-  const valueStyle = `background: ${value}; color: #fff; border-radius: 0 3px 3px 0;`;
-  console.log(`%c ${key}: %c ${value} `, keyStyle, valueStyle);
-}
-
-function Preview({ themeColor }: PreviewProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const { theme } = useApp();
-  const [isStyleLoaded, setIsStyleLoaded] = useState(false);
-  const styleId = 'dynamic-palette-styles';
-
-  // Function to update SCSS styles
-  const updateScssStyles = useCallback(() => {
-    const themeIsDefault = getThemeIsDefault();
-
-    // Create or update style element
-    let styleElement = document.getElementById(styleId) as HTMLStyleElement;
-
-    if (!styleElement) {
-      styleElement = document.createElement('style');
-      styleElement.id = styleId;
-      document.head.appendChild(styleElement);
-    }
-
-    // Fetch dynamically generated SCSS
-    const fetchDynamicStyles = async () => {
-      try {
-        setIsStyleLoaded(false);
-        const response = await fetch(
-          `/api/palette?color=${encodeURIComponent(themeColor)}&theme=${themeIsDefault ? 'light' : theme}`
-        );
-
-        if (!response.ok) {
-          throw new Error('Failed to load dynamic styles');
-        }
-
-        const cssContent = await response.text();
-        styleElement.textContent = `#palettePreview {
-        ${cssContent}
-        }`;
-        setIsStyleLoaded(true);
-
-        colorLog('Current theme color', themeColor);
-      } catch (error) {
-        console.error('Error loading dynamic styles:', error);
-      }
-    };
-
-    fetchDynamicStyles();
-  }, [themeColor, theme]);
-
-  useEffect(() => {
-    updateScssStyles();
-
-    // Cleanup on unmount
-    return () => {
-      const styleElement = document.getElementById(styleId);
-      if (styleElement) {
-        styleElement.remove();
-      }
-    };
-  }, [updateScssStyles]);
+function Controls({ palette, onSelect, expanded, onExpand }: ControlsProps) {
+  const {
+    locales: { home }
+  } = useApp();
+  const [light, setLight] = useState(defaultLight);
+  const [showPalette, setShowPalette] = useState(false);
+  const LightIcon = light < 15 ? LuMoon : light < 55 ? LuSunrise : LuSun;
 
   return (
-    <div className={styles['palette-preview']} id="palettePreview" ref={rootRef}>
-      <ColorCards container={() => rootRef.current} />
-      <FakeBrowser className={styles['fake-browser']}>
-        <AdminFrame loading={!isStyleLoaded} />
-      </FakeBrowser>
+    <div className={styles.console}>
+      <div className={styles.controls}>
+        <div className={styles.reading}>
+          <ProgressCircle
+            w={46}
+            width={46}
+            percent={light}
+            strokeWidth={7}
+            strokeColor="var(--rs-primary-500)"
+            aria-label={home.sunlight}
+            renderInfo={() => <LightIcon size={20} aria-hidden />}
+          />
+          <strong>{home.sunlight}</strong>
+          <span>{light}%</span>
+          <Button
+            appearance="subtle"
+            title={home.reset}
+            aria-label={home.reset}
+            onClick={() => {
+              setLight(defaultLight);
+              setShowPalette(false);
+            }}
+          >
+            <LuRotateCcw size={17} aria-hidden />
+          </Button>
+        </div>
+        <Slider
+          value={light}
+          onChange={setLight}
+          tooltip={false}
+          aria-label={home.sunlight}
+          aria-valuetext={light + '%'}
+          progress
+        />
+        <Toggle
+          className={styles.option}
+          labelPlacement="start"
+          checked={showPalette}
+          onChange={setShowPalette}
+        >
+          {home.showShades}
+        </Toggle>
+        <Button
+          appearance="primary"
+          className={styles.expand}
+          aria-expanded={expanded}
+          aria-controls="dashboard"
+          onClick={onExpand}
+        >
+          <LuLayoutDashboard aria-hidden />
+          {home.dashboard}
+          <LuChevronDown aria-hidden />
+        </Button>
+      </div>
+      <div className={styles.landscape}>
+        <AlpineLandscape palette={palette} light={light} />
+        {showPalette && (
+          <div className={styles.shades}>
+            {palette.map(item => (
+              <button
+                type="button"
+                key={item.level}
+                style={{ backgroundColor: item.hex, color: shadeText(item.hex) }}
+                aria-label={home.themePrimaryColor + ' ' + item.level + ' ' + item.hex}
+                title={item.hex}
+                onClick={() => onSelect(item)}
+              >
+                {item.level}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
-function CopyButton({ color }: { color: string }) {
-  const { copyToClipboard, copied } = useClipboard();
-  const { locales } = useApp();
-
-  const handleCopy = useCallback(
-    (eventKey: string) => {
-      const colors = getPalette(color);
-
-      if (eventKey === 'css') {
-        const text = colors.map(item => `${item.cssName}: ${item.hex};`).join('\n');
-        copyToClipboard(text);
-      } else if (eventKey === 'scss') {
-        const text = colors.map(item => `${item.scssName}: ${item.hex};`).join('\n');
-
-        copyToClipboard(text);
-      }
-    },
-    [color, copyToClipboard]
-  );
-
-  return (
-    <Dropdown title={copied ? locales?.home?.themeCopied : locales?.home?.themeCopy} onSelect={handleCopy}>
-      <Dropdown.Item eventKey="css">{locales?.home?.themeCopyCss}</Dropdown.Item>
-      <Dropdown.Item eventKey="scss">{locales?.home?.themeCopyScss}</Dropdown.Item>
-    </Dropdown>
-  );
+function shadeText(hex: string) {
+  return tinycolor.mostReadable(hex, ['#000', '#fff']).toHexString();
 }
 
-function ThemeSection() {
-  const [color, setColor] = useState('#3498FF');
-  const { locales } = useApp();
-
-  const handleChangeComplete = useCallback(({ hex: color }) => {
-    setColor(color);
+export default function ThemeSection() {
+  const {
+    locales: { home },
+    theme: [theme],
+    styleLoaded
+  } = useApp();
+  const [color, setColor] = useState(colors[0]);
+  const [selected, setSelected] = useState<ColorMeta | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    const openDashboard = () => {
+      if (window.location.hash === '#dashboard') {
+        setExpanded(true);
+        requestAnimationFrame(() => document.getElementById('dashboard')?.scrollIntoView());
+      }
+    };
+    openDashboard();
+    window.addEventListener('hashchange', openDashboard);
+    return () => window.removeEventListener('hashchange', openDashboard);
   }, []);
 
+  const { copyToClipboard, copied } = useClipboard();
+  const palette = getPalette(color);
+
+  const lightTheme = !styleLoaded || theme === 'light';
+
+  // Prefer white labels when one shade deeper gives enough contrast.
+  const shift =
+    !tinycolor.isReadable(palette[5].hex, '#fff') && tinycolor.isReadable(palette[6].hex, '#fff')
+      ? 1
+      : 0;
+  const button = palette[shift + (lightTheme ? 5 : 7)].hex;
+  const hover = palette[shift + 6].hex;
+  const active = palette[shift + (lightTheme ? 7 : 5)].hex;
+
+  function copy(format: string) {
+    const key = format === 'css' ? 'cssName' : 'scssName';
+    copyToClipboard(palette.map(item => item[key] + ': ' + item.hex + ';').join('\n'));
+  }
+
   return (
-    <section className={styles['theme-section']} id="theme">
-      <Grid fluid>
-        <div className={styles['section-header']}>
-          <div className={styles['section-badge']}>{locales?.home?.themeBadge}</div>
-          <h2 className={styles['section-title']}>{locales?.home?.themeTitle}</h2>
-          <p className={styles['section-description']}>
-            {locales?.home?.themeSubtitle}
-          </p>
-          
-          <div className={styles['color-controls']}>
-            <HStack spacing={12} justify="center" wrap>
-              <ColorPicker color={color} onChangeComplete={handleChangeComplete} />
-              <CopyButton color={color} />
-            </HStack>
+    <section className={styles.section} id="theme">
+      <div className={styles.inner}>
+        <div className={styles.heading}>
+          <div>
+            <h2>
+              {home.themeTitle}
+              <br />
+              {home.themeSecond}
+            </h2>
+            <p>{home.themeSubtitle}</p>
+            <div className={styles.presets}>
+              {colors.map(hex => (
+                <button
+                  key={hex}
+                  aria-label={hex}
+                  aria-pressed={hex === color}
+                  style={{ backgroundColor: hex }}
+                  onClick={() => setColor(hex)}
+                >
+                  {hex === color && <LuCheck />}
+                </button>
+              ))}
+              <ColorPicker color={color} onChangeComplete={({ hex }) => setColor(hex)} />
+            </div>
+            <div className={styles.picker}>
+              <Dropdown
+                title={copied ? home.themeCopied : home.themeCopy}
+                icon={<LuCopy />}
+                onSelect={copy}
+                placement="bottomStart"
+              >
+                <Dropdown.Item eventKey="css">{home.themeCopyCss}</Dropdown.Item>
+                <Dropdown.Item eventKey="scss">{home.themeCopyScss}</Dropdown.Item>
+              </Dropdown>
+              <Link className={styles.more} href="/guide/css-variables">
+                {home.feature2Title}
+                <LuArrowUpRight />
+              </Link>
+            </div>
+          </div>
+          <div className={styles.fan} style={{ '--tint': color } as React.CSSProperties}>
+            {palette.map((item, index) => (
+              <button
+                key={item.level}
+                style={
+                  {
+                    backgroundColor: item.hex,
+                    color: shadeText(item.hex),
+                    '--rotation': (index - 4.5) * 14 + 'deg'
+                  } as React.CSSProperties
+                }
+                aria-label={home.themePrimaryColor + ' ' + item.level + ' ' + item.hex}
+                title={item.hex}
+                onClick={() => setSelected(item)}
+              >
+                <span>{item.level}</span>
+              </button>
+            ))}
           </div>
         </div>
-
-        <div className={styles['preview-container']}>
-          <Preview themeColor={color} />
+        <div id="palettePreview" className={styles.preview}>
+          <style>{`#palettePreview {
+            ${generatePaletteCss(color, lightTheme)}
+            --rs-btn-primary-bg: ${button};
+            --rs-btn-primary-hover-bg: ${hover};
+            --rs-btn-primary-active-bg: ${active};
+            --preview-text: ${shadeText(button)};
+            --preview-hover-text: ${shadeText(hover)};
+            --preview-active-text: ${shadeText(active)};
+          }`}</style>
+          <ColorModal
+            color={selected}
+            open={!!selected}
+            title={home.themePrimaryColor}
+            onClose={() => setSelected(null)}
+          />
+          <Controls
+            palette={palette}
+            expanded={expanded}
+            onExpand={() => setExpanded(!expanded)}
+            onSelect={setSelected}
+          />
+          <div className={styles.dashboard} id="dashboard" hidden={!expanded}>
+            <PhotoStudio colors={colors} color={color} onColor={setColor} />
+          </div>
         </div>
-      </Grid>
+      </div>
     </section>
   );
 }
-
-export default ThemeSection;

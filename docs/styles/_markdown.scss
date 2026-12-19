@@ -11,11 +11,64 @@
   // Variables
   --rs-color-muted: #818b981f;
 
+  color: var(--docs-text, var(--rs-text-primary));
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+
+  > p {
+    margin: 12px 0;
+  }
+  > p > img {
+    max-width: 100%;
+    height: auto;
+  }
+  > p:first-of-type {
+    color: var(--home-body);
+  }
+  > hr {
+    margin: 26px 0;
+    border-color: var(--home-line);
+  }
+  a:not(.page-heading-anchor) {
+    color: var(--home-accent);
+    text-underline-offset: 3px;
+  }
+  h1 + p,
+  h1 + #badge-container + p {
+    color: var(--home-body);
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 70ch;
+  }
+  #badge-container {
+    align-items: center;
+    #min-version-badge {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--home-line);
+      color: var(--home-body);
+      font: 12px/16px var(--font-family-mono);
+    }
+  }
+  .page-heading-anchor {
+    color: var(--home-accent);
+    opacity: 0;
+    text-decoration: none;
+    font-size: 0.75em;
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+  .page-heading:hover .page-heading-anchor {
+    opacity: 1;
+  }
   /* ===== Typography ===== */
 
   // Headings
   h1 {
-    font-size: 28px;
+    font-size: clamp(34px, 3.2vw, 46px);
+    letter-spacing: -0.045em;
 
     code {
       font-size: 14px;
@@ -25,13 +78,13 @@
 
   h2 {
     font-size: 24px;
-    font-weight: bold;
-    margin-top: calc(var(--rs-spacing) * 8);
+    letter-spacing: -0.025em;
+    margin-top: 44px;
   }
 
   h3 {
-    font-size: 18px;
-    margin-top: calc(var(--rs-spacing) * 6);
+    font-size: 19px;
+    margin-top: 32px;
 
     code {
       font-size: 18px !important;
@@ -45,7 +98,9 @@
 
   // Page heading styles
   .page-heading {
-    margin-bottom: calc(var(--rs-spacing) * 4);
+    font-weight: 600;
+    color: var(--home-title);
+    margin-bottom: 14px;
     line-height: 1.2;
     display: flex;
     align-items: center;
@@ -83,23 +138,21 @@
 
     td,
     th {
-      padding: 10px;
-      border-style: solid;
-      border-width: 1px;
-      border-color: var(--rs-border-primary);
-      word-break: break-all;
+      padding: 13px 12px;
+      font-size: 14px;
+      border-block-end: 1px solid var(--home-line);
+      overflow-wrap: anywhere;
 
       &:first-child {
         word-break: normal;
       }
     }
 
-    tr:nth-child(2n) {
-      background-color: var(--rs-bg-well);
-    }
-
     th {
-      text-align: left;
+      background: var(--docs-canvas);
+      color: var(--home-title);
+      font-size: 13px;
+      text-align: start;
     }
   }
 
@@ -140,7 +193,7 @@
       white-space: break-spaces;
       background-color: var(--rs-color-muted);
       border-radius: 6px;
-      color: var(--rs-text-primary);
+      color: var(--docs-text, var(--rs-text-primary));
     }
   }
 
@@ -148,7 +201,19 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
+
+    img {
+      width: 100%;
+      border: 1px solid var(--home-line);
+      border-radius: 12px;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--home-accent) 8%, transparent);
+    }
   }
+
+}
+
+@media (max-width: 720px) {
+  .rcv-markdown .grid-cols-3 { grid-template-columns: 1fr; }
 }
 
 /* ===== Code Blocks ===== */

@@ -65,12 +65,8 @@ function createMinVersionBadge(minVersion: string) {
   badge.rel = 'noopener noreferrer';
   badge.id = 'min-version-badge';
   badge.className = 'rs-stack-item';
-  const img = document.createElement('img');
-  img.src = `https://img.shields.io/badge/version->=${minVersion}-blue`;
-  img.alt = `Supported from version ${minVersion}`;
-  img.title = `Supported from version ${minVersion}`;
-
-  badge.appendChild(img);
+  badge.textContent = `≥ v${minVersion}`;
+  badge.title = `Supported from version ${minVersion}`;
 
   return badge;
 }
@@ -86,7 +82,8 @@ export function installBadges({
     return;
   }
 
-  const pageHeader = document.querySelector('.page-heading');
+  const pageHeader = document.querySelector('h1.page-heading');
+  if (!pageHeader) return;
   const badgeContainer = document.createElement('div');
   badgeContainer.className = 'rs-stack';
   badgeContainer.id = 'badge-container';

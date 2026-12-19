@@ -1,8 +1,8 @@
 import React from 'react';
 import Page from '@/components/layout/Page';
-import { Panel, Row, Col } from 'rsuite';
 import { ResourcesDesign, ResourcesFigma, ResourcesSketch } from '@/components/icons';
 import { useApp } from '@/hooks/useApp';
+import styles from '@/components/resources/ResourceCards.module.scss';
 
 interface CardProps {
   header: React.ReactNode;
@@ -15,21 +15,14 @@ const Card = (props: CardProps) => {
   const { header, description, icon, href } = props;
 
   return (
-    <Panel
-      bordered
-      bodyFill
-      style={{ display: 'block', height: 267, textDecoration: 'none', marginBottom: 10 }}
-      as="a"
-      href={href}
-      target="_blank"
-    >
-      <div style={{ padding: 20, textAlign: 'center', background: '#000' }}>{icon}</div>
-      <Panel header={header}>
-        <p>
-          <small>{description}</small>
-        </p>
-      </Panel>
-    </Panel>
+    <a className={styles.card} href={href} target="_blank" rel="noreferrer">
+      <div className={styles.visual}>{icon}</div>
+      <div className={styles.content}>
+        <strong>{header}</strong>
+        <p>{description}</p>
+        <span>Open resource ↗</span>
+      </div>
+    </a>
   );
 };
 
@@ -65,15 +58,11 @@ export default function Index() {
 
   return (
     <Page hidePageNav>
-      <Row>
+      <div className={styles.grid}>
         {resources.map((item, index) => {
-          return (
-            <Col md={6} sm={12} xs={24} key={index}>
-              <Card {...item} />
-            </Col>
-          );
+          return <Card {...item} key={index} />;
         })}
-      </Row>
+      </div>
     </Page>
   );
 }

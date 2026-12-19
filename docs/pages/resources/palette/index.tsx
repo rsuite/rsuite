@@ -6,6 +6,7 @@ import DefaultPage from '@/components/layout/Page';
 import FakeBrowser from '@/components/FakeBrowser';
 import useClipboard from '@/hooks/useClipboard';
 import { readThemeName } from '@/utils/themeHelpers';
+import { generatePaletteCss } from '@/utils/generatePaletteCss';
 import { HStack, VStack, Dropdown, ModalProps } from 'rsuite';
 import { ColorMeta, ColorGroup, ColorModal } from '@/components/ColorPalette';
 import { getPalette } from '@/utils/palette';
@@ -88,31 +89,11 @@ function Preview({ themeColor }: PreviewProps) {
       document.head.appendChild(styleElement);
     }
 
-    // Fetch dynamically generated SCSS
-    const fetchDynamicStyles = async () => {
-      try {
-        setIsStyleLoaded(false);
-        const response = await fetch(
-          `/api/palette?color=${encodeURIComponent(themeColor)}&theme=${themeIsDefault ? 'light' : theme}`
-        );
-
-        if (!response.ok) {
-          throw new Error('Failed to load dynamic styles');
-        }
-
-        const cssContent = await response.text();
-        styleElement.textContent = `#palettePreview {
-        ${cssContent}
-        }`;
-        setIsStyleLoaded(true);
-
-        colorLog('Current theme color', themeColor);
-      } catch (error) {
-        console.error('Error loading dynamic styles:', error);
-      }
-    };
-
-    fetchDynamicStyles();
+    setIsStyleLoaded(false);
+    const cssContent = generatePaletteCss(themeColor, themeIsDefault);
+    styleElement.textContent = `#palettePreview { ${cssContent} }`;
+    setIsStyleLoaded(true);
+    colorLog('Current theme color', themeColor);
   }, [themeColor, theme]);
 
   useEffect(() => {

@@ -2,6 +2,8 @@
 
 React Suite 一直在组件的灵活性与简易性之间寻找平衡，让组件封装尽可能的简单灵活。
 
+<!--{include:<composition-illustration>}-->
+
 ## 组件属性
 
 ### `as` 属性

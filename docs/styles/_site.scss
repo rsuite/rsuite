@@ -1,0 +1,48 @@
+@mixin appearance {
+  --home-bg: #fafafa;
+  --home-panel: #fff;
+  --home-title: #111113;
+  --home-body: #5b5c62;
+  --home-muted: #5b6a81;
+  --home-line: #dedfe3;
+  --home-accent: #1762dc;
+  --home-surface: #fff;
+  --home-selected: #e9edf5;
+  --home-code-keyword: #9e361d;
+  --home-code-string: #1459b8;
+  --home-shadow: 0 16px 48px rgb(28 48 80 / 10%), 0 0 0 1px var(--home-line);
+
+  background: var(--home-surface);
+  color: var(--home-title);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  :global(.rs-theme-dark) &,
+  :global(.rs-theme-high-contrast) & {
+    --home-surface: #000;
+    --home-selected: #202125;
+    --home-code-keyword: #ff9e84;
+    --home-code-string: #9bcbff;
+    --home-shadow: 0 24px 50px #0008, 0 0 0 1px #ffffff20;
+  }
+
+  :global(.rs-theme-dark) & {
+    --home-bg: #040405;
+    --home-panel: #101012;
+    --home-title: #f6f8ff;
+    --home-body: #abacb2;
+    --home-muted: #9b9ca3;
+    --home-line: #262628;
+    --home-accent: #6ca8ff;
+  }
+
+  :global(.rs-theme-high-contrast) & {
+    --home-bg: #000;
+    --home-panel: #000;
+    --home-title: #fff;
+    --home-body: #fff;
+    --home-muted: #fff;
+    --home-line: #a7b1c3;
+    --home-accent: #ffed55;
+  }
+}

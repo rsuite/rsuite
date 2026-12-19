@@ -1,0 +1,19 @@
+.illustration {
+  margin: 28px 0 34px;
+  overflow: hidden;
+  border: 1px solid var(--home-line);
+  border-radius: 14px;
+  background: var(--home-surface);
+}
+
+.illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+}
+
+@media (max-width: 640px) {
+  .illustration { margin-block: 22px; }
+  .illustration svg { min-height: 140px; }
+}

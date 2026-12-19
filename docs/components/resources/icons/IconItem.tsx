@@ -21,13 +21,15 @@ const IconItem = (props: IconItemProps) => {
   );
 
   return (
-    <div
+    <button
+      type="button"
+      aria-label={name}
+      title={name}
       className={classnames(styles['icon-item'], { [styles['new-icon']]: newIcon })}
-      tabIndex={0}
       onClick={handleSelect}
     >
       <IconComponent className={styles['icon-svg']} {...rest} />
-    </div>
+    </button>
   );
 };
 

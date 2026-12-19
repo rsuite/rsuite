@@ -47,9 +47,7 @@ function IconList() {
             {locales?.resourcesIcons.searchNoResults} &quot;<strong>{keyword}</strong>&quot;
           </p>
           <hr />
-          <p className={styles['icon-list-no-results-help']}>
-            {locales?.resourcesIcons.tryOther}
-          </p>
+          <p className={styles['icon-list-no-results-help']}>{locales?.resourcesIcons.tryOther}</p>
           <ul>
             <li>
               <Link href="/components/icon/#font-awesome-icons">Font awesome icons</Link>
@@ -86,7 +84,8 @@ function IconList() {
       <InputGroup inside size="lg" className={styles['icon-search-input']}>
         <Input
           type="text"
-          placeholder={`Search ${iconList.length} icons ...`}
+          aria-label={locales.common.searchIcon}
+          placeholder={`${locales.common.searchIcon} (${iconList.length})`}
           onChange={setKeyword}
         />
         <InputGroup.Addon>

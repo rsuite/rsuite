@@ -1,6 +1,6 @@
 # Button
 
-Commonly used operating buttons。
+Use a button to trigger an action, such as saving changes or submitting a form.
 
 ## Import
 

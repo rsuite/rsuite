@@ -11,6 +11,16 @@
   }
 }
 
+.current-version {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding-inline: 6px;
+  color: var(--home-body);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
 @media (max-width: vars.$screen-md) {
   .page-toolbar {
     display: none !important;

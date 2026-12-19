@@ -1,12 +1,12 @@
 # Introduction
 
-👋 Hello! Welcome to the React Suite documentation!
+Start with installation, then explore the components you can use in your first interface.
 
 ## What is React Suite?
 
-React Suite is a set of React components. It is committed to providing high-quality and comprehensive React components to help developers quickly build web applications.
+React Suite is a React component library for building dashboards, forms and data tables. It includes TypeScript definitions, accessible controls and built-in themes.
 
-![React Suite](https://rsuitejs.com/images/react-suite.png)
+<!--{include:<start-links>}-->
 
 ## Release Notes
 

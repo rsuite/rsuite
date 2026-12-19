@@ -1,85 +1,84 @@
-import { useMemo, useState } from 'react';
-import usePages, { type MenuItem } from '@/hooks/usePages';
+import React, { useState } from 'react';
+import usePages, { matchesPage } from '@/hooks/usePages';
 import DefaultPage from '@/components/layout/Page';
-import SearchIcon from '@rsuite/icons/Search';
+import { LuLayoutGrid, LuSearch, LuX } from 'react-icons/lu';
 import { CategorizedList } from '@/components/overview/CategorizedList';
 import { SortedList } from '@/components/overview/SortedList';
 import { useApp } from '@/hooks/useApp';
-import { ButtonGroup, HStack, IconButton, Input, InputGroup, Text } from 'rsuite';
-import { FaSortAlphaUp, FaList } from 'react-icons/fa';
+import { IconButton, Input, InputGroup, Text } from 'rsuite';
+import { FaSortAlphaUp } from 'react-icons/fa';
 import styles from './index.module.scss';
-
-function includes(str: string, keyword: string) {
-  return str?.toLowerCase().includes(keyword?.toLowerCase());
-}
-
-const filterComponents = (item: MenuItem, search: string) => {
-  const { name, title, keywords, apis, components, hooks } = item;
-  return (
-    includes(name, search) ||
-    includes(title, search) ||
-    keywords?.some(keyword => includes(keyword, search)) ||
-    apis?.some(api => includes(api, search)) ||
-    hooks?.some(hook => includes(hook, search)) ||
-    components?.some(component => includes(component, search))
-  );
-};
-
-const useComponents = () => {
-  const pages = usePages();
-  const [search, setSearch] = useState('');
-
-  const components = useMemo(() => {
-    return pages?.[1]?.children
-      .map(item => {
-        if (item.children) {
-          return {
-            ...item,
-            children: item.children.filter(child => filterComponents(child, search))
-          };
-        }
-        return filterComponents(item, search) ? item : null;
-      })
-      .filter(item => item?.children?.length);
-  }, [pages, search]);
-
-  return { components, search, setSearch };
-};
 
 export default function Page() {
   const { language, locales } = useApp();
   const [type, setType] = useState<'category' | 'sorted'>('category');
-  const { components, setSearch } = useComponents();
+  const [search, setSearch] = useState('');
+  const input = React.useRef<HTMLInputElement>(null);
+  const components = usePages()
+    .find(section => section.id === 'components')
+    .children.filter(item => item.group)
+    .map(item => ({
+      ...item,
+      children: item.children.filter(
+        child => matchesPage(item, search) || matchesPage(child, search)
+      )
+    }))
+    .filter(item => item.children.length);
 
   return (
-    <DefaultPage>
-      <div className={styles['component-overview']}>
-        <HStack className={styles['toolbar']} spacing={10}>
-          <ButtonGroup className={styles['group']} size="lg">
-            <IconButton
-              icon={<FaList />}
-              active={type === 'category'}
-              onClick={() => setType('category')}
-            />
-            <IconButton
-              icon={<FaSortAlphaUp />}
-              active={type === 'sorted'}
-              onClick={() => setType('sorted')}
-            />
-          </ButtonGroup>
-          <InputGroup inside className={styles['component-search-input']} size="lg">
-            <Input
-              placeholder={locales.common.searchComponents}
-              onChange={value => setSearch(value)}
-              autoComplete="off"
-            />
-            <InputGroup.Addon>
-              <SearchIcon />
-            </InputGroup.Addon>
-          </InputGroup>
-        </HStack>
-
-        {type === 'category' ? (
+    <DefaultPage hidePageNav>
+      <div id="ad-view" />
+      <div className={styles.toolbar}>
+        <InputGroup inside className={styles.filter}>
+          <InputGroup.Addon>
+            <LuSearch />
+          </InputGroup.Addon>
+          <Input
+            ref={input}
+            aria-label={locales.common.searchComponents}
+            placeholder={locales.common.searchComponents}
+            value={search}
+            onChange={setSearch}
+            autoComplete="off"
+            onKeyDown={event => {
+              if (event.key === 'Escape') setSearch('');
+            }}
+          />
+          {search && (
+            <InputGroup.Button
+              aria-label={locales.docs.clearFilter}
+              onClick={() => {
+                setSearch('');
+                input.current.focus();
+              }}
+            >
+              <LuX />
+            </InputGroup.Button>
+          )}
+        </InputGroup>
+        <div className={styles.modes}>
+          <IconButton
+            icon={<LuLayoutGrid />}
+            aria-label={locales.docs.byCategory}
+            title={locales.docs.byCategory}
+            aria-pressed={type === 'category'}
+            onClick={() => setType('category')}
+          />
+          <IconButton
+            icon={<FaSortAlphaUp />}
+            aria-label={locales.docs.alphabetical}
+            title={locales.docs.alphabetical}
+            aria-pressed={type === 'sorted'}
+            onClick={() => setType('sorted')}
+          />
+        </div>
+      </div>
+      <div>
+        {!components.length ? (
+          <p role="status" className={styles.empty}>
+            {locales.docs.noComponents}
+          </p>
+        ) : type === 'category' ? (
           <CategorizedList components={components} language={language} />
         ) : (
           <SortedList components={components} />

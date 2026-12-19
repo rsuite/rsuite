@@ -8,12 +8,9 @@ React Suite officially provides the following 3 themes by default, you only need
   It's useful when users have photosensitivity or contrast issues, as well as in low-light environments.
 
 <div class="grid-cols-3">
-<!-- webpackIgnore: true -->
-<img src="/images/themes/light-themes@2x.png" width="100%" alt="light"/>
-<!-- webpackIgnore: true -->
-<img src="/images/themes/dark-themes@2x.png" width="100%" alt="dark" />
-<!-- webpackIgnore: true -->
-<img src="/images/themes/high-contrast-themes@2x.png" width="100%" alt="high contrast"/>
+<img src="/images/themes/light-themes.svg" width="100%" alt="light"/>
+<img src="/images/themes/dark-themes.svg" width="100%" alt="dark"/>
+<img src="/images/themes/high-contrast-themes.svg" width="100%" alt="high contrast"/>
 </div>
 
 ---

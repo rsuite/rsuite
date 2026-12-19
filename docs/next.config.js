@@ -3,6 +3,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const pkg = require('./package.json');
+const markdownRenderer = require('./scripts/markdown-renderer');
 const { format } = require('date-fns');
 
 const resolveToStaticPath = relativePath => path.resolve(__dirname, relativePath);
@@ -12,7 +13,6 @@ const netlifyContext = process.env.NETLIFY === 'true' ? process.env.CONTEXT : un
 const buildEnv = process.env.DOCS_BUILD_ENV || netlifyContext || 'local';
 const __USE_SRC__ = buildEnv !== 'production';
 const __DEV__ = buildEnv === 'local' || buildEnv === 'dev';
-const tsconfigPath = __USE_SRC__ ? './tsconfig.local.json' : './tsconfig.json';
 const BUILD_ID = process.env.DEPLOY_ID || format(new Date(), 'yyyyMMddHHmm');
 
 /**
@@ -28,7 +28,10 @@ module.exports = {
     defaultLocale: 'en',
     localeDetection: false
   },
-  transpilePackages: __USE_SRC__ ? ['rsuite'] : undefined,
+  eslint: {
+    // ESLint is ignored because it's already run in CI workflow
+    ignoreDuringBuilds: true
+  },
   experimental: {
     externalDir: true
   },
@@ -122,9 +125,35 @@ module.exports = {
 
     config.module.rules.push({
       test: /\.md$/,
-      use: [path.resolve(__dirname, 'scripts/markdown-loader.js')]
+      use: [
+        {
+          loader: 'react-code-view/webpack-md-loader',
+          options: {
+            htmlOptions: {
+              // HTML Loader options
+              // See https://github.com/webpack-contrib/html-loader#options
+            },
+            markedOptions: {
+              renderer: markdownRenderer([
+                'javascript',
+                'bash',
+                'xml',
+                'css',
+                'json',
+                'diff',
+                'typescript'
+              ])
+              // Pass options to marked
+              // See https://marked.js.org/using_advanced#options
+            }
+          }
+        }
+      ]
     });
 
+    /**
+     * @see https://github.com/vercel/next.js/blob/0bcc6943ae7a8c3c7d1865b4ae090edafe417c7c/packages/next/build/webpack/config/blocks/css/index.ts#L311
+     */
     config.plugins.push(
       new MiniCssExtractPlugin({
         experimentalUseImportModule: true, // isWebpack5
@@ -135,11 +164,7 @@ module.exports = {
     );
 
     if (__DEV__) {
-      config.plugins.push(
-        new ForkTsCheckerWebpackPlugin({
-          typescript: { configFile: path.resolve(__dirname, tsconfigPath) }
-        })
-      );
+      config.plugins.push(new ForkTsCheckerWebpackPlugin());
     }
 
     config.optimization.minimizer.push(
@@ -152,10 +177,6 @@ module.exports = {
           preset: [
             'advanced',
             {
-              // CSS variables can reference keyframes that appear unused. Keep
-              // their names stable across independently minimized stylesheets.
-              discardUnused: { keyframes: false },
-              reduceIdents: { keyframes: false },
               // Don't modify z-index
               zindex: false
             }
@@ -213,7 +234,7 @@ module.exports = {
     pagesBufferLength: 3 // default 2
   },
   typescript: {
-    tsconfigPath
+    tsconfigPath: __USE_SRC__ ? './tsconfig.local.json' : './tsconfig.json'
   },
   trailingSlash: true,
   pageExtensions: ['tsx', 'ts'],
@@ -226,6 +247,7 @@ module.exports = {
       }
     ];
   },
+  swcMinify: true,
   images: {
     remotePatterns: [
       {

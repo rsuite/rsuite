@@ -157,7 +157,12 @@ const LiveExample = (props: LiveExampleProps) => {
             sandboxDependencies={sandboxDependencies}
           >
             {withWhisper({
-              children: <CircleIconButton icon={CodesandboxIcon} />,
+              children: (
+                <CircleIconButton
+                  aria-label={locales.common.openCodeSandbox}
+                  icon={CodesandboxIcon}
+                />
+              ),
               i18nKey: 'openCodeSandbox'
             })}
           </CodeSandbox>
@@ -180,7 +185,16 @@ const LiveExample = (props: LiveExampleProps) => {
         target: '_blank'
       }
     ],
-    [changeTransparent, code, openStackBlitz, path, sandboxDependencies, sandboxFiles, withWhisper]
+    [
+      changeTransparent,
+      code,
+      openStackBlitz,
+      path,
+      sandboxDependencies,
+      sandboxFiles,
+      locales.common,
+      withWhisper
+    ]
   );
 
   const renderToolbar = useCallback(
@@ -198,24 +212,35 @@ const LiveExample = (props: LiveExampleProps) => {
             if (children) {
               return children;
             } else if (index === 0) {
-              return withWhisper({
-                children: React.cloneElement(showCodeButton, {
-                  'data-size': 'sm',
-                  'data-appearance': 'subtle',
-                  'data-shape': 'circle'
-                }),
-                i18nKey
+              return React.cloneElement(showCodeButton, {
+                key: i18nKey,
+                className: 'docs-code-toggle',
+                'aria-label': showEditor ? locales.docs.hideCode : locales.common.showTheSource,
+                children: (
+                  <>
+                    {showCodeButton.props.children}
+                    {showEditor ? locales.docs.hideCode : locales.common.code}
+                  </>
+                )
               });
             }
             return withWhisper({
-              children: <IconButton appearance="subtle" circle size="sm" {...rest} />,
+              children: (
+                <IconButton
+                  aria-label={locales.common[i18nKey]}
+                  appearance="subtle"
+                  circle
+                  size="sm"
+                  {...rest}
+                />
+              ),
               i18nKey
             });
           })}
         </>
       );
     },
-    [code, tools, withWhisper]
+    [code, tools, withWhisper, locales, showEditor]
   );
 
   return (

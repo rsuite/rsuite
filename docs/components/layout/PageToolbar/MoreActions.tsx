@@ -104,7 +104,7 @@ export function MoreActions({ designHash, routerId }: MoreActionsProps) {
         </Popover>
       )}
     >
-      <IconButton size="sm" icon={<SettingIcon />} />
+      <IconButton size="sm" aria-label={locales.common.theme} icon={<SettingIcon />} />
     </Whisper>
   );
 }

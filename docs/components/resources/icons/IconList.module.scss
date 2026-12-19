@@ -3,11 +3,11 @@
 }
 .icon-search-input {
   margin: 20px 0;
-  background: var(--rs-placeholder) !important;
-  border-color: var(--rs-placeholder);
+  background: var(--docs-canvas);
+  border-color: var(--home-line);
 
   :global(.rs-input) {
-    background: var(--rs-placeholder);
+    background: transparent;
   }
 }
 
@@ -30,15 +30,18 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    background: var(--rs-placeholder);
+    color: var(--docs-text);
+    background: var(--docs-canvas);
+    border: 1px solid var(--home-line);
     cursor: pointer;
-    width: 56px;
+    width: 100%;
     height: 56px;
     font-size: 24px;
     border-radius: 6px;
 
     &:hover {
-      background: var(--rs-placeholder-active);
+      border-color: var(--home-accent);
+      color: var(--home-accent);
     }
   }
 }

@@ -9,6 +9,7 @@ interface ItemType {
   category: string;
   id: string;
   componentName: string;
+  isComponent: boolean;
 }
 
 interface SortedObject {
@@ -24,15 +25,15 @@ function getSortedComponents(components): SortedObject {
 
   components.forEach(child => {
     child.children.forEach(item => {
-      if (item.components) {
-        item.components.forEach(componentName => {
-          list.push({
-            category: componentName[0],
-            id: item.id,
-            componentName
-          });
+      const names = [...(item.components || []), ...(item.hooks || []), ...(item.apis || [])];
+      (names.length ? names : [item.name]).forEach(componentName => {
+        list.push({
+          category: componentName[0].toUpperCase(),
+          isComponent: item.components?.includes(componentName),
+          id: item.id,
+          componentName
         });
-      }
+      });
     });
   });
 
@@ -67,8 +68,14 @@ export const SortedList = React.forwardRef(function SortedList(
               {items.map((item, index) => (
                 <List.Item key={index} index={index}>
                   <Link
-                    href={`/components/${item.id}#code-lt-${kebabCase(item.componentName)}-gt-code`}
-                  >{`<${item.componentName}>`}</Link>
+                    href={
+                      item.isComponent
+                        ? `/components/${item.id}#code-lt-${kebabCase(item.componentName)}-gt-code`
+                        : `/components/${item.id}`
+                    }
+                  >
+                    {item.isComponent ? `<${item.componentName}>` : item.componentName}
+                  </Link>
                 </List.Item>
               ))}
             </List>
