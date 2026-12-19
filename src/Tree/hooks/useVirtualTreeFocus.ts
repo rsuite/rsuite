@@ -50,39 +50,44 @@ export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
   const focusedRow = useRef<HTMLElement | null>(null);
   const [, renderPendingFocus] = useReducer(version => version + 1, 0);
 
-  const getOwnerDocument = useEventCallback(() => getTree()?.ownerDocument);
-  const trackFocusedRow = useEventCallback((event: FocusEvent) => {
-    const target = event.target as HTMLElement;
-    const refKey = target.dataset?.key;
+  const getFocusTree = useEventCallback(getTree);
+  const trackFocusedRow = useEventCallback(() => {
+    const tree = getTree();
+    const target = tree ? (getActiveElement(tree) as HTMLElement | null) : null;
+    const refKey = target?.dataset?.key;
     focusedRow.current = refKey && getNode(refKey) === target ? target : null;
   });
 
   useIsomorphicLayoutEffect(() => {
     if (!virtualized) return;
 
-    const ownerDocument = getOwnerDocument();
-    if (!ownerDocument) return;
+    const tree = getFocusTree();
+    if (!tree) return;
 
-    const forgetBlurredRow = (event: FocusEvent) => {
+    const roots = [...getFocusRoots(tree)];
+    const [focusRoot] = roots;
+
+    const forgetBlurredRow = (event: Event) => {
       const row = focusedRow.current;
       if (!row || row !== event.target) return;
 
       // A browser can dispatch focusout while React is still removing the focused row.
       queueMicrotask(() => {
-        if (focusedRow.current === row && row.isConnected && ownerDocument.activeElement !== row) {
+        if (focusedRow.current === row && row.isConnected && getActiveElement(row) !== row) {
           focusedRow.current = null;
         }
       });
     };
 
-    ownerDocument.addEventListener('focusin', trackFocusedRow, true);
-    ownerDocument.addEventListener('focusout', forgetBlurredRow, true);
+    // Focus events can be retargeted or suppressed at a shadow boundary.
+    for (const root of roots) root.addEventListener('focusin', trackFocusedRow, true);
+    focusRoot.addEventListener('focusout', forgetBlurredRow, true);
     return () => {
-      ownerDocument.removeEventListener('focusin', trackFocusedRow, true);
-      ownerDocument.removeEventListener('focusout', forgetBlurredRow, true);
+      for (const root of roots) root.removeEventListener('focusin', trackFocusedRow, true);
+      focusRoot.removeEventListener('focusout', forgetBlurredRow, true);
       focusedRow.current = null;
     };
-  }, [virtualized, getOwnerDocument, trackFocusedRow]);
+  }, [virtualized, getFocusTree, trackFocusedRow]);
 
   const hasPendingFocus = useEventCallback(() => {
     const request = pendingFocus.current;
@@ -90,6 +95,7 @@ export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
 
     const tree = getTree();
     const ownerDocument = tree?.ownerDocument;
+    const activeElement = tree ? getActiveElement(tree) : null;
     const { sourceElement } = request;
     const node = nodes.find(node => node.refKey === request.refKey);
     const location =
@@ -103,8 +109,8 @@ export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
       (sourceData && !sameLocation(location, request.location)) ||
       !ownerDocument ||
       (sourceElement && sourceElement.ownerDocument !== ownerDocument) ||
-      (ownerDocument.activeElement !== sourceElement &&
-        (sourceElement?.isConnected || ownerDocument.activeElement !== ownerDocument.body))
+      (activeElement !== sourceElement &&
+        (sourceElement?.isConnected || activeElement !== ownerDocument.body))
     ) {
       if (pendingFocus.current === request) {
         pendingFocus.current = null;
@@ -123,12 +129,13 @@ export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
   const focusNode = useEventCallback((node: TreeNode) => {
     if (!node.refKey || !nodes.some(item => item.refKey === node.refKey)) return;
 
+    const tree = getTree();
     pendingFocus.current = {
       refKey: node.refKey,
       location: sourceData
         ? findNodeLocation(sourceData, node.refKey, valueKey, childrenKey)
         : null,
-      sourceElement: getTree()?.ownerDocument.activeElement ?? null,
+      sourceElement: tree ? getActiveElement(tree) : null,
       searchKeyword,
       scrolled: false
     };
@@ -167,16 +174,31 @@ export default function useVirtualTreeFocus(props: VirtualTreeFocusProps) {
     if (!previousRow || !refKey || previousRow.isConnected) return;
 
     const tree = getTree();
-    const ownerDocument = tree?.ownerDocument;
-    if (!ownerDocument || ownerDocument.activeElement !== ownerDocument.body) return;
+    if (!tree || getActiveElement(tree) !== tree.ownerDocument.body) return;
 
     const row = getNode(refKey);
-    if (row && tree?.contains(row) && row.getAttribute('aria-disabled') !== 'true') {
+    if (row && tree.contains(row) && row.getAttribute('aria-disabled') !== 'true') {
       row.focus({ preventScroll: true });
     }
   });
 
   return { focusNode, handleItemsRendered };
+}
+
+function* getFocusRoots(element: Element): Generator<Document | ShadowRoot> {
+  let root = element.getRootNode() as Document | ShadowRoot;
+  yield root;
+  while ('host' in root) {
+    root = root.host.getRootNode() as Document | ShadowRoot;
+    yield root;
+  }
+}
+
+function getActiveElement(element: Element): Element | null {
+  for (const root of getFocusRoots(element)) {
+    if (root.activeElement) return root.activeElement;
+  }
+  return null;
 }
 
 function sameLocation(current: NodeLocation | null | undefined, requested: NodeLocation | null) {
