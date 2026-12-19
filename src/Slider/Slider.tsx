@@ -9,7 +9,7 @@ import Plaintext from '@/internals/Plaintext';
 import Box, { BoxProps } from '@/internals/Box';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
 import { forwardRef } from '@/internals/utils';
-import { precisionMath, checkValue, getPosition } from './utils';
+import { precisionMath, addStep, checkValue, getPosition } from './utils';
 import type { FormControlBaseProps, Size, Offset } from '@/internals/types';
 
 export interface LocaleType {
@@ -217,7 +217,7 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
         }
       }
 
-      return getValueByOffset(offset) + min;
+      return addStep(getValueByOffset(offset), min);
     },
     [getValueByOffset, min, rtl, vertical]
   );
@@ -282,12 +282,12 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
         break;
       case increaseKey:
       case 'ArrowUp':
-        nextValue = Math.min(max, value + step);
+        nextValue = Math.min(max, addStep(value, step));
         break;
 
       case decreaseKey:
       case 'ArrowDown':
-        nextValue = Math.max(min, value - step);
+        nextValue = Math.max(min, addStep(value, -step));
         break;
       default:
         return;

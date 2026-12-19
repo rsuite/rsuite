@@ -204,6 +204,60 @@ describe('RangeSlider', () => {
     expect(container.querySelector('.rs-slider-handle')).to.have.text('test');
   });
 
+  it('Should not add floating-point noise when stepping with the keyboard', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <RangeSlider defaultValue={[0.2, 0.8]} max={1} step={0.1} onChange={onChange} />
+    );
+    const handles = container.querySelectorAll('.rs-slider-handle');
+
+    fireEvent.keyDown(handles[0], { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith([0.3, 0.8], expect.any(Object));
+
+    fireEvent.keyDown(handles[1], { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith([0.3, 0.7], expect.any(Object));
+  });
+
+  it('Should keep the precision of a tiny step when stepping with the keyboard', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <RangeSlider defaultValue={[1e-11, 5e-11]} max={1e-8} step={1e-11} onChange={onChange} />
+    );
+    const handles = container.querySelectorAll('.rs-slider-handle');
+
+    fireEvent.keyDown(handles[0], { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith([2e-11, 5e-11], expect.any(Object));
+
+    fireEvent.keyDown(handles[1], { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith([2e-11, 4e-11], expect.any(Object));
+  });
+
+  it('Should keep the precision of min when adding it to a clicked value', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <RangeSlider
+        defaultValue={[0.5, 0.75]}
+        min={6e-11}
+        max={1.1}
+        step={0.125}
+        onChange={onChange}
+      />
+    );
+    const bar = container.querySelector('.rs-slider-bar') as HTMLElement;
+    vi.spyOn(bar, 'getBoundingClientRect').mockReturnValue({
+      top: 0,
+      left: 0,
+      width: 100,
+      height: 10
+    } as DOMRect);
+
+    fireEvent.click(bar, { clientX: 0 });
+    expect(onChange).toHaveBeenLastCalledWith([6e-11, 0.75], expect.any(Object));
+
+    fireEvent.click(bar, { clientX: 25 });
+    expect(onChange).toHaveBeenLastCalledWith([0.25000000006, 0.75], expect.any(Object));
+  });
+
   it('Should handle keyboard operations', () => {
     const { container } = render(<RangeSlider defaultValue={[10, 50]} />);
 

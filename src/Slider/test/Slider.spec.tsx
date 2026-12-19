@@ -189,6 +189,70 @@ describe('Slider', () => {
     expect(input).to.have.attr('aria-valuenow', '100');
   });
 
+  it('Should not add floating-point noise when stepping with the keyboard', () => {
+    const onChange = vi.fn();
+    render(<Slider defaultValue={0.2} max={1} step={0.1} onChange={onChange} />);
+    const handle = screen.getByTestId('slider-handle');
+
+    fireEvent.keyDown(handle, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith(0.3, expect.any(Object));
+    expect(screen.getByRole('slider')).to.have.attr('aria-valuenow', '0.3');
+
+    fireEvent.keyDown(handle, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith(0.4, expect.any(Object));
+
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith(0.1, expect.any(Object));
+  });
+
+  it('Should keep the precision of a tiny step when stepping with the keyboard', () => {
+    const onChange = vi.fn();
+    render(<Slider defaultValue={1e-11} max={1e-8} step={1e-11} onChange={onChange} />);
+    const handle = screen.getByTestId('slider-handle');
+
+    fireEvent.keyDown(handle, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith(2e-11, expect.any(Object));
+
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith(1e-11, expect.any(Object));
+  });
+
+  it('Should not add floating-point noise when adding min to a clicked value', () => {
+    const onChange = vi.fn();
+    render(<Slider min={0.1} max={1.1} step={0.1} onChange={onChange} />);
+    const bar = screen.getByTestId('slider-bar');
+    vi.spyOn(bar, 'getBoundingClientRect').mockReturnValue({
+      top: 0,
+      left: 0,
+      width: 100,
+      height: 10
+    } as DOMRect);
+
+    fireEvent.click(bar, { clientX: 20 });
+
+    expect(onChange).toHaveBeenCalledWith(0.3, expect.any(Object));
+  });
+
+  it('Should keep the precision of min when adding it to a clicked value', () => {
+    const onChange = vi.fn();
+    render(<Slider min={6e-11} max={1.1} step={0.125} onChange={onChange} />);
+    const bar = screen.getByTestId('slider-bar');
+    vi.spyOn(bar, 'getBoundingClientRect').mockReturnValue({
+      top: 0,
+      left: 0,
+      width: 100,
+      height: 10
+    } as DOMRect);
+
+    fireEvent.click(bar, { clientX: 0 });
+    expect(onChange).toHaveBeenLastCalledWith(6e-11, expect.any(Object));
+
+    fireEvent.click(bar, { clientX: 25 });
+    expect(onChange).toHaveBeenLastCalledWith(0.25000000006, expect.any(Object));
+  });
+
   it('Should reverse horizontal keyboard direction in RTL', () => {
     render(
       <CustomProvider rtl>
