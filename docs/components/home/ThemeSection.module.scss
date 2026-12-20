@@ -135,7 +135,9 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .fan button {
-      animation: openFan linear both;
+      animation-name: openFan;
+      animation-duration: 0s;
+      animation-fill-mode: both;
       animation-timeline: --theme-fan;
       animation-range: entry 0% contain 55%;
     }
