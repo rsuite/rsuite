@@ -136,7 +136,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .fan button {
       animation-name: rs-theme-fan-open;
-      animation-duration: 0s;
+      animation-duration: auto;
+      animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --theme-fan;
       animation-range: entry 0% contain 55%;
