@@ -1,5 +1,4 @@
 import React from 'react';
-import classNames from 'classnames';
 import { useRouter } from 'next/router';
 import { useMediaQuery } from 'rsuite';
 import { LuChevronRight, LuPanelLeft } from 'react-icons/lu';
@@ -17,17 +16,10 @@ interface FrameProps {
   submenu?: boolean;
   hidePageNav?: boolean;
   designHash?: Record<string, string>;
-  className?: string;
   children: React.ReactNode;
 }
 
-export default function Frame({
-  submenu = true,
-  hidePageNav,
-  designHash,
-  className,
-  children
-}: FrameProps) {
+export default function Frame({ submenu = true, hidePageNav, designHash, children }: FrameProps) {
   const { pathname } = useRouter();
   const [, category, page] = pathname.split('/');
   const {
@@ -45,7 +37,7 @@ export default function Frame({
   const label = mobile || !expanded ? common.openMenu : common.closeMenu;
 
   return (
-    <div className={classNames(styles.docs, className)}>
+    <div className={styles.docs}>
       <MainNav routerId={pathname} designHash={designHash?.[theme]} />
       <div className={styles.layout} data-expanded={!mobile && expanded}>
         {mobile ? (

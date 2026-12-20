@@ -36,7 +36,6 @@ export interface PageContentProps extends CustomCodeViewProps {
   tabExamples?: any[];
   children?: React.ReactNode;
   hidePageNav?: boolean;
-  className?: string;
   submenu?: boolean;
   inDocsComponents?: Record<string, React.ComponentType>;
 }
@@ -48,7 +47,6 @@ const PageContent = (props: PageContentProps) => {
     dependencies,
     children,
     hidePageNav,
-    className,
     sandboxFiles,
     sandboxDependencies,
     inDocsComponents = defaultInDocsComponents
@@ -89,12 +87,7 @@ const PageContent = (props: PageContentProps) => {
   }, []);
 
   return (
-    <Frame
-      submenu={props.submenu}
-      designHash={designHash}
-      hidePageNav={hidePageNav}
-      className={className}
-    >
+    <Frame submenu={props.submenu} designHash={designHash} hidePageNav={hidePageNav}>
       {pageHead}
 
       {fragments.map((item, index) => {
