@@ -1,4 +1,3 @@
-import React from 'react';
 import Page from '@/components/layout/Page';
 import Link from '@/components/Link';
 import { LuArrowRight, LuLayoutGrid } from 'react-icons/lu';

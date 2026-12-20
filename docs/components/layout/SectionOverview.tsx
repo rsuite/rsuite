@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from '@/components/Link';
 import usePages, { type MenuItem } from '@/hooks/usePages';
 import { useApp } from '@/hooks/useApp';

@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from './AlpinePhoto.module.scss';
 
 export const photographers = ['Mei Lin', 'Luca Rossi', 'Zoe Davis'];

@@ -1,4 +1,3 @@
-import React from 'react';
 import { LuArrowUp, LuScale } from 'react-icons/lu';
 import Link from '@/components/Link';
 import Logo from '@/components/Logo';

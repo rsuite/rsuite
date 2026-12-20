@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Avatar, AvatarGroup, Button, Toggle } from 'rsuite';
 import {

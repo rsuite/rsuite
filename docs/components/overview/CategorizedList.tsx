@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from '@/components/Link';
 import { LuArrowUpRight } from 'react-icons/lu';
 import { ComponentThumbnail } from './ComponentThumbnail';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import useClipboard from '@/hooks/useClipboard';
 import Logo from '@/components/Logo';
 import ComponentParts from './ComponentParts';

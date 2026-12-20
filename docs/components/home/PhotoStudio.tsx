@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Avatar, Button, Progress, Rate, Toggle } from 'rsuite';
 import { LuAperture, LuCheck, LuChevronRight, LuUndo2 } from 'react-icons/lu';
 import { useApp } from '@/hooks/useApp';

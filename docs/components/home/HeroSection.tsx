@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button } from 'rsuite';
 import { LuArrowRight, LuCheck, LuChevronRight, LuCopy, LuLayoutGrid } from 'react-icons/lu';
 import Link from '@/components/Link';

@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-import React from 'react';
 import { Row, Col } from 'rsuite';
-import { MarkdownRenderer } from 'react-code-view';
+import { MarkdownRenderer } from '@react-code-view/react';
 import { useApp } from '@/hooks/useApp';
 import IconList from '@/components/resources/icons/IconList';
 import DefaultPage from '@/components/layout/Page';

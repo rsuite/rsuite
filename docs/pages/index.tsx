@@ -1,4 +1,3 @@
-import React from 'react';
 import Head from '@/components/layout/Head';
 import { PageFooter } from '@/components/layout/PageFooter';
 import MainNav from '@/components/layout/MainNav';
