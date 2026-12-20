@@ -106,6 +106,12 @@
       font: 500 clamp(11px, 1vw, 15px) / 1 var(--font-family-mono);
     }
   }
+  &:not([data-open='true']) button {
+    rotate: calc(-0.86 * var(--rotation));
+  }
+  &[data-open='true'] button {
+    animation: openFan 900ms cubic-bezier(0.2, 0.7, 0.12, 1) both;
+  }
   &::after {
     content: '';
     position: absolute;
@@ -350,16 +356,6 @@
   }
 }
 
-@supports (animation-timeline: view()) {
-  .fan {
-    view-timeline-name: --swatches;
-  }
-  .fan button {
-    animation: openFan linear backwards;
-    animation-timeline: --swatches;
-    animation-range: entry 0% entry 78%;
-  }
-}
 @keyframes openFan {
   from {
     rotate: calc(-0.86 * var(--rotation));

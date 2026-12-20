@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button, Dropdown, ProgressCircle, Slider, Toggle } from 'rsuite';
 import tinycolor from 'tinycolor2';
 import Link from '@/components/Link';
@@ -133,6 +133,8 @@ export default function ThemeSection() {
   const [color, setColor] = useState(colors[0]);
   const [selected, setSelected] = useState<ColorMeta | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const fan = useRef<HTMLDivElement>(null);
+  const [fanOpen, setFanOpen] = useState(false);
   useEffect(() => {
     const openDashboard = () => {
       if (window.location.hash === '#dashboard') {
@@ -143,6 +145,25 @@ export default function ThemeSection() {
     openDashboard();
     window.addEventListener('hashchange', openDashboard);
     return () => window.removeEventListener('hashchange', openDashboard);
+  }, []);
+
+  useEffect(() => {
+    const element = fan.current;
+    if (!element) return;
+    if (!('IntersectionObserver' in window)) {
+      setFanOpen(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setFanOpen(true);
+        observer.disconnect();
+      },
+      { threshold: 0.18 }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   const { copyToClipboard, copied } = useClipboard();
@@ -205,7 +226,12 @@ export default function ThemeSection() {
               </Link>
             </div>
           </div>
-          <div className={styles.fan} style={{ '--tint': color } as React.CSSProperties}>
+          <div
+            ref={fan}
+            className={styles.fan}
+            data-open={fanOpen}
+            style={{ '--tint': color } as React.CSSProperties}
+          >
             {palette.map((item, index) => (
               <button
                 key={item.level}
