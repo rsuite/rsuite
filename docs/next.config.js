@@ -71,7 +71,11 @@ module.exports = {
     const cssLoaders = [
       MiniCssExtractPlugin.loader,
       {
-        loader: 'css-loader'
+        loader: 'css-loader',
+        options: {
+          // Public assets are served from /public and should remain browser URLs.
+          url: false
+        }
       },
       {
         loader: 'postcss-loader',
@@ -108,6 +112,7 @@ module.exports = {
           loader: 'css-loader',
           options: {
             sourceMap: true,
+            url: false,
             modules: {
               localIdentName: '[local]___[hash:base64:5]'
             }
