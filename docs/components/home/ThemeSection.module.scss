@@ -63,6 +63,7 @@
   aspect-ratio: 1.54;
   direction: ltr;
   isolation: isolate;
+  view-timeline: --theme-fan block;
   &::before {
     content: '';
     position: absolute;
@@ -81,8 +82,7 @@
     width: 16.5%;
     left: 41.75%;
     transform-origin: 50% 85%;
-    rotate: var(--fan-rotation, 0deg);
-    translate: 0 var(--rise);
+    transform: translateY(var(--rise));
     border-radius: clamp(8px, 1vw, 16px);
     background-image: linear-gradient(110deg, #fff2, transparent 48%, #0002),
       linear-gradient(90deg, #fff4, transparent 3%, transparent 96%, #0001);
@@ -95,7 +95,7 @@
       0 18px 24px #0002;
     transition:
       background-color 0.35s,
-      translate 0.35s cubic-bezier(0.2, 0.7, 0.12, 1);
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.12, 1);
     &:hover,
     &:focus-visible {
       --rise: -18px;
@@ -122,6 +122,15 @@
     box-shadow:
       0 2px 6px #000a,
       0 0 0 2px #0005;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fan button {
+      animation: openFan linear both;
+      animation-timeline: --theme-fan;
+      animation-range: entry 0% contain 55%;
+    }
   }
 }
 .preview {
@@ -348,5 +357,13 @@
     > div:nth-child(2) {
       inset-inline: 0 auto;
     }
+  }
+}
+@keyframes openFan {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: var(--rotation);
   }
 }

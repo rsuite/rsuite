@@ -149,13 +149,14 @@ export default function ThemeSection() {
   useEffect(() => {
     const element = fan.current;
     if (!element) return;
+    if (CSS.supports('animation-timeline: view()')) return;
     const buttons = Array.from(element.querySelectorAll<HTMLButtonElement>('button'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
-    let progress = -1;
 
     const update = () => {
       frame = 0;
+      let progress;
       if (reducedMotion.matches) {
         progress = 1;
       } else {
