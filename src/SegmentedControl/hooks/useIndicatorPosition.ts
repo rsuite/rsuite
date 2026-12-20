@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, RefObject } from 'react';
+import { useCallback, useLayoutEffect, useState, RefObject } from 'react';
 import isEqual from 'lodash/isEqual';
 import { useElementResize } from '@/internals/hooks';
 
@@ -56,7 +56,7 @@ const useIndicatorPosition = ({
   }, [containerRef, activeIndex, indicator]);
 
   // Update position when active item or data changes
-  useEffect(() => {
+  useLayoutEffect(() => {
     updatePosition();
   }, [updatePosition, data]);
 
