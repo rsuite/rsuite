@@ -135,7 +135,7 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .fan button {
-      animation-name: openFan;
+      animation-name: rs-theme-fan-open;
       animation-duration: 0s;
       animation-fill-mode: both;
       animation-timeline: --theme-fan;
@@ -369,7 +369,7 @@
     }
   }
 }
-@keyframes openFan {
+@keyframes rs-theme-fan-open {
   from {
     rotate: 0deg;
   }
