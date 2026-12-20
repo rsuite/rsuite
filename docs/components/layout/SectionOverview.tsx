@@ -116,6 +116,7 @@ export default function SectionOverview({ sectionId }: { sectionId: 'guide' | 'r
                 : 'A focused collection of templates, icons, color tools and extensions.'}
         </p>
       </div>
+      <div id="ad-view" />
       <div className={styles.grid}>
         {groups.map((group, index) => (
           <GroupCard key={group.id} group={group} language={language} sectionId={sectionId} index={index} />
