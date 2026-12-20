@@ -459,23 +459,16 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .scene {
-    animation: expose 0.22s ease-out;
-  }
-  .gallery :global(.rs-col) {
-    transition:
-      width 0.25s ease,
-      flex-basis 0.25s ease;
-  }
-  .focus {
-    animation: lockFocus 0.25s ease-out;
-  }
+.scene {
+  animation: expose 0.22s ease-out;
 }
-@media (prefers-reduced-motion: reduce) {
-  .night {
-    transition: none;
-  }
+.gallery :global(.rs-col) {
+  transition:
+    width 0.25s ease,
+    flex-basis 0.25s ease;
+}
+.focus {
+  animation: lockFocus 0.25s ease-out;
 }
 @keyframes expose {
   from {

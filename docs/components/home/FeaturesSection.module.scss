@@ -359,15 +359,13 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .exposure {
-    transition: opacity 450ms ease;
-  }
-  .slots button {
-    transition:
-      background 180ms,
-      border-color 180ms;
-  }
+.exposure {
+  transition: opacity 450ms ease;
+}
+.slots button {
+  transition:
+    background 180ms,
+    border-color 180ms;
 }
 @media (max-width: 1120px) {
   .workshop {

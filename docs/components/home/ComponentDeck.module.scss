@@ -64,7 +64,7 @@
       inset 0 0 16px #e6efff30;
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
     &:hover {
       background-image: radial-gradient(
         circle at var(--light-x, 50%) var(--light-y, 50%),
@@ -290,11 +290,9 @@
     min-height: 310px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .panel,
-  .instrument {
-    animation: reveal 0.22s ease-out;
-  }
+.panel,
+.instrument {
+  animation: reveal 0.22s ease-out;
 }
 @keyframes reveal {
   from {

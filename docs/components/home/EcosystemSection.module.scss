@@ -592,21 +592,19 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .print {
-    transition:
-      transform 0.5s cubic-bezier(0.22, 0.7, 0.22, 1),
-      filter 0.35s;
-  }
+.print {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 0.7, 0.22, 1),
+    filter 0.35s;
+}
 
-  .connection > svg path + path {
-    animation: flow 2.6s linear infinite;
-  }
+.connection > svg path + path {
+  animation: flow 2.6s linear infinite;
+}
 
-  @keyframes flow {
-    to {
-      stroke-dashoffset: -100;
-    }
+@keyframes flow {
+  to {
+    stroke-dashoffset: -100;
   }
 }
 

@@ -71,11 +71,9 @@
   padding: 8px 16px;
   font: inherit;
 
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      color 160ms,
-      background-color 160ms;
-  }
+  transition:
+    color 160ms,
+    background-color 160ms;
 
   &:hover {
     color: var(--ink);

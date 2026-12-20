@@ -265,16 +265,14 @@
     }
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .landscape > svg :is(stop, use, path, g) {
-    transition:
-      stop-color 220ms,
-      fill 220ms,
-      color 220ms;
-  }
-  .shades button {
-    transition: transform 180ms;
-  }
+.landscape > svg :is(stop, use, path, g) {
+  transition:
+    stop-color 220ms,
+    fill 220ms,
+    color 220ms;
+}
+.shades button {
+  transition: transform 180ms;
 }
 .dashboard {
   border-top: 1px solid var(--home-line);
@@ -343,12 +341,6 @@
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fan button {
-    transition: none;
-  }
-}
-
 @media (max-width: 365px), (min-width: 761px) and (max-width: 848px) {
   .presets > div {
     margin-inline-start: 0;
@@ -359,15 +351,13 @@
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .fan {
-      view-timeline-name: --swatches;
-    }
-    .fan button {
-      animation: openFan linear backwards;
-      animation-timeline: --swatches;
-      animation-range: entry 0% entry 78%;
-    }
+  .fan {
+    view-timeline-name: --swatches;
+  }
+  .fan button {
+    animation: openFan linear backwards;
+    animation-timeline: --swatches;
+    animation-range: entry 0% entry 78%;
   }
 }
 @keyframes openFan {

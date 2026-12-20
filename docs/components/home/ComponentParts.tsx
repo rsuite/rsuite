@@ -95,7 +95,6 @@ export default function ComponentParts() {
     const element = art.current;
     if (!element || !('IntersectionObserver' in window)) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
 
     function update() {
@@ -115,13 +114,12 @@ export default function ComponentParts() {
     }
 
     function sync() {
-      if (visible && !reduced.matches) {
+      if (visible) {
         window.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
         update();
       } else {
         stop();
-        if (reduced.matches) element.style.removeProperty('--open');
       }
     }
 
@@ -133,10 +131,8 @@ export default function ComponentParts() {
       { rootMargin: '160px 0px' }
     );
     observer.observe(element);
-    reduced.addEventListener('change', sync);
     return () => {
       observer.disconnect();
-      reduced.removeEventListener('change', sync);
       stop();
     };
   }, []);
