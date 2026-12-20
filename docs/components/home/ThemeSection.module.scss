@@ -81,8 +81,19 @@
     height: 85%;
     width: 16.5%;
     left: 41.75%;
+    padding: 0;
+    border: 0;
+    background: transparent;
     transform-origin: 50% 85%;
-    transform: translateY(var(--rise));
+    &:hover,
+    &:focus-visible {
+      --rise: -18px;
+    }
+  }
+  .surface {
+    position: absolute;
+    inset: 0;
+    display: block;
     border-radius: clamp(8px, 1vw, 16px);
     background-image: linear-gradient(110deg, #fff2, transparent 48%, #0002),
       linear-gradient(90deg, #fff4, transparent 3%, transparent 96%, #0001);
@@ -96,10 +107,7 @@
     transition:
       background-color 0.35s,
       transform 0.35s cubic-bezier(0.2, 0.7, 0.12, 1);
-    &:hover,
-    &:focus-visible {
-      --rise: -18px;
-    }
+    transform: translateY(var(--rise));
     span {
       position: absolute;
       left: 12%;

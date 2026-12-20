@@ -253,8 +253,6 @@ export default function ThemeSection() {
                 key={item.level}
                 style={
                   {
-                    backgroundColor: item.hex,
-                    color: shadeText(item.hex),
                     '--rotation': (index - 4.5) * 14 + 'deg'
                   } as React.CSSProperties
                 }
@@ -262,7 +260,9 @@ export default function ThemeSection() {
                 title={item.hex}
                 onClick={() => setSelected(item)}
               >
-                <span>{item.level}</span>
+                <span className={styles.surface} style={{ backgroundColor: item.hex }}>
+                  <span style={{ color: shadeText(item.hex) }}>{item.level}</span>
+                </span>
               </button>
             ))}
           </div>
