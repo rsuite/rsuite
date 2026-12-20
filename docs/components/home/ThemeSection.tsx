@@ -134,7 +134,6 @@ export default function ThemeSection() {
   const [selected, setSelected] = useState<ColorMeta | null>(null);
   const [expanded, setExpanded] = useState(false);
   const fan = useRef<HTMLDivElement>(null);
-  const [fanOpen, setFanOpen] = useState(false);
   useEffect(() => {
     const openDashboard = () => {
       if (window.location.hash === '#dashboard') {
@@ -150,20 +149,41 @@ export default function ThemeSection() {
   useEffect(() => {
     const element = fan.current;
     if (!element) return;
-    if (!('IntersectionObserver' in window)) {
-      setFanOpen(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setFanOpen(true);
-        observer.disconnect();
-      },
-      { threshold: 0.18 }
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
+    const buttons = Array.from(element.querySelectorAll<HTMLButtonElement>('button'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let progress = -1;
+
+    const update = () => {
+      frame = 0;
+      if (reducedMotion.matches) {
+        progress = 1;
+      } else {
+        const rect = element.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        const enter = (viewportHeight * 0.92 - rect.top) / (viewportHeight * 0.38);
+        const exit = (rect.bottom - viewportHeight * 0.08) / (viewportHeight * 0.38);
+        progress = Math.min(1, Math.max(0, enter, 0), Math.max(0, exit));
+      }
+      buttons.forEach((button, index) => {
+        button.style.setProperty('--fan-rotation', (index - 4.5) * 14 * progress + 'deg');
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    reducedMotion.addEventListener('change', scheduleUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      reducedMotion.removeEventListener('change', scheduleUpdate);
+    };
   }, []);
 
   const { copyToClipboard, copied } = useClipboard();
@@ -226,12 +246,7 @@ export default function ThemeSection() {
               </Link>
             </div>
           </div>
-          <div
-            ref={fan}
-            className={styles.fan}
-            data-open={fanOpen}
-            style={{ '--tint': color } as React.CSSProperties}
-          >
+          <div ref={fan} className={styles.fan} style={{ '--tint': color } as React.CSSProperties}>
             {palette.map((item, index) => (
               <button
                 key={item.level}
