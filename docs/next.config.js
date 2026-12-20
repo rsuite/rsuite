@@ -183,7 +183,11 @@ module.exports = {
             'advanced',
             {
               // Don't modify z-index
-              zindex: false
+              zindex: false,
+              // CSS chunks are minified independently, so short keyframe names can collide.
+              reduceIdents: {
+                keyframes: false
+              }
             }
           ]
         }
