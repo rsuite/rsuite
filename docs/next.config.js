@@ -135,8 +135,8 @@ module.exports = {
           loader: 'react-code-view/webpack-md-loader',
           options: {
             htmlOptions: {
-              // HTML Loader options
-              // See https://github.com/webpack-contrib/html-loader#options
+              // Keep /public assets as browser URLs instead of webpack imports.
+              sources: false
             },
             markedOptions: {
               renderer: markdownRenderer([
