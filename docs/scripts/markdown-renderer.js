@@ -1,4 +1,6 @@
-const markdownRenderer = require('@react-code-view/core').createRenderer;
+// Reuse the renderer shipped with the markdown loader so its Highlight.js
+// registration stays compatible with the loader's marked version.
+const markdownRenderer = require('react-code-view/webpack-md-loader/renderer');
 const kebabCase = require('lodash/kebabCase');
 
 function getId(text) {
@@ -22,6 +24,7 @@ const tsSvg =
 
 module.exports = function renderer(highlight) {
   const renderer = markdownRenderer();
+  const defaultCodeRenderer = renderer.code;
   let inLiveExample = false;
 
   renderer.html = html => {
@@ -40,7 +43,7 @@ module.exports = function renderer(highlight) {
     }
 
     const language = info?.trim().split(/\s+/)[0];
-    return `<div class="rcv-highlight rcv-code-renderer">${highlight(code, language)}</div>\n`;
+    return defaultCodeRenderer(code, language);
   };
 
   // Replace version badge references with shield.io badges that link to GitHub releases
