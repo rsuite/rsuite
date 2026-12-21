@@ -1,5 +1,3 @@
 # 组件
 
-以下列出 React Suite 提供的所有组件及工具。
-
----
+按分类或名称查找 React Suite 组件和 Hooks。

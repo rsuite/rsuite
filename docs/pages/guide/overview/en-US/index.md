@@ -1,5 +1,5 @@
-# Guide overview
+# React Suite Guide
 
-A practical guide to building with React Suite.
+Install React Suite, connect your framework and customize components for your app.
 
-<!--{include:<section-overview>}-->
+<!--{include:<guide-overview>}-->

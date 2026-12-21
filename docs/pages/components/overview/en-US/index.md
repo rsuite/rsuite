@@ -1,5 +1,3 @@
 # Components
 
-All components and hooks provided by React Suite.
-
----
+Browse React Suite components and hooks by category or name.

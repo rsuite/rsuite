@@ -15,7 +15,7 @@ export function CategorizedList({ components, language }: CategorizedListProps) 
     <>
       {components.map(group => (
         <section key={group.id} className={styles.group}>
-          <h2 id={group.name}>
+          <h2 id={group.name} tabIndex={-1}>
             {language === 'zh' && group.title ? group.title : group.name}
             <small>{String(group.children.length).padStart(2, '0')}</small>
           </h2>
@@ -31,15 +31,14 @@ export function CategorizedList({ components, language }: CategorizedListProps) 
               ];
               return (
                 <div className={styles.card} key={item.id}>
-                  <Link href={`/components/${item.id}`}>
+                  <Link href={item.url || `/components/${item.id}`} target={item.target}>
                     <div className={styles.drawing}>
                       <ComponentThumbnail componentId={item.id} />
                       <LuArrowUpRight />
                       {!!names.length && (
-                        <div className={styles.exports}>
-                          {names.map(name => (
-                            <span key={name}>{name}</span>
-                          ))}
+                        <div className={styles.exports} title={names.join(', ')}>
+                          <span>{names[0]}</span>
+                          {names.length > 1 && <span>+{names.length - 1}</span>}
                         </div>
                       )}
                     </div>

@@ -1,27 +1,35 @@
-.rs-sorted-list {
-  .rs-sorted-title {
+.group {
+  h2 {
     border-bottom: 1px solid var(--home-line);
     margin: 26px 0 10px;
     padding-bottom: 8px;
     font: 600 18px var(--font-family-mono);
+    color: var(--home-title);
   }
-  :global(.rs-list) {
-    box-shadow: none;
-    background: none;
+  ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  :global(.rs-list-item) {
-    background: none;
-    box-shadow: none;
-    padding: 8px 0;
-    a {
-      color: var(--docs-text);
-      font: 13px var(--font-family-mono);
-      overflow-wrap: anywhere;
-    }
-    a:hover {
+  li {
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: block;
+    padding: 10px 6px;
+    color: var(--docs-text);
+    font: 13px/1.5 var(--font-family-mono);
+    overflow-wrap: anywhere;
+    border-radius: 6px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--docs-canvas);
       color: var(--home-accent);
+      text-decoration: none;
     }
   }
 }

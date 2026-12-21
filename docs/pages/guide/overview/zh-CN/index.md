@@ -1,5 +1,5 @@
-# 指南概览
+# React Suite 使用指南
 
-从基础用法到生产实践的 React Suite 使用指南。
+了解如何安装 React Suite、集成框架、定制主题和优化性能。
 
-<!--{include:<section-overview>}-->
+<!--{include:<guide-overview>}-->

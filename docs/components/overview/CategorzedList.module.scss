@@ -1,5 +1,8 @@
 .group {
-  margin: 36px 0;
+  margin: 30px 0;
+  &:first-of-type {
+    margin-top: 22px;
+  }
   h2 {
     display: flex;
     align-items: center;
@@ -68,7 +71,7 @@
       )
       center/14px 14px,
     var(--docs-canvas);
-  height: 150px;
+  height: 132px;
   border-radius: 11px 11px 0 0;
   border-bottom: 1px solid var(--home-line);
   > svg {
@@ -78,41 +81,49 @@
     color: var(--home-muted);
   }
   :global(.component-thumbnail) {
+    line-height: 0;
+    transition: transform 180ms ease-out;
     filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--home-accent) 16%, transparent));
   }
 }
 .exports {
   position: absolute;
-  inset: 30px 8px 6px;
-  padding: 6px;
-  overflow: auto;
+  inset: auto 8px 8px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  font: 13px/1.65 var(--font-family-mono);
+  justify-content: center;
+  gap: 6px;
   color: var(--home-accent);
+  font: 12px/1.5 var(--font-family-mono);
   opacity: 0;
-  background: var(--docs-canvas);
-  transition: opacity 0.16s;
-  pointer-events: none;
+  transition: opacity 160ms;
   span:first-child {
-    margin-top: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  span:last-child {
-    margin-bottom: auto;
-  }
-  a:focus-visible & {
-    opacity: 1;
-  }
-  @media (hover: hover) {
-    a:hover & {
+}
+.card > a:first-child {
+  &:focus-visible,
+  &:hover {
+    .drawing > svg {
+      color: var(--home-accent);
+    }
+    .exports {
       opacity: 1;
-      pointer-events: auto;
+    }
+    .drawing:has(.exports) :global(.component-thumbnail) {
+      transform: translateY(-6px) scale(0.94);
     }
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .exports,
+  .drawing :global(.component-thumbnail) {
+    transition: none;
+  }
+}
 .caption {
-  padding: 15px;
+  padding: 12px 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -128,6 +139,34 @@
     color: var(--home-body);
   }
   @media (max-width: 540px) {
-    padding: 11px;
+    padding: 9px 10px;
+    strong {
+      font-size: 14px;
+    }
+  }
+}
+
+@media (max-width: 540px) {
+  .group {
+    margin: 24px 0;
+  }
+  .card .version {
+    font-size: 10px;
+    inset: 6px auto auto 7px;
+  }
+  .drawing {
+    height: 106px;
+    > svg {
+      top: 6px;
+      inset-inline-end: 7px;
+    }
+    :global(.component-thumbnail) svg {
+      width: 68px;
+      height: 68px;
+    }
+  }
+  .exports {
+    bottom: 3px;
+    font-size: 11px;
   }
 }

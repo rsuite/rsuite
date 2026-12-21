@@ -1,0 +1,334 @@
+:global(.rs-document-nav-content):has(> .directory) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  color: var(--home-title);
+
+  > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  > :global(.rcv-markdown):first-child {
+    grid-area: 1 / 1;
+    align-self: end;
+    padding-top: 24px;
+
+    h1 {
+      font-size: clamp(40px, 4.1vw, 68px);
+      line-height: 1.08;
+      font-weight: 550;
+      letter-spacing: -0.06em;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 490px;
+      font-size: clamp(16px, 1.2vw, 18px);
+      line-height: 1.6;
+      margin: 16px 0 0;
+      text-wrap: balance;
+    }
+  }
+
+  > .actions {
+    grid-area: 2 / 1;
+  }
+
+  > .art {
+    grid-area: 1 / 2 / 3;
+  }
+}
+
+.art {
+  width: min(94%, 420px);
+  margin: 0 auto;
+  align-self: center;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--home-accent) 13%, transparent),
+    transparent
+  );
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+}
+
+.actions {
+  align-self: start;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 26px 0;
+  > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 9px;
+    gap: 12px;
+    &:focus-visible {
+      outline: 2px solid var(--home-accent);
+      outline-offset: 4px;
+    }
+  }
+
+  .start {
+    padding: 0 20px;
+    background: var(--home-title);
+    color: var(--home-surface);
+    font-size: 15px;
+    font-weight: 550;
+    text-decoration: none;
+    &:hover {
+      background: color-mix(in srgb, var(--home-title) 85%, var(--home-surface));
+    }
+  }
+
+  button {
+    padding: 0 14px;
+    background: var(--home-surface);
+    border: 1px solid var(--home-line);
+    color: var(--home-body);
+    font: 14px/1.4 var(--font-family-mono);
+    position: relative;
+    &:hover {
+      border-color: var(--home-muted);
+    }
+    svg {
+      color: var(--home-muted);
+      margin-left: 6px;
+      font-size: 16px;
+    }
+    span:first-child {
+      color: var(--home-accent);
+    }
+    [role='status'] {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      inset-inline-end: 0;
+      background: var(--home-title);
+      color: var(--home-surface);
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.6;
+      &:not(:empty) {
+        padding: 3px 8px;
+      }
+    }
+  }
+}
+
+.directory {
+  container-type: inline-size;
+  margin: 20px 0 40px;
+
+  color-scheme: light;
+  :global(.rs-theme-dark) & {
+    color-scheme: dark;
+  }
+  section {
+    --accent: var(--home-accent);
+    --columns: 3;
+    & + section {
+      margin-top: 38px;
+    }
+  }
+  [data-group='ai-for-agents'] {
+    --accent: light-dark(#7b46d4, #b998ff);
+  }
+  [data-group='frameworks'],
+  [data-group='customization'] {
+    --columns: 4;
+  }
+  [data-group='customization'] {
+    --accent: light-dark(#007f72, #50dbbc);
+  }
+  [data-group='performance'] {
+    --columns: 2;
+    --accent: light-dark(#ce5411, #ff965a);
+  }
+
+  :global(.rs-theme-high-contrast) & section {
+    --accent: var(--home-accent);
+  }
+
+  section h2 {
+    scroll-margin-top: 84px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: clamp(21px, 2.2cqw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    color: var(--home-title);
+    span {
+      color: var(--home-muted);
+      font: 13px var(--font-family-mono);
+      letter-spacing: normal;
+    }
+  }
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 14px;
+
+  a {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--home-line);
+    border-radius: 14px;
+    background: var(--home-panel);
+    position: relative;
+    text-decoration: none;
+    color: var(--home-title);
+    &:hover,
+    &:focus-visible {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 3%, var(--home-panel));
+      strong,
+      > svg {
+        color: var(--accent);
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    > svg {
+      position: absolute;
+      inset-inline-end: 16px;
+      top: 23px;
+      font-size: 16px;
+      color: var(--home-muted);
+    }
+  }
+}
+
+.copy {
+  color: var(--home-body);
+  font-size: 13px;
+  line-height: 1.55;
+  text-wrap: pretty;
+  strong {
+    display: block;
+    color: var(--home-title);
+    margin-bottom: 6px;
+    padding-inline-end: 18px;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.024em;
+  }
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--home-panel));
+
+  svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  [data-group='frameworks'] & {
+    color: var(--home-title);
+    background: var(--home-surface);
+    svg {
+      width: 25px;
+      height: 25px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art svg {
+    transition: transform 320ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .art:hover svg {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  .links a {
+    transition:
+      background 160ms,
+      border-color 160ms;
+  }
+}
+
+@container (max-width: 1020px) {
+  .directory .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 615px) {
+  .directory .links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    a {
+      padding: 16px;
+      > svg {
+        top: 19px;
+      }
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  :global(.rs-document-nav-content):has(> .directory) {
+    grid-template-columns: minmax(0, 1fr);
+    > .art {
+      grid-area: 1 / 1;
+      width: min(67%, 240px);
+    }
+    > :global(.rcv-markdown):first-child {
+      grid-area: 2 / 1;
+      padding-top: 12px;
+      text-align: center;
+      h1 {
+        font-size: clamp(30px, 9vw, 44px);
+        justify-content: center;
+        position: relative;
+
+        :global(.page-heading-anchor) {
+          position: absolute;
+          inset-inline-end: 0;
+        }
+      }
+      p {
+        margin: 12px auto 0;
+      }
+    }
+    > .actions {
+      justify-content: center;
+      grid-area: 3 / 1;
+      margin: 20px 0 16px;
+      gap: 10px;
+    }
+  }
+  .actions {
+    .start,
+    button {
+      padding-inline: 12px;
+      gap: 7px;
+      font-size: 13px;
+    }
+  }
+}

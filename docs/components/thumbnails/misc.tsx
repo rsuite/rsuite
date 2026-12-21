@@ -101,21 +101,3 @@ export const DOMHelper: React.FC = () => (
     <path d="M54 50L64 60" stroke="var(--rs-thumbnail-color-primary)" strokeWidth="2" />
   </svg>
 );
-
-/**
- * Hooks component thumbnail for useMediaQuery and useBreakpointValue
- */
-export const Hooks: React.FC = () => (
-  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M28 20C28 17.7909 29.7909 16 32 16H48C50.2091 16 52 17.7909 52 20V60C52 62.2091 50.2091 64 48 64H32C29.7909 64 28 62.2091 28 60V20Z"
-      stroke="var(--rs-thumbnail-color-primary)"
-      strokeWidth="2"
-    />
-    <rect x="14" y="28" width="16" height="24" rx="2" fill="var(--rs-thumbnail-bg-secondary)" stroke="var(--rs-thumbnail-color-primary)" strokeWidth="2" />
-    <path d="M22 36L26 40L22 44" stroke="var(--rs-thumbnail-color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-
-    <rect x="50" y="28" width="16" height="24" rx="2" fill="var(--rs-thumbnail-bg-secondary)" stroke="var(--rs-thumbnail-color-primary)" strokeWidth="2" />
-    <path d="M58 36L54 40L58 44" stroke="var(--rs-thumbnail-color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);

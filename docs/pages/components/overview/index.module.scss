@@ -1,13 +1,76 @@
-.toolbar,
+:global(.rs-document-nav-content):has(> .directory) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 39%;
+
+  > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  > :global(.rcv-markdown):first-child {
+    grid-area: 1 / 1;
+    align-self: center;
+    padding: 20px 0;
+    h1 {
+      font-size: clamp(34px, 4.1vw, 68px);
+      line-height: 1.1;
+      font-weight: 550;
+      letter-spacing: -0.06em;
+      margin: 0;
+    }
+    p {
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height: 1.6;
+      margin: 14px 0 0;
+      text-wrap: pretty;
+    }
+  }
+
+  > .art {
+    grid-area: 1 / 2;
+    width: min(94%, 350px);
+    place-self: center;
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+  }
+}
+.directory {
+  --offset: 64px;
+  --tools: 68px;
+  scroll-margin-top: var(--offset);
+  &:has(.letters) {
+    --tools: 108px;
+  }
+  article & section h2[id],
+  section a {
+    scroll-margin-top: calc(var(--offset) + var(--tools) + 16px);
+  }
+  @media (max-width: 940px) {
+    --offset: 117px;
+  }
+}
+.toolbar {
+  position: sticky;
+  top: var(--offset);
+  z-index: 4;
+  background: var(--home-surface);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--home-line);
+}
+.controls,
+.jump,
 .modes {
   display: flex;
   align-items: center;
 }
-.toolbar {
-  gap: 14px;
-  margin: 24px 0;
+.controls {
+  gap: 12px;
   .filter {
     flex: 1;
+    min-width: 0;
     color: var(--home-muted);
     background: var(--docs-canvas);
     border-color: var(--home-line);
@@ -18,18 +81,72 @@
     :global(.rs-input) {
       background: transparent;
       height: 42px;
+      min-width: 0;
+    }
+  }
+}
+.count {
+  color: var(--home-muted);
+  font: 12px var(--font-family-mono);
+  margin-inline: 4px;
+}
+.jump,
+.modes {
+  border: 1px solid var(--home-line);
+  border-radius: 9px;
+  box-sizing: border-box;
+  height: 44px;
+}
+.jump {
+  position: relative;
+  font-size: 13px;
+  gap: 9px;
+  padding: 0 13px;
+  color: var(--home-title);
+  margin: 0;
+  &:hover,
+  &:focus-within {
+    border-color: var(--home-accent);
+    color: var(--home-accent);
+  }
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  svg {
+    font-size: 16px;
+  }
+}
+.modes,
+.letters {
+  button {
+    font: 550 13px var(--font-family-mono);
+    padding: 0;
+    color: var(--home-body);
+    background: none;
+    border-radius: 6px;
+    &:enabled:hover,
+    &:focus-visible {
+      color: var(--home-accent);
+      background: var(--docs-canvas);
     }
   }
 }
 .modes {
   gap: 3px;
-  border: 1px solid var(--home-line);
   background: var(--docs-canvas);
   padding: 3px;
-  border-radius: 9px;
   button {
-    background: none;
-    color: var(--home-body);
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 36px;
+    svg {
+      font-size: 16px;
+    }
     &[aria-pressed='true'] {
       background: var(--home-panel);
       color: var(--home-accent);
@@ -39,8 +156,63 @@
     }
   }
 }
+.letters {
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+  margin-top: 10px;
+  button {
+    height: 30px;
+    &:disabled {
+      opacity: 0.32;
+    }
+  }
+}
 .empty {
   padding: 60px 0;
   text-align: center;
   color: var(--home-body);
+}
+
+@media (max-width: 700px) {
+  .controls {
+    gap: 6px;
+  }
+  .jump {
+    padding: 0 11px;
+    span,
+    svg:last-of-type {
+      display: none;
+    }
+  }
+  .count {
+    margin-inline: 1px;
+    span {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+  .modes button {
+    width: 35px;
+  }
+  .letters {
+    grid-template-columns: repeat(13, 1fr);
+  }
+  .directory:has(.letters) {
+    --tools: 138px;
+  }
+}
+@media (max-width: 540px) {
+  :global(.rs-document-nav-content):has(> .directory) {
+    > :global(.rcv-markdown):first-child {
+      grid-column: 1 / -1;
+      padding-block: 18px 8px;
+      p {
+        margin-top: 24px;
+      }
+    }
+    > .art {
+      width: min(100%, 126px);
+      place-self: start end;
+    }
+  }
 }
