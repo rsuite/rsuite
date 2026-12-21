@@ -1,0 +1,39 @@
+@mixin segments {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  color: var(--home-body);
+  background: var(--docs-canvas);
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-pressed='true'] {
+      color: var(--home-title);
+    }
+    &[aria-pressed='true'] {
+      background: var(--home-surface);
+      box-shadow:
+        0 1px 4px #0001,
+        0 0 0 1px var(--home-line);
+    }
+  }
+
+  svg {
+    font-size: 16px;
+  }
+}

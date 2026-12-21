@@ -1,56 +1,306 @@
-.rs-admin-frame {
-  height: 900px !important;
-  background: var(--rs-bg-well);
-  overflow: auto;
+@use '../controls';
 
-  .brand {
-    padding: 10px 16px;
-    font-size: 16px;
-    white-space: nowrap;
-    overflow: hidden;
-    font-weight: bold;
-    text-transform: uppercase;
+.preview {
+  margin: 38px 0 6px;
+  color: var(--home-title);
+}
 
-    a {
-      text-decoration: none;
-      color: var(--rs-primary-500);
-    }
+.frame {
+  --chart-ink: var(--rs-primary-400);
+  border: 1px solid var(--home-line);
+  border-radius: 18px;
+  background: var(--home-panel);
+  box-shadow: 0 8px 24px #14203c08;
+
+  // Only light mode defines its component tokens on :root. Rebind them here
+  // so they resolve against the preview's scale, like the other two themes.
+  &[data-theme='light'] {
+    --chart-ink: var(--rs-primary-600);
+    --rs-bg-active: var(--rs-primary-500);
+    --rs-focus-ring-color: rgb(from var(--rs-primary-500) r g b / 25%);
+    --rs-state-focus-shadow: 0 0 0 2px var(--rs-focus-ring-color);
+    --rs-btn-primary-bg: var(--rs-primary-700);
+    --rs-btn-primary-border-color: var(--rs-primary-800);
+    --rs-btn-primary-hover-bg: var(--rs-primary-800);
+    --rs-btn-primary-active-bg: var(--rs-primary-900);
+    --rs-btn-ghost-border: var(--rs-primary-700);
+    --rs-btn-ghost-text: var(--rs-primary-700);
+    --rs-btn-ghost-hover-border: var(--rs-primary-800);
+    --rs-btn-ghost-hover-text: var(--rs-primary-800);
+    --rs-btn-ghost-active-border: var(--rs-primary-900);
+    --rs-btn-ghost-active-text: var(--rs-primary-900);
+    --rs-steps-state-process: var(--rs-primary-500);
+    --rs-steps-state-finish: var(--rs-primary-500);
+    --rs-steps-border-state-finish: var(--rs-primary-500);
+    --rs-checkbox-checked-bg: var(--rs-primary-500);
+    --rs-radio-checked-bg: var(--rs-primary-500);
+    --rs-radio-tile-checked-color: var(--rs-primary-500);
+    --rs-toggle-checked-bg: var(--rs-primary-500);
+    --rs-toggle-checked-hover-bg: var(--rs-primary-600);
+    --rs-slider-thumb-border: var(--rs-primary-500);
+    --rs-slider-progress: var(--rs-primary-500);
+    --rs-input-focus-border: var(--rs-primary-500);
+    --rs-picker-value: var(--rs-primary-700);
+    --rs-calendar-today-bg: var(--rs-primary-500);
+    --rs-calendar-cell-selected-hover-bg: var(--rs-primary-700);
+  }
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 31%, 355px);
+}
+
+.report,
+.settings {
+  padding: clamp(20px, 2vw, 32px);
+}
+
+.report {
+  min-width: 0;
+}
+
+.metric,
+.metric > div > div,
+.settings h3,
+.actions,
+.fill,
+.dates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric {
+  font-weight: 500;
+  color: var(--home-body);
+
+  > div > div {
+    gap: 12px;
+    margin-top: 6px;
   }
 
-  .page-header {
-    padding: 20px 20px 0 20px;
+  strong {
+    font-size: clamp(30px, 2.7vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+    font-weight: 550;
+    color: var(--home-title);
   }
 
-  .page-container {
-    position: relative;
-
-    > :global(.rs-content) {
-      padding: 10px 0;
-    }
+  bdi {
+    color: var(--rs-primary-900);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 7px;
+    background: var(--rs-primary-100);
+    border-radius: 6px;
   }
+}
 
-  :global(.rs-sidebar) {
-    height: 100%;
-    background: var(--rs-body);
-    border-right: 1px solid var(--rs-border-secondary);
+.range {
+  @include controls.segments;
+  button {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 12px;
   }
+}
 
-  :global(.rs-divider) {
-    margin-block: 1.2rem;
-  }
+.plot {
+  position: relative;
+  margin-top: 24px;
+  cursor: crosshair;
 
-  :global(.rs-sidenav) {
-    flex: 1 1 auto;
+  svg {
     width: 100%;
-    border-top: 1px solid var(--rs-border-secondary);
+    height: 168px;
+    display: block;
+    overflow: visible;
+  }
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px dashed var(--home-muted);
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--chart-ink);
+    border: 2px solid var(--home-panel);
+    transform: translate(-50%, -50%);
   }
 
-  .nav-toggle {
-    border-top: 1px solid var(--rs-border-secondary);
-    padding: 6px;
+  > span {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    color: var(--home-surface);
+    background: var(--home-title);
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    white-space: nowrap;
+
+    &[data-end='true'] {
+      left: auto;
+      right: 10px;
+    }
   }
 
-  .rs-card {
-    background: var(--rs-bg-card);
+  small {
+    display: block;
+    opacity: 0.8;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
+
+.dates {
+  color: var(--home-muted);
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  border-inline-start: 1px solid var(--home-line);
+
+  h3 {
+    justify-content: flex-start;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--home-title);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0;
+    gap: 10px;
+  }
+
+  :global(.rs-toggle) {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  :global(.rs-slider) {
+    margin: 15px 6px 6px;
+  }
+}
+
+.fill bdi {
+  color: var(--home-body);
+  font: 12px var(--font-family-mono);
+}
+
+.actions {
+  gap: 10px;
+
+  a:global(.rs-btn) {
+    gap: 8px;
+    flex: 1;
+  }
+}
+
+.form {
+  max-width: 680px;
+  margin: auto;
+  padding: 30px;
+  display: grid;
+  gap: 24px;
+
+  :global(.rs-radio-tile) {
+    flex: 1;
+    svg {
+      font-size: 22px;
+    }
+  }
+  :global(.rs-btn) {
+    justify-self: end;
+    flex: none;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    margin: 0;
+  }
+
+  dd {
+    margin: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  label {
+    display: grid;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 740px), (min-width: 941px) and (max-width: 1030px) {
+  .dashboard,
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings {
+    border-inline-start: none;
+    border-top: 1px solid var(--home-line);
+    gap: 20px;
+  }
+  .form {
+    padding: 20px;
+    .actions {
+      flex-wrap: wrap;
+    }
+  }
+  .range button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+}
+
+@media (max-width: 460px) {
+  .metric {
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .range {
+    position: absolute;
+    top: -5px;
+    inset-inline-end: 0;
+  }
+
+  .metric > div > div {
+    margin-top: 14px;
+  }
+
+  .dates {
+    font-size: 10px;
+  }
+
+  .plot svg {
+    height: 132px;
+  }
+
+  .form .actions :global(.rs-btn) {
+    width: 100%;
   }
 }

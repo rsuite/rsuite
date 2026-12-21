@@ -1,13 +1,11 @@
 # Colors
 
-Using the color variables provided by React Suite, you can more easily use colors in your project.
+Explore 90 shades across nine color families. Select a swatch to check contrast and copy its CSS variable.
 
-The color page groups the system into neutral grays and semantic colors. Select a swatch to inspect its value, then use the CSS variable in your own components instead of copying a hex value. The same token names are available across the light, dark and high-contrast themes.
+<!--{include:<color-explorer>}-->
 
 ## Choosing a token
 
-- Use gray tokens for surfaces, borders and secondary text.
-- Use semantic tokens for actions and status feedback.
-- Check contrast in every theme before introducing a new product color.
+Use `--rs-primary-500` for a brand accent and `--rs-gray-200` for a neutral shade. When a color has a specific role, choose a variable such as `--rs-text-secondary`, `--rs-border-primary` or `--rs-state-error`. React Suite adjusts these values when the theme changes.
 
----
+For example, use `color: var(--rs-text-secondary)` for a helper message. Check the text against its background in each theme.

@@ -1,9 +1,13 @@
 # Palette
 
-Create a custom palette for your application.
+Generate ten shades from a brand color and try them on React Suite components.
 
-Choose a primary color to generate the full 50–900 scale. The preview uses the generated tokens in a small application surface so you can judge the palette in context.
+<!--{include:<palette-editor>}-->
 
-Use the copy menu to export CSS variables or SCSS variables. Keep the generated values in your theme layer and review them in dark and high-contrast modes before publishing.
+## Using your palette
 
----
+The color you enter becomes `--rs-primary-500`. The lighter shades work well for backgrounds and the darker shades for text on light surfaces. Check contrast against your actual background before choosing a shade.
+
+The CSS download targets the selected theme. Load it after the React Suite stylesheet. You can also assign a shade to a specific component by setting a variable such as `--rs-btn-primary-bg` to `var(--rs-primary-700)`.
+
+[Browse system colors](/resources/colors) · [Customize CSS variables](/guide/css-variables)

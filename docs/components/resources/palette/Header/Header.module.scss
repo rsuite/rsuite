@@ -1,7 +1,63 @@
+@use '../controls';
+
 .header {
-  position: absolute;
-  right: 30px;
-  top: 20px;
-  cursor: pointer;
-  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.views {
+  display: flex;
+  gap: 26px;
+
+  button {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: clamp(19px, 1.65vw, 25px);
+    font-weight: 550;
+    letter-spacing: -0.045em;
+    color: var(--home-muted);
+
+    &:hover,
+    &[aria-pressed='true'] {
+      color: var(--home-title);
+    }
+
+    svg {
+      font-size: 0.85em;
+    }
+  }
+}
+
+.themes {
+  @include controls.segments;
+}
+
+@media (max-width: 720px), (min-width: 941px) and (max-width: 1010px) {
+  .themes button {
+    padding: 0 9px;
+    span {
+      display: none;
+    }
+  }
+  .views {
+    gap: 16px;
+    button {
+      gap: 6px;
+      font-size: 17px;
+    }
+  }
+}
+
+@media (max-width: 410px) {
+  .views button svg {
+    display: none;
+  }
 }
