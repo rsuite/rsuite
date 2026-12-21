@@ -19,14 +19,15 @@ export function getTemplates(zh: boolean) {
       id: 'project',
       title: zh ? '项目管理' : 'Project management',
       summary: zh
-        ? '切换项目，用看板跟踪任务进度，在日历中查看团队安排。'
-        : 'Track tasks on a Kanban board and plan your team’s week on the calendar.',
+        ? '查看项目风险，拖动看板任务更新进度，结合日历和团队工作量安排交付。'
+        : 'Spot at-risk projects, move tasks on a Kanban board and check deadlines against team capacity.',
       framework: 'React Router',
-      version: 5,
+      version: 6,
       screens: [
+        { id: 'boards', label: zh ? '项目总览' : 'Projects' },
         { id: 'kanban', label: zh ? '任务看板' : 'Kanban' },
-        { id: 'boards', label: zh ? '项目列表' : 'Boards' },
-        { id: 'calendar', label: zh ? '日历' : 'Calendar' }
+        { id: 'calendar', label: zh ? '日历' : 'Calendar' },
+        { id: 'team', label: zh ? '团队' : 'Team' }
       ]
     }
   ] as const;

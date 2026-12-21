@@ -110,15 +110,9 @@ function LocalSetup({
         </div>
         <p>
           {zh
-            ? '先安装 Git 和 Node.js。复制命令并在终端运行，然后打开终端显示的本地地址。'
-            : 'With Git and Node.js installed, run these commands and open the local URL printed in your terminal.'}
+            ? '建议安装 Git 和 Node.js 22.12 或更高版本。复制命令并在终端运行，然后打开终端显示的本地地址。'
+            : 'With Git and Node.js 22.12+ installed, run these commands and open the local URL printed in your terminal.'}
         </p>
-        {selected.version === 5 && (
-          <Link href="/guide/migration-v6">
-            {zh ? '从 React Suite 5 迁移到 6' : 'Migrate from React Suite 5 to 6'}{' '}
-            <LuArrowRight aria-hidden />
-          </Link>
-        )}
       </div>
       <div className={styles.console} dir="ltr">
         <div>
