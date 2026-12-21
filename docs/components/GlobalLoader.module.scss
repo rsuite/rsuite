@@ -1,0 +1,45 @@
+body:has(.loader) {
+  overflow: hidden;
+
+  :global(#nprogress .bar) {
+    z-index: 10001;
+  }
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #fff;
+
+  :global(.rs-theme-dark) & {
+    background: #09090b;
+  }
+
+  :global(.rs-theme-high-contrast) & {
+    background: #000;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace {
+    // Each stroke has a pathLength of 100. Leave room for the round caps.
+    stroke-dasharray: 105;
+    animation: trace 1.65s ease-in-out -0.24s infinite;
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 105;
+  }
+  42%,
+  58% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -105;
+  }
+}

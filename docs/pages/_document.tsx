@@ -47,6 +47,21 @@ gtag('config', 'G-3VVC8ZNFF9');
         />
       </Head>
       <body>
+        {/* Match the loading screen to the saved theme before CustomProvider mounts. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var theme;
+                try { theme = localStorage.getItem('theme'); } catch {}
+                if (!['light', 'dark', 'high-contrast'].includes(theme)) {
+                  theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.body.classList.add('rs-theme-' + theme);
+              })();
+            `
+          }}
+        />
         <Main />
         <NextScript />
         <script
