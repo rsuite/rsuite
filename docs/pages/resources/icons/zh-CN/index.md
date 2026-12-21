@@ -1,9 +1,13 @@
 # 图标资源
 
-React Suite 目前提供了 300+ 个官方图标，并会持续更新。我们的图标库涵盖了常用的界面元素、操作符号和主题图标，能满足大多数应用场景的需求。除了内置图标，React Suite 还支持与多种第三方图标库无缝集成，例如：
+查找 React Suite 图标，调整大小和颜色，复制 React 代码或下载 SVG 文件。
 
-- [Font Awesome](https://fontawesome.com/): 提供丰富的矢量图标和社交标志
-- [React Icons](https://react-icons.github.io/react-icons/): 整合了多个流行的图标库
-- [Iconfont](https://www.iconfont.cn/): 阿里巴巴矢量图标库，提供了海量的中文友好图标
+<!--{include:<icon-library>}-->
 
-<div id="ad-view"></div>
+## 使用其他图标库
+
+[Icon 组件](/zh/components/icon/) 可以配合自定义 SVG 使用，也支持 [Font Awesome](https://fontawesome.com/)、[React Icons](https://react-icons.github.io/react-icons/) 和 [Iconfont](https://www.iconfont.cn/)。如果按钮只有图标，请用 `aria-label` 说明按钮的用途。
+
+### 图标来源与许可
+
+[React Suite SVG 源文件](https://github.com/rsuite/rsuite-icons/tree/main/src/icons) · 文档中的部分图标来自 [Font Awesome](https://fontawesome.com/)（[CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/)）和 [Iconfont](https://www.iconfont.cn/)。

@@ -1,0 +1,75 @@
+.folder {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 420 / 260;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 85% 20% 8%;
+    border-radius: 50%;
+    background: #193a80;
+    filter: blur(12px);
+    opacity: 0.55;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  button {
+    position: absolute;
+    width: 41%;
+    border-radius: 7% / 10%;
+    background: linear-gradient(#fff 10%, #f5f8ff 70%, #bfccdf);
+    box-shadow:
+      inset 0 0 0 1px #18275021,
+      0 3px 0 #bccae2,
+      0 7px 15px #0a22552b;
+    border: 0;
+    padding: 0;
+    cursor: zoom-in;
+    transition: transform 0.26s cubic-bezier(0.21, 0.76, 0.28, 1);
+    transform: rotate(var(--angle));
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-10%) rotate(calc(var(--angle) * 1.2));
+    }
+    &:focus-visible {
+      outline: 2px solid var(--home-accent);
+      outline-offset: 4px;
+    }
+  }
+}
+
+.admin {
+  --angle: -12deg;
+  top: 16%;
+  left: 19%;
+}
+.project {
+  --angle: 10deg;
+  top: 12%;
+  right: 19%;
+}
+
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+}
+.front {
+  filter: drop-shadow(0 -3px 7px #0b286d33);
+  g {
+    filter: drop-shadow(0 3px 2px #003fa25c);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder button {
+    transition: none;
+  }
+}

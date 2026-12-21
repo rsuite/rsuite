@@ -1,0 +1,37 @@
+.puzzle {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.block {
+  transition: transform 0.32s cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.outline {
+  stroke: transparent;
+}
+
+.target {
+  cursor: pointer;
+  outline: none;
+  &:hover .block,
+  &:focus-visible .block {
+    transform: translateY(-8px);
+  }
+  &[aria-pressed='true'] .block {
+    transform: translateY(-13px);
+  }
+  &:active .block {
+    transform: translateY(3px);
+  }
+  &:focus-visible .outline {
+    stroke: var(--home-title);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    transition: none;
+  }
+}

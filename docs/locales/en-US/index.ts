@@ -242,15 +242,16 @@ export default {
     tryOther: 'Try using the following icons:'
   },
   extensions: {
-    '@rsuite/charts': 'A set of charts based on rsuite and echarts.',
-    '@rsuite/schema-form': 'Form generation and validation based on schema-typed and rsuite.',
-    '@rsuite/responsive-nav': 'A responsive navigation component.',
-    '@rsuite/react-frame': 'Management system layout framework based on rsuite UI.',
-    '@rsuite/multi-date-picker': 'A date picker that can select multiple dates.',
-    '@rsuite/document-nav':
-      'Document navigation is automatically generated based on the HTML title (h1-h6) tag.',
-    '@rsuite/timezone-picker': 'Time zone selector based on rsuite UI. ',
-    'rsuite-color-picker': 'Package a color picker extension that can select color for rsuite.',
-    '@rsuite/formik': 'Formik-compatible React Suite form components'
+    '@rsuite/charts': 'Build line, bar and pie charts with React Suite and Recharts.',
+    '@rsuite/schema-form': 'Generate form fields and validation rules from a schema.',
+    '@rsuite/responsive-nav':
+      'Move extra navigation items into a menu as the available width shrinks.',
+    '@rsuite/react-frame': 'Combine a header, sidebar and content area in an admin layout.',
+    '@rsuite/multi-date-picker':
+      'Select several dates on one calendar, even when they’re days apart.',
+    '@rsuite/document-nav': 'Turn page headings into a linked table of contents.',
+    '@rsuite/timezone-picker': 'Let people choose a time zone for meetings and reminders.',
+    'rsuite-color-picker': 'Pick a shade from a spectrum or enter a color value.',
+    '@rsuite/formik': 'Bind React Suite form controls to Formik fields.'
   }
 };

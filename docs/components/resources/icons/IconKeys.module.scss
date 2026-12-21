@@ -1,0 +1,147 @@
+.stage {
+  width: min(96%, 448px);
+  aspect-ratio: 1.86;
+  margin: 10px auto 28px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.deck {
+  --shell-top: #fbfcff;
+  --shell-bottom: #e1e5ef;
+  --shell-edge: #a1a9b9;
+  --key: #f8faff;
+  --edge: #b7c0d0;
+  --ink: #343c50;
+  --glint: #fff;
+  --cavity: #8d95a2;
+  --depth: 3.8cqw;
+  --x: 1.15cqw;
+  position: relative;
+  display: grid;
+  width: 82%;
+  aspect-ratio: 1.93;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 3.6% 1.9%;
+  padding: 3%;
+  box-sizing: border-box;
+  border-radius: 9% / 17%;
+  transform: matrix(0.93, -0.22, 0.42, 0.765, 0, 0);
+  background: linear-gradient(140deg, var(--shell-top) 15%, var(--shell-bottom));
+  box-shadow:
+    inset 0 0 0 1.5px var(--glint),
+    inset 0 -3px 2px #343d582b,
+    -1px 3px var(--shell-edge),
+    -3px 6px var(--shell-edge),
+    -4px 9px var(--shell-edge),
+    -5px 12px 0 color-mix(in srgb, var(--shell-edge) 93%, black),
+    -6px 14px 1px color-mix(in srgb, var(--shell-edge) 86%, black),
+    -7px 18px 6px #14213c30,
+    -10px 30px 23px #27365635;
+  container-type: inline-size;
+
+  button {
+    position: relative;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    border-radius: 22%;
+    cursor: pointer;
+    color: var(--ink);
+    background: var(--cavity);
+    box-shadow:
+      inset 0 1px 3px #161727c9,
+      0 1px 1px var(--glint);
+
+    // Keep the raised key clickable as it moves down.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -11% -1% 0;
+      border-radius: inherit;
+    }
+
+    &[data-key='Send'] {
+      --key: #287cff;
+      --edge: #164eb0;
+      --glint: #ffffff8a;
+      color: #fff;
+    }
+
+    &[data-key='Heart'] {
+      --key: #ff6476;
+      --edge: #bd3447;
+      --glint: #ffffff8a;
+      color: #fff;
+    }
+
+    &[data-key='Star'] {
+      color: #ffa521;
+    }
+
+    &:hover span,
+    &:focus-visible span {
+      transform: translate(calc(var(--x) * 0.5), calc(var(--depth) * -0.48));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--home-accent);
+      outline-offset: 4px;
+      z-index: 1;
+    }
+
+    &:active span {
+      transform: none;
+      transition-duration: 60ms;
+    }
+  }
+
+  span {
+    position: absolute;
+    inset: 4.5% 4% 8% 6%;
+    display: grid;
+    place-items: center;
+    border-radius: 22%;
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--key) 78%, #fff),
+      var(--key) 52%,
+      color-mix(in srgb, var(--key) 95%, #000)
+    );
+    box-shadow:
+      inset 0 0 0 1px var(--glint),
+      inset 1px 2px 2px var(--glint),
+      inset -1px -3px 3px #14234018,
+      -0.4cqw 1cqw 0 var(--edge),
+      -0.85cqw 1.95cqw 0 var(--edge),
+      -1.25cqw 2.8cqw 0 color-mix(in srgb, var(--edge) 88%, black),
+      -1.55cqw 3.5cqw 1.5cqw #080c193d;
+    transform: translate(var(--x), calc(var(--depth) * -1));
+    transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+  }
+
+  svg {
+    filter: drop-shadow(0 1px 1px #03081222);
+  }
+
+  :global(.rs-theme-dark) &,
+  :global(.rs-theme-high-contrast) & {
+    --shell-top: #666b79;
+    --shell-bottom: #333744;
+    --shell-edge: #242732;
+    --key: #393f50;
+    --edge: #1e222e;
+    --ink: #f4f6ff;
+    --glint: #ffffff38;
+    --cavity: #13151d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck span {
+    transition: none;
+  }
+}

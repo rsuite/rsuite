@@ -1,0 +1,49 @@
+.stage {
+  --paper: var(--home-panel);
+  --ink: var(--home-title);
+  --muted: var(--home-muted);
+  --rule: var(--home-line);
+  --accent: var(--home-accent);
+  --soft: color-mix(in srgb, var(--accent) 11%, var(--paper));
+  --skeleton: color-mix(in srgb, var(--muted) 21%, var(--paper));
+  --green: #16a184;
+  --error: #e14358;
+  --shadow: #16254c15;
+  display: grid;
+  place-items: center;
+  height: clamp(158px, 53cqw, 202px);
+  border-bottom: 1px solid var(--rule);
+  background:
+    radial-gradient(ellipse at center, var(--docs-canvas) 10%, transparent 88%),
+    radial-gradient(var(--rule) 0.9px, transparent 1px) center / 13px 13px var(--docs-canvas);
+
+  > svg {
+    display: block;
+    height: 100%;
+    max-height: clamp(158px, 53cqw, 202px);
+    width: 100%;
+    max-width: 390px;
+    color: var(--ink);
+    fill: var(--ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  :global(.rs-theme-dark) &,
+  :global(.rs-theme-high-contrast) & {
+    --error: #ff7f8d;
+    --shadow: #0006;
+    --green: #4cc6a5;
+  }
+}
+
+.paper {
+  fill: var(--paper);
+  stroke: var(--rule);
+  filter: drop-shadow(0 5px 6px var(--shadow));
+}
+
+.fine {
+  fill: var(--muted);
+  font-size: 10px;
+}

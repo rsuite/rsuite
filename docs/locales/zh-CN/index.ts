@@ -241,14 +241,14 @@ export default {
     tryOther: '尝试使用以下图标库:'
   },
   extensions: {
-    '@rsuite/charts': '基于 rsuite UI 与 ECharts 的一套图表组件。',
-    '@rsuite/schema-form': '基于 schema-typed 和 rsuite 的表单生成与校验。',
-    '@rsuite/responsive-nav': '基于 rsuite Nav 增强功能的响应式导航组件。',
-    '@rsuite/react-frame': '基于 rsuite UI 的管理后端布局框架。',
-    '@rsuite/multi-date-picker': '一个可以选择多个日期的日期选择器。',
-    '@rsuite/document-nav': '基于 HTML 标题（h1-h6）标签自动生成文档导航。',
-    '@rsuite/timezone-picker': '基于 rsuite UI 的时区选择器。',
-    'rsuite-color-picker': '一个颜色选择器 ColorPicker, 可以在 rsuite 中使用。',
-    '@rsuite/formik': 'Formik 兼容的 React Suite 表单组件。'
+    '@rsuite/charts': '用 React Suite 和 Recharts 绘制折线图、柱状图和饼图。',
+    '@rsuite/schema-form': '通过数据模型生成表单字段和校验规则。',
+    '@rsuite/responsive-nav': '导航栏宽度不足时，将放不下的选项自动收进更多菜单。',
+    '@rsuite/react-frame': '用顶栏、侧边导航和内容区搭建管理后台。',
+    '@rsuite/multi-date-picker': '在同一张日历上选取多个日期，适用于排班或预约。',
+    '@rsuite/document-nav': '根据页面中的各级标题生成可跳转的目录。',
+    '@rsuite/timezone-picker': '为会议和日程提醒选择所在时区。',
+    'rsuite-color-picker': '在色板中选取颜色，或直接输入色值。',
+    '@rsuite/formik': '将 React Suite 表单控件绑定到 Formik 字段。'
   }
 };

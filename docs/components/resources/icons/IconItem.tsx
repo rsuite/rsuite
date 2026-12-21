@@ -1,36 +1,31 @@
-import React, { useCallback } from 'react';
-import classnames from 'classnames';
-import { IconProps } from '@rsuite/icons/Icon';
+import { memo } from 'react';
+import * as Icons from '@rsuite/icons';
+import { LuBookmark } from 'react-icons/lu';
 import styles from './IconList.module.scss';
 
-export interface IconItemProps {
-  onSelect: (name: string, event: React.MouseEvent) => void;
-  icon: React.FC<IconProps>;
+interface IconItemProps {
   name: string;
-  newIcon?: boolean;
+  onSelect: (name: string) => void;
+  active: boolean;
+  saved: boolean;
 }
 
-const IconItem = (props: IconItemProps) => {
-  const { onSelect, icon: IconComponent, name, newIcon, ...rest } = props;
-
-  const handleSelect = useCallback(
-    event => {
-      onSelect?.(name, event);
-    },
-    [name, onSelect]
-  );
-
+function IconItem({ name, onSelect, active, saved }: IconItemProps) {
+  const Icon = Icons[name];
   return (
     <button
       type="button"
-      aria-label={name}
       title={name}
-      className={classnames(styles['icon-item'], { [styles['new-icon']]: newIcon })}
-      onClick={handleSelect}
+      aria-label={name}
+      aria-pressed={active}
+      tabIndex={active ? 0 : -1}
+      onClick={() => onSelect(name)}
     >
-      <IconComponent className={styles['icon-svg']} {...rest} />
+      <Icon className={styles.glyph} />
+      <span>{name}</span>
+      {saved && <LuBookmark className={styles.marker} fill="currentColor" aria-hidden />}
     </button>
   );
-};
+}
 
-export default IconItem;
+export default memo(IconItem);

@@ -1,9 +1,9 @@
 # 扩展组件
 
-在产品开发过程中，往往需要一些符合指定业务场景的组件，比如 Charts，Frame。 在 `rsuite` 库中并不包含这些组件， 但是我们在 React Suite UI 基础上扩展了这些组件，可以根据需求使用。
+为 React Suite 添加图表、表单、布局和选择器。选好包管理器，点击安装命令即可复制。
 
-每个项目都独立维护，并拥有自己的版本说明和安装方式。将扩展加入生产应用前，请先查看对应的代码仓库。
+<!--{include:<extension-library>}-->
 
-<div id="ad-view"></div>
+## 在项目中使用扩展
 
----
+每个扩展独立发布，安装前请在 npm 上核对依赖版本。如果你的项目使用 React Suite v6，可以参考[表单校验](/zh/components/form-validation/)和 [Formik 集成](/zh/components/form-formik/)。

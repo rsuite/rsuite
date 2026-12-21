@@ -1,10 +1,13 @@
 # Icons
 
+Find a React Suite icon, adjust its size and color, then copy the React code or download the SVG.
 
-React Suite currently offers 300+ official icons and continues to update. Our icon library covers common interface elements, operation symbols, and thematic icons, meeting the needs of most application scenarios. In addition to built-in icons, React Suite also supports seamless integration with various third-party icon libraries, such as:
+<!--{include:<icon-library>}-->
 
-- [Font Awesome](https://fontawesome.com/): Provides a rich collection of vector icons and social logos
-- [React Icons](https://react-icons.github.io/react-icons/): Integrates multiple popular icon libraries
-- [Iconfont](https://www.iconfont.cn/): Alibaba Vector Icon Library, offering a vast array of Chinese-friendly icons
+## Using other icon libraries
 
-<div id="ad-view"></div>
+Use the [Icon component](/components/icon/) with your own SVGs or icon libraries such as [Font Awesome](https://fontawesome.com/), [React Icons](https://react-icons.github.io/react-icons/) and [Iconfont](https://www.iconfont.cn/). Give icon-only buttons an accessible name with `aria-label`.
+
+### Sources and licenses
+
+[React Suite SVG files](https://github.com/rsuite/rsuite-icons/tree/main/src/icons) · Some icons in the documentation are from [Font Awesome](https://fontawesome.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and [Iconfont](https://www.iconfont.cn/).

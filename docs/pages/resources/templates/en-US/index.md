@@ -1,7 +1,5 @@
 # Templates
 
-Quickly start a project using templates provided by React Suite.
+Start with a dashboard or Kanban board built with React Suite and TypeScript.
 
-<div id="ad-view"></div>
-
----
+<!--{include:<template-gallery>}-->

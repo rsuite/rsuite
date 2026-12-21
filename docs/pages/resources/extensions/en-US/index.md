@@ -1,9 +1,9 @@
-# Extension Components
+# Extensions
 
-In the product development process, components that meet the specified business scenarios, such as Charts, Frame, are often required. These components are not included in the `rsuite` library, but we extend them on the React Suite UI and can be used as needed.
+Add charts, forms, layouts and pickers to React Suite. Pick a package manager and copy an install command.
 
-Each project is maintained separately and has its own release notes and installation instructions. Check the linked repository before adding an extension to a production application.
+<!--{include:<extension-library>}-->
 
-<div id="ad-view"></div>
+## Using extensions with React Suite
 
----
+Each package has its own releases. Check the peer dependencies on npm before installing. For form projects on React Suite v6, see [Form validation](/components/form-validation/) and [Formik integration](/components/form-formik/).

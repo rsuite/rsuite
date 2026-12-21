@@ -1,7 +1,5 @@
 # 模板
 
-使用 React Suite 提供的模板快速启动一个项目。
+预览管理后台和项目看板，选择一套 TypeScript 模板，搭建自己的 React Suite 应用。
 
-<div id="ad-view"></div>
-
----
+<!--{include:<template-gallery>}-->

@@ -1,125 +1,161 @@
-import React from 'react';
+import { useState } from 'react';
+import { LuArrowUpRight, LuTerminal } from 'react-icons/lu';
+import { FaGithub, FaNpm } from 'react-icons/fa';
 import Page from '@/components/layout/Page';
 import { useApp } from '@/hooks/useApp';
-import GitHubIcon from '@rsuite/icons/legacy/Github';
-import styles from '@/components/resources/ResourceCards.module.scss';
+import CopyButton from '@/components/resources/CopyButton';
+import Puzzle from '@/components/resources/extensions/Puzzle';
+import Preview from '@/components/resources/extensions/Preview';
+import {
+  extensions,
+  groups,
+  type Filter,
+  type Package
+} from '@/components/resources/extensions/catalog';
+import styles from './index.module.scss';
 
-interface CardProps {
-  name: string;
-  description?: React.ReactNode;
-  imgUrl: string;
-  sourceUrl: string;
-  href: string;
-  children?: React.ReactNode;
-}
+const commands = { npm: 'npm i', pnpm: 'pnpm add', yarn: 'yarn add', bun: 'bun add' };
+type Manager = keyof typeof commands;
 
-const Card = (props: CardProps) => {
-  const { name, description, children, imgUrl, href, sourceUrl } = props;
+function PackageCard({ item, manager }: { item: Package; manager: Manager }) {
+  const { language, locales } = useApp();
+  const zh = language === 'zh';
+  const { name, title, docs, peer, author } = item;
+  const project = author ? `${author}/${name}` : name.slice(1);
+  const command = `${commands[manager]} ${name}`;
 
   return (
     <article className={styles.card}>
-      <div>
-        <a href={href} target="_blank" rel="noreferrer">
-          <img className={styles.media} src={imgUrl} height={150} alt="" loading="lazy" />
-        </a>
-      </div>
-      <div className={styles.content}>
-        <div className={styles.links}>
-          <a href={sourceUrl} target="_blank" rel="noreferrer">
-            {name}
+      <Preview name={name} zh={zh} />
+      <div className={styles.details}>
+        <div className={styles.heading}>
+          <h3>
+            <a href={docs} target="_blank" rel="noreferrer">
+              {title[zh ? 1 : 0]} <LuArrowUpRight aria-hidden />
+            </a>
+          </h3>
+          <a
+            href={`https://github.com/${project}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`GitHub · ${name}`}
+            title="GitHub"
+          >
+            <FaGithub aria-hidden />
           </a>
-          <a href={sourceUrl} target="_blank" rel="noreferrer" aria-label={`GitHub source for ${name}`}>
-            <GitHubIcon />
+          <a
+            href={`https://www.npmjs.com/package/${name}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`npm · ${name}`}
+            title="npm"
+          >
+            <FaNpm aria-hidden />
           </a>
         </div>
-        <p>{children || description}</p>
-        <a href={`https://www.npmjs.com/package/${name}`} target="_blank" rel="noreferrer">
-          View package ↗
-        </a>
+        <p>
+          {locales.extensions[name]}
+          {peer && (
+            <>
+              {' '}
+              {zh ? '需使用' : 'Requires'} <bdi dir="ltr">rsuite {peer}</bdi>
+              {zh ? '。' : '.'}
+            </>
+          )}
+          {author && (
+            <>
+              {' '}
+              {zh ? '作者' : 'By'}{' '}
+              <a href={`https://github.com/${author}`} target="_blank" rel="noreferrer">
+                @{author}
+              </a>
+            </>
+          )}
+        </p>
+        <CopyButton
+          key={command}
+          className={styles.command}
+          value={command}
+          label={`${zh ? '复制' : 'Copy'} ${command}`}
+        >
+          {command}
+        </CopyButton>
       </div>
     </article>
   );
-};
+}
 
-export default function Index() {
-  const { locales } = useApp();
-
-  const resources = [
-    {
-      name: '@rsuite/charts',
-
-      sourceUrl: 'https://github.com/rsuite/charts',
-      imgUrl: '/images/extensions/rsuite-charts.png',
-      href: 'https://charts.rsuitejs.com/'
-    },
-    {
-      name: '@rsuite/schema-form',
-
-      sourceUrl: 'https://github.com/rsuite/schema-form',
-      imgUrl: '/images/extensions/schema-form.png',
-      href: 'https://rsuite.github.io/schema-form/'
-    },
-    {
-      name: '@rsuite/responsive-nav',
-
-      sourceUrl: 'https://github.com/rsuite/responsive-nav',
-      imgUrl: '/images/extensions/responsive-nav.png',
-      href: 'https://rsuite.github.io/responsive-nav/'
-    },
-    {
-      name: '@rsuite/react-frame',
-
-      sourceUrl: 'https://github.com/rsuite/react-frame',
-      imgUrl: '/images/extensions/rsuite-frame.png',
-      href: 'https://rsuite.github.io/react-frame/'
-    },
-    {
-      name: '@rsuite/multi-date-picker',
-
-      sourceUrl: 'https://github.com/rsuite/multi-date-picker',
-      imgUrl: '/images/extensions/multi-date-picker.png',
-      href: 'https://rsuite.github.io/multi-date-picker'
-    },
-    {
-      name: '@rsuite/document-nav',
-
-      sourceUrl: 'https://github.com/rsuite/document-nav',
-      imgUrl: '/images/extensions/document-nav.png',
-      href: 'https://rsuite.github.io/document-nav/'
-    },
-    {
-      name: '@rsuite/timezone-picker',
-
-      sourceUrl: 'https://github.com/rsuite/timezone-picker',
-      imgUrl: '/images/extensions/timezone-picker.png',
-      href: 'https://rsuite.github.io/timezone-picker/assets/'
-    },
-    {
-      name: 'rsuite-color-picker',
-      description: (
-        <a href="https://github.com/cXiaof" target="_blank" rel="noreferrer">
-          @cXiaof
-        </a>
-      ),
-      sourceUrl: 'https://github.com/cXiaof/rsuite-color-picker',
-      imgUrl: '/images/extensions/rsuite-color-picker.png',
-      href: 'https://cxiaof.github.io/rsuite-color-picker/assets/'
-    },
-    {
-      name: '@rsuite/formik',
-      sourceUrl: 'https://github.com/rsuite/formik',
-      imgUrl: '/images/extensions/rsuite-formik.png',
-      href: 'https://github.com/rsuite/formik#rsuiteformik'
-    }
-  ];
+function ExtensionLibrary() {
+  const { language } = useApp();
+  const zh = language === 'zh';
+  const [manager, setManager] = useState<Manager>('npm');
+  const [filter, setFilter] = useState<Filter>('all');
+  const items = extensions.filter(item => filter === 'all' || item.group === filter);
 
   return (
-    <Page hidePageNav>
-      <div className={styles.grid}>
-        {resources.map((item, index) => {
-          return <Card {...item} key={index}>{locales.extensions[item.name]}</Card>;
-        })}
+    <>
+      <div
+        className={styles.managers}
+        role="group"
+        aria-label={zh ? '包管理器' : 'Package manager'}
+        dir="ltr"
+      >
+        {(Object.keys(commands) as Manager[]).map(name => (
+          <button
+            type="button"
+            key={name}
+            aria-pressed={manager === name}
+            onClick={() => setManager(name)}
+          >
+            {manager === name && <LuTerminal aria-hidden />}
+            {name}
+          </button>
+        ))}
       </div>
-    </Page>
+      <div className={styles.art}>
+        <Puzzle
+          active={filter}
+          zh={zh}
+          onSelect={group => setFilter(filter === group ? 'all' : group)}
+        />
+      </div>
+
+      <section className={styles.library} aria-labelledby="packages">
+        <div className={styles.toolbar}>
+          <h2 id="packages">
+            {zh ? '扩展包' : 'Packages'}{' '}
+            <span role="status">{String(items.length).padStart(2, '0')}</span>
+          </h2>
+          <div
+            role="group"
+            className={styles.filters}
+            aria-label={zh ? '按类别筛选' : 'Filter by category'}
+          >
+            {(Object.keys(groups) as Filter[]).map(group => (
+              <button
+                type="button"
+                key={group}
+                aria-pressed={filter === group}
+                onClick={() => setFilter(group)}
+              >
+                {groups[group][zh ? 1 : 0]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className={styles.grid}>
+          {items.map(item => (
+            <PackageCard key={item.name} item={item} manager={manager} />
+          ))}
+        </div>
+      </section>
+      <div id="ad-view" />
+    </>
   );
+}
+
+const components = { 'extension-library': ExtensionLibrary };
+
+export default function ExtensionsPage() {
+  return <Page hidePageNav inDocsComponents={components} />;
 }
