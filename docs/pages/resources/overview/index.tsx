@@ -56,8 +56,8 @@ const palette = getPalette('#795BFF');
 const previews = {
   templates: {
     group: 'code',
-    en: 'Preview an admin dashboard and a project workspace in light and dark themes.',
-    zh: '预览管理后台和项目管理模板，切换明暗主题，获取源码。',
+    en: 'Explore admin, project, support and storefront templates in light and dark themes.',
+    zh: '预览管理后台、项目管理、客服工单和电商店铺，获取模板源码。',
     Art: Templates
   },
   icons: {

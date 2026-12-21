@@ -21,7 +21,7 @@
 
   button {
     position: absolute;
-    width: 41%;
+    width: 34%;
     border-radius: 7% / 10%;
     background: linear-gradient(#fff 10%, #f5f8ff 70%, #bfccdf);
     box-shadow:
@@ -46,14 +46,24 @@
 }
 
 .admin {
-  --angle: -12deg;
-  top: 16%;
-  left: 19%;
+  --angle: -20deg;
+  top: 23%;
+  left: 8%;
 }
 .project {
-  --angle: 10deg;
-  top: 12%;
-  right: 19%;
+  --angle: -7deg;
+  top: 9%;
+  left: 24%;
+}
+.support {
+  --angle: 7deg;
+  top: 9%;
+  right: 24%;
+}
+.storefront {
+  --angle: 20deg;
+  top: 23%;
+  right: 8%;
 }
 
 .back,

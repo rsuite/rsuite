@@ -36,6 +36,27 @@ function Sheet({ id }: { id: Template['id'] }) {
             strokeLinejoin="round"
           />
         </>
+      ) : id === 'support' ? (
+        <>
+          <rect x="8" y="30" width="20" height="82" rx="5" fill="#19574b" />
+          {[0, 1, 2].map(i => (
+            <g key={i} transform={'translate(38 ' + (39 + i * 28) + ')'}>
+              <circle r="8" fill={['#45c899', '#ffd292', '#bfb6ef'][i]} />
+              <path d="M14 -3h34m-34 7h21" stroke="#9eb5c5" strokeWidth="4" strokeLinecap="round" />
+            </g>
+          ))}
+          <rect x="94" y="32" width="69" height="72" rx="6" fill="#d9f5ec" />
+        </>
+      ) : id === 'storefront' ? (
+        <>
+          <rect x="9" y="31" width="68" height="7" rx="3" fill="#3a3833" />
+          {[0, 1, 2].map(i => (
+            <g key={i} transform={'translate(' + (10 + i * 53) + ' 48)'}>
+              <rect width="46" height="55" rx="5" fill="#ede9e1" />
+              <circle cx="23" cy="26" r="14" fill={['#e86231', '#608053', '#3958c3'][i]} />
+            </g>
+          ))}
+        </>
       ) : (
         ['#347bff', '#fb6272', '#20b895'].map((color, i) => (
           <g key={color} transform={`translate(${11 + i * 52} 31)`}>

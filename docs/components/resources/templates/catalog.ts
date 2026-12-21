@@ -29,6 +29,36 @@ export function getTemplates(zh: boolean) {
         { id: 'calendar', label: zh ? '日历' : 'Calendar' },
         { id: 'team', label: zh ? '团队' : 'Team' }
       ]
+    },
+    {
+      id: 'support',
+      title: zh ? '客服工单' : 'Support inbox',
+      summary: zh
+        ? '按优先级筛选和分派工单，用内部备注交接进度，用常用语回复客户。'
+        : 'Triage tickets by priority, assign a teammate, add private notes and send saved replies.',
+      framework: 'Vite',
+      version: 6,
+      screens: [
+        { id: 'inbox', label: zh ? '收件箱' : 'Inbox' },
+        { id: 'notes', label: zh ? '内部备注' : 'Notes' },
+        { id: 'replies', label: zh ? '常用回复' : 'Replies' },
+        { id: 'create', label: zh ? '新建工单' : 'New ticket' }
+      ]
+    },
+    {
+      id: 'storefront',
+      title: zh ? '电商店铺' : 'Storefront',
+      summary: zh
+        ? '浏览商品、切换配色，按库存调整购物车数量，模拟配送或到店自提。'
+        : 'Browse products, choose colors, check stock and try a demo checkout with delivery or pickup.',
+      framework: 'Vite',
+      version: 6,
+      screens: [
+        { id: 'shop', label: zh ? '商品列表' : 'Shop' },
+        { id: 'product', label: zh ? '商品详情' : 'Product' },
+        { id: 'bag', label: zh ? '购物车' : 'Bag' },
+        { id: 'checkout', label: zh ? '结算' : 'Checkout' }
+      ]
     }
   ] as const;
 }

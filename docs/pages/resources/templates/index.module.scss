@@ -130,7 +130,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 342px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -148,6 +148,12 @@
   --tint: #598eff;
   &[data-template='project'] {
     --tint: #9573fc;
+  }
+  &[data-template='support'] {
+    --tint: #0c997e;
+  }
+  &[data-template='storefront'] {
+    --tint: #ee733c;
   }
 
   width: 100%;
@@ -410,6 +416,12 @@
   }
 }
 
+@media (max-width: 970px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 650px) {
   :global(.rs-document-nav-content):has(> .art) {
     grid-template-columns: minmax(0, 1fr);
@@ -436,6 +448,10 @@
   }
   .toolbar {
     padding: 18px 0 16px;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .choices button {
     padding-inline: 7px;
