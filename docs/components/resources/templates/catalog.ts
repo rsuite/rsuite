@@ -4,13 +4,14 @@ export function getTemplates(zh: boolean) {
       id: 'admin',
       title: zh ? '管理后台' : 'Admin dashboard',
       summary: zh
-        ? '查看访问趋势和流量来源，试用分步表单和登录页。'
-        : 'Track traffic, guide users through a multi-step form and add a sign-in page.',
+        ? '按来源对比访问趋势、导出报表，试用成员管理、项目向导和登录页。'
+        : 'Compare traffic by source, export reports and explore member profiles, project setup and sign-in.',
       framework: 'Next.js',
       version: 6,
       screens: [
         { id: 'dashboard', label: zh ? '仪表盘' : 'Dashboard' },
-        { id: 'wizard', label: zh ? '分步表单' : 'Form wizard' },
+        { id: 'members', label: zh ? '成员管理' : 'Members' },
+        { id: 'wizard', label: zh ? '项目向导' : 'Wizard' },
         { id: 'signin', label: zh ? '登录' : 'Sign in' }
       ]
     },
