@@ -14,8 +14,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 2fr repeat(4, 1fr);
-  gap: clamp(24px, 4cqw, 52px);
+  grid-template-columns: 1.8fr 1.1fr 1.3fr repeat(3, 1fr);
+  gap: clamp(20px, 2.5cqw, 38px);
   border-block: 1px solid var(--rs-border-primary);
   padding-block: clamp(32px, 4cqw, 52px);
 }
@@ -112,9 +112,9 @@
   text-decoration: none;
 }
 
-@container (width < 960px) {
+@container (width < 1100px) {
   .grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1.1fr 1.25fr repeat(3, 1fr);
     gap: 26px 16px;
   }
 
@@ -133,7 +133,7 @@
   }
 }
 
-@container (width < 650px) {
+@container (width < 740px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -40,6 +40,7 @@ export default {
     colors: '颜色',
     resources: '资源 & 工具',
     resourcesOverview: '资源概览',
+    charts: '图表',
     templates: '模板',
     designResources: '设计资源',
     introduction: '介绍',
@@ -190,6 +191,13 @@ export default {
     cameraSettings: '拍摄参数',
 
     // EcosystemSection
+    chartsTitle: '让数据生动起来',
+    chartsDescription: '切换图表，比较摄影课每月的预约量和各主题的占比。探索 11 种图表和 29 个可复制的示例。',
+    chartsExplore: '探索图表',
+    chartsExamples: '查看示例',
+    chartsBookings: '摄影课预约量',
+    chartsTypes: ['折线图', '柱状图', '面积图', '饼图'],
+    chartsChoose: '选择图表类型',
     ecosystemTitle: '开发与设计工具',
     copyCode: '复制代码',
     radius: '圆角',
@@ -215,6 +223,8 @@ export default {
     ctaFooter: '由 React Suite 团队和社区贡献者共同构建。'
   },
   footer: {
+    ecosystem: '生态项目',
+    starters: '项目模板',
     license: 'MIT 许可证',
     hosting: '由 Netlify 托管',
     releases: '版本发布',

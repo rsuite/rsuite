@@ -46,6 +46,7 @@ export function CategorizedList({ components, language }: CategorizedListProps) 
                       <strong>{item.name}</strong>
                       {language === 'zh' && <small>{item.title}</small>}
                       {item.tag && <small>{item.tag}</small>}
+                      {item.packageName && <small>{item.packageName}</small>}
                     </div>
                   </Link>
                   {version && (

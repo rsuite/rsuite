@@ -1,5 +1,6 @@
 import { LuArrowUp, LuScale } from 'react-icons/lu';
 import Link from '@/components/Link';
+import { chartsUrl } from '@/utils/charts';
 import Logo from '@/components/Logo';
 import { useApp } from '@/hooks/useApp';
 import styles from './PageFooter.module.scss';
@@ -19,6 +20,16 @@ export const PageFooter = () => {
         { href: '/components/overview', label: common.components },
         { href: '/resources/design', label: home.ecosystemDesignResources },
         { href: '/guide/mcp-server', label: home.ecosystemMcpServer }
+      ]
+    },
+    {
+      title: footer.ecosystem,
+      links: [
+        { href: chartsUrl, label: 'React Suite Charts' },
+        { href: 'https://table.rsuitejs.com/', label: 'React Suite Table' },
+        { href: '/resources/icons', label: 'React Suite Icons' },
+        { href: 'https://github.com/rsuite/schema-typed', label: 'Schema Typed' },
+        { href: '/resources/templates', label: footer.starters }
       ]
     },
     {

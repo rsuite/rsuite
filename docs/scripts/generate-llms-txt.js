@@ -114,7 +114,7 @@ class LLMSSimpleGenerator {
             urls.push({
               section: groupName,
               name: child.name,
-              url: `${this.baseUrl}/components/${child.id}`
+              url: child.url || `${this.baseUrl}/components/${child.id}`
             });
           }
         });

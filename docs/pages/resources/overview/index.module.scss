@@ -92,7 +92,7 @@
     &[data-filter='all'] > .card:first-child {
       grid-column: span 4;
     }
-    &[data-filter='all'] > .card:nth-last-child(-n + 2),
+    &[data-filter='code'] > .card,
     &[data-filter='design'] > .card {
       grid-column: span 3;
     }
@@ -173,6 +173,12 @@
   &[data-art='templates'] {
     background-color: color-mix(in srgb, var(--tint) 8%, var(--home-surface));
     container-type: inline-size;
+  }
+  &[data-art='charts'] svg {
+    --rs-thumbnail-color-primary: var(--home-accent);
+    --rs-thumbnail-bg: var(--home-surface);
+    --rs-thumbnail-bg-secondary: color-mix(in srgb, var(--home-accent) 18%, var(--home-panel));
+    height: 85%;
   }
   &[data-art='icons'] {
     --tint: #7184be;

@@ -41,6 +41,7 @@ export default {
     colors: 'Colors',
     resources: 'Resources & Tools',
     resourcesOverview: 'Overview',
+    charts: 'Charts',
     templates: 'Templates',
     designResources: 'Design Resources',
     introduction: 'Introduction',
@@ -191,6 +192,13 @@ export default {
     cameraSettings: 'Camera settings',
 
     // EcosystemSection
+    chartsTitle: 'Bring your data to life.',
+    chartsDescription: 'Compare monthly photography bookings and see each session’s share. Explore 11 chart types and 29 examples you can copy.',
+    chartsExplore: 'Explore Charts',
+    chartsExamples: 'View examples',
+    chartsBookings: 'Workshop bookings',
+    chartsTypes: ['Line', 'Bar', 'Area', 'Pie'],
+    chartsChoose: 'Choose a chart type',
     ecosystemTitle: 'Developer tools.',
     copyCode: 'Copy code',
     radius: 'Radius',
@@ -216,6 +224,8 @@ export default {
     ctaFooter: 'Built by the React Suite team and community contributors.'
   },
   footer: {
+    ecosystem: 'Ecosystem',
+    starters: 'Starter templates',
     license: 'MIT License',
     hosting: 'Hosted on Netlify',
     releases: 'Releases',

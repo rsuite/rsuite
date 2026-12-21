@@ -4,6 +4,7 @@ import Link from '@/components/Link';
 import Page from '@/components/layout/Page';
 import DesignArt from '@/components/resources/design/DesignArt';
 import CodeWindow from '@/components/resources/examples/CodeWindow';
+import { Charts } from '@/components/thumbnails/dataDisplay';
 import Puzzle from '@/components/resources/extensions/Puzzle';
 import IconKeys from '@/components/resources/icons/IconKeys';
 import SwatchStack from '@/components/resources/palette/SwatchStack';
@@ -59,6 +60,12 @@ const previews = {
     en: 'Explore admin, project, support and storefront templates in light and dark themes.',
     zh: '预览管理后台、项目管理、客服工单和电商店铺，获取模板源码。',
     Art: Templates
+  },
+  charts: {
+    group: 'code',
+    en: 'Try 11 chart types and copy the TypeScript from 29 live examples.',
+    zh: '体验 11 种图表，复制 29 个交互示例的 TypeScript 源码。',
+    Art: Charts
   },
   icons: {
     group: 'design',
@@ -118,13 +125,19 @@ function ResourceGallery() {
         ))}
       </div>
       <div className={styles.gallery} data-filter={filter}>
-        {resources.map(({ id, name }) => {
+        {resources.map(({ id, name, url, target }) => {
           if (id === 'overview') return null;
           const preview = previews[id as keyof typeof previews];
           if (filter !== 'all' && filter !== preview?.group) return null;
           const Art = preview?.Art;
           return (
-            <Link key={id} href={`/resources/${id}`} className={styles.card}>
+            <Link
+              key={id}
+              href={url || `/resources/${id}`}
+              target={target}
+              rel={target ? 'noopener noreferrer' : undefined}
+              className={styles.card}
+            >
               <div className={styles.preview} data-art={id} aria-hidden dir="ltr">
                 {Art && <Art />}
               </div>

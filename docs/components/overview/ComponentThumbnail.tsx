@@ -93,6 +93,7 @@ const thumbnailMap: Record<string, React.ReactNode> = {
   panel: <thumbnails.Panel />,
   card: <thumbnails.Card />,
   stat: <thumbnails.Stat />,
+  charts: <thumbnails.Charts />,
   tag: <thumbnails.Tag />,
 
   // Disclosure components

@@ -5,6 +5,7 @@ import HeroSection from '@/components/home/HeroSection';
 import FeaturesSection from '@/components/home/FeaturesSection';
 import CodeSection from '@/components/home/CodeSection';
 import ThemeSection from '@/components/home/ThemeSection';
+import ChartsSection from '@/components/home/ChartsSection';
 import EcosystemSection from '@/components/home/EcosystemSection';
 import CTASection from '@/components/home/CTASection';
 import { useApp } from '@/hooks/useApp';
@@ -23,6 +24,7 @@ export default function HomePage() {
           <FeaturesSection />
           <ThemeSection />
           <CodeSection />
+          <ChartsSection />
           <EcosystemSection />
           <CTASection />
         </main>

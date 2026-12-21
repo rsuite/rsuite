@@ -217,3 +217,45 @@ export const Tag: React.FC = () => (
     <path d="M52 36L56 40L52 44" stroke="var(--rs-thumbnail-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+export const Charts = () => (
+  <svg width="100" height="80" viewBox="0 0 100 80" fill="none" aria-hidden>
+    {[20, 42, 64].map(y => (
+      <path
+        key={y}
+        d={`M5 ${y}h90`}
+        stroke="var(--rs-thumbnail-color-primary)"
+        strokeOpacity=".28"
+        strokeDasharray="2 3"
+      />
+    ))}
+    {[15, 29, 23, 42, 31, 51].map((height, i) => (
+      <rect
+        key={i}
+        x={8 + i * 15}
+        y={68 - height}
+        width="9"
+        height={height}
+        rx="2"
+        fill="var(--rs-thumbnail-bg-secondary)"
+        stroke="var(--rs-thumbnail-color-primary)"
+        strokeWidth="1.3"
+      />
+    ))}
+    <path
+      d="M6 39L27 23L43 31L58 16L73 23L92 7"
+      stroke="var(--rs-thumbnail-color-primary)"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle
+      cx="58"
+      cy="16"
+      r="4"
+      fill="var(--rs-thumbnail-bg)"
+      stroke="var(--rs-thumbnail-color-primary)"
+      strokeWidth="2"
+    />
+  </svg>
+);

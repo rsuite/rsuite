@@ -1,5 +1,6 @@
 import Icon from '@rsuite/icons/Icon';
 import components from '@/component.config.json';
+import { charts } from '@/utils/charts';
 import { useApp } from '@/hooks/useApp';
 import { Guide, Component, Ecology } from '@/components/icons';
 
@@ -15,6 +16,7 @@ export interface MenuItem {
   apis?: string[];
   hooks?: string[];
   children?: MenuItem[];
+  packageName?: string;
   tag?: string;
   tagColor?: string;
   minVersion?: string;
@@ -215,6 +217,13 @@ export default function usePages(): MenuItem[] {
         {
           id: 'templates',
           name: locales?.common?.templates
+        },
+        {
+          id: charts.id,
+          name: locales.common.charts,
+          url: charts.url,
+          keywords: [charts.name, charts.title, ...charts.keywords],
+          target: charts.target
         },
         {
           id: 'icons',

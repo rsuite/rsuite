@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import { createPortal } from 'react-dom';
 import { DocSearchModal, useDocSearchKeyboardEvents } from '@docsearch/react';
 import { useApp } from '@/hooks/useApp';
+import { withChartSearch } from './chartSearch';
 import styles from './MainNav.module.scss';
 
 export function useDocSearch() {
@@ -45,6 +46,7 @@ export function useDocSearch() {
     return { facetFilters: [`lang:${language}`] };
   }, [language]);
 
+  const transformSearchClient = useMemo(() => withChartSearch(language === 'zh'), [language]);
   const navigator = {
     navigate({ itemUrl }: { itemUrl: string }) {
       router.push(itemUrl);
@@ -62,6 +64,7 @@ export function useDocSearch() {
         onClose={onClose}
         initialScrollY={typeof window !== 'undefined' ? window.scrollY : undefined}
         searchParameters={searchParameters}
+        transformSearchClient={transformSearchClient}
         navigator={navigator}
       />,
       document.body

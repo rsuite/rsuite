@@ -810,6 +810,18 @@
         "minVersion": "5.75.0"
       },
       {
+        "id": "charts",
+        "name": "Charts",
+        "title": "图表",
+        "packageName": "@rsuite/charts",
+        "url": "https://charts.rsuitejs.com/",
+        "target": "_blank",
+        "keywords": [
+          "@rsuite/charts", "Recharts", "data visualization", "line chart", "area chart",
+          "bar chart", "pie chart", "sparkline", "数据可视化", "折线图", "面积图", "柱状图", "饼图", "迷你图"
+        ]
+      },
+      {
         "id": "tag",
         "name": "Tag",
         "title": "标签",

@@ -1,3 +1,5 @@
+import { chartsUrl } from '@/utils/charts';
+
 export const groups = {
   all: ['All', '全部'],
   charts: ['Charts', '图表'],
@@ -23,7 +25,7 @@ export const extensions = [
     name: '@rsuite/charts',
     title: ['Charts', '图表'],
     group: 'charts',
-    docs: 'https://github.com/rsuite/charts#quick-start'
+    docs: chartsUrl
   },
   {
     name: '@rsuite/multi-date-picker',

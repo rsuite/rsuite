@@ -33,6 +33,7 @@
     "@loadable/component": "^5.15.2",
     "@react-code-view/core": "3.0.0",
     "@react-code-view/react": "3.0.0",
+    "@rsuite/charts": "6.0.0",
     "@rsuite/document-nav": "^1.0.18",
     "@rsuite/icons": "^1.4.0",
     "@sinclair/typebox": "^0.34.49",
