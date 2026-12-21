@@ -1,20 +1,10 @@
-# RTL example
+# React Suite + RTLCSS
 
-## How to use
+Webpack emits `style.css` and `style.rtl.css` from `src/index.css`. Switch directions to change the stylesheet and the `CustomProvider` direction together.
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/main | tar -xz --strip=2 rsuite-main/examples/with-rtlcss
-cd with-rtlcss
-```
-
-Install it and run:
-
-```
+```sh
 npm install
 npm run dev
-# or
-yarn
-yarn dev
 ```
+
+Run `npm run build` for a production build.

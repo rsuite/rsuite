@@ -1,0 +1,6 @@
+main {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 16px 24px;
+  border-left: 4px solid var(--rs-primary-500);
+}

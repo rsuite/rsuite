@@ -82,7 +82,7 @@ function matches(item: Example, filter: Filter, query: string) {
     ...categories[item.topic],
     item.topic,
     ...(item.version === 6 ? [] : categories.legacy),
-    item.version && `rsuite ${item.version}`
+    `rsuite ${item.version}`
   ];
   return text.some(value => value && normalize(value).includes(query));
 }
@@ -173,7 +173,7 @@ function Directory() {
                 </span>
                 <span className={styles.version} data-legacy={legacy}>
                   {legacy && (zh ? '旧版 · ' : 'Legacy · ')}
-                  {item.version ? `RSuite ${item.version}` : 'Reason'}
+                  RSuite {item.version}
                 </span>
                 <LuChevronDown aria-hidden />
               </button>

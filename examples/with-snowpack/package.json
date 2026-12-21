@@ -2,20 +2,16 @@
   "name": "with-snowpack",
   "version": "1.0.0",
   "private": true,
-  "license": "MIT",
   "scripts": {
     "build": "snowpack build",
     "dev": "snowpack dev"
   },
   "dependencies": {
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "rsuite": "^5.16.3"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "rsuite": "^6.3.1"
   },
   "devDependencies": {
-    "@snowpack/plugin-react-refresh": "^2.5.0",
-    "less": "^4.1.1",
-    "snowpack": "~3.6.2",
-    "snowpack-plugin-less": "^1.0.7"
+    "snowpack": "3.8.8"
   }
 }

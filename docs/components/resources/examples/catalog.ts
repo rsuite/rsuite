@@ -32,7 +32,7 @@ export const categories = {
 
 export type Filter = keyof typeof categories;
 type Topic = Exclude<Filter, 'all' | 'legacy'>;
-type Setup = 'pnpm' | 'npm' | 'unlocked' | 'yarn' | 'static';
+type Setup = 'pnpm' | 'npm' | 'unlocked' | 'static';
 
 export interface Example {
   folder: string;
@@ -43,7 +43,7 @@ export interface Example {
   description: [string, string];
   setup: Setup;
   script?: 'dev' | 'start' | 'develop' | 'build';
-  version: 6 | 5 | 4 | null;
+  version: 6 | 5 | 4;
   node?: string;
 }
 
@@ -249,7 +249,7 @@ export const examples: Example[] = [
     name: 'RTLCSS',
     topic: 'i18n',
     icon: LuLanguages,
-    version: 5,
+    version: 6,
     setup: 'unlocked',
     description: [
       'Generate a right-to-left stylesheet with RTLCSS.',
@@ -262,7 +262,7 @@ export const examples: Example[] = [
     topic: 'i18n',
     icon: SiPostcss,
     color: '#df543f',
-    version: 5,
+    version: 6,
     setup: 'unlocked',
     description: [
       'Switch layout direction using PostCSS and CustomProvider.',
@@ -275,7 +275,7 @@ export const examples: Example[] = [
     topic: 'tools',
     icon: SiHtml5,
     color: '#ee5c2c',
-    version: 5,
+    version: 6,
     setup: 'static',
     description: [
       'Load scripts and styles directly in an HTML file.',
@@ -287,7 +287,7 @@ export const examples: Example[] = [
     name: 'Flow',
     topic: 'tools',
     icon: LuType,
-    version: 5,
+    version: 6,
     setup: 'unlocked',
     description: [
       'Explore static types in a JavaScript project.',
@@ -299,7 +299,7 @@ export const examples: Example[] = [
     name: 'Snowpack',
     topic: 'tools',
     icon: SiSnowpack,
-    version: 5,
+    version: 6,
     setup: 'unlocked',
     description: ['Serve a React project with Snowpack.', '用 Snowpack 启动 React 项目。']
   },
@@ -309,7 +309,7 @@ export const examples: Example[] = [
     topic: 'tools',
     icon: SiBabel,
     color: '#bb8c00',
-    version: 4,
+    version: 6,
     setup: 'unlocked',
     description: [
       'Transform component imports with babel-preset-rsuite.',
@@ -322,7 +322,7 @@ export const examples: Example[] = [
     topic: 'tools',
     icon: SiRollupdotjs,
     color: '#ec4549',
-    version: 4,
+    version: 6,
     setup: 'unlocked',
     script: 'build',
     description: [
@@ -336,8 +336,8 @@ export const examples: Example[] = [
     topic: 'frameworks',
     icon: SiReason,
     color: '#ec5747',
-    version: null,
-    setup: 'yarn',
+    version: 4,
+    setup: 'unlocked',
     script: 'start',
     description: [
       'Use the bs-rsuite-ui-react bindings with BuckleScript.',

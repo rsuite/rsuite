@@ -27,10 +27,9 @@ import {
   Divider,
 } from 'rsuite';
 import { FaHome, FaUser, FaSearch, FaCheck, FaTimes } from 'react-icons/fa';
-import 'rsuite/dist/rsuite.min.css';
 
 import Layout from '../components/layout';
-import SEO from '../components/seo';
+import Seo from '../components/seo';
 
 const ComponentsDemo = () => {
   const [inputValue, setInputValue] = useState('');
@@ -58,7 +57,7 @@ const ComponentsDemo = () => {
 
   return (
     <Layout>
-      <SEO title="Components Demo" />
+      <Seo title="Components Demo" />
       <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
         <Stack direction="column" spacing={24}>
           {/* Header */}

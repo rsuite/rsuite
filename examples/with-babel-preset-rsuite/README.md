@@ -1,20 +1,10 @@
-# babel-preset-rsuite example
+# React Suite + Babel
 
-## How to use
+`babel-preset-rsuite` rewrites named imports to individual ES modules. Import each component’s CSS explicitly so the preset skips legacy Less styles.
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/master | tar -xz --strip=2 rsuite-master/examples/with-babel-preset-rsuite
-cd with-babel-preset-rsuite
-```
-
-Install it and run:
-
-```
+```sh
 npm install
 npm run dev
-# or
-yarn
-yarn dev
 ```
+
+Run `npm run build` for a production build.

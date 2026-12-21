@@ -1,19 +1,12 @@
-# create-react-app
+# React Suite + Create React App
 
-## How to use
+Use Node.js 22.13+ and pnpm 8. From this directory, run:
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/master | tar -xz --strip=2 rsuite-master/examples/create-react-app
-cd create-react-app
-```
-
-Install it and run:
-
-```
-pnpm i
+```sh
+pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+This example is for existing Create React App projects using CRACO. For a new project, try [Vite](../with-vite). Run `pnpm test --watchAll=false` to check theme switching.
+
+Build for production with `pnpm run build`.

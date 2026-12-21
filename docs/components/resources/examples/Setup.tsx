@@ -9,8 +9,6 @@ function projectCommands({ setup, script = 'dev' }: Example) {
   switch (setup) {
     case 'pnpm':
       return ['npx pnpm@8 install --frozen-lockfile', `npx pnpm@8 run ${script}`];
-    case 'yarn':
-      return ['yarn install', `yarn ${script}`];
     case 'static':
       return ['npx serve .'];
     default:
@@ -58,14 +56,7 @@ export default function Setup({ item }: { item: Example }) {
         })}
       </code>
       <div className={styles.meta}>
-        <span>
-          Bash ·{' '}
-          {item.version === 6 || item.node
-            ? `Git · Node.js ${item.node || '22.13+'}`
-            : item.setup === 'yarn'
-              ? 'Git · Node.js · Yarn 1'
-              : 'Git · Node.js'}
-        </span>
+        <span>Bash · Git · Node.js {item.node || '22.13+'}</span>
         <a href={source(item)} target="_blank" rel="noreferrer">
           <FaGithub aria-hidden /> GitHub
         </a>

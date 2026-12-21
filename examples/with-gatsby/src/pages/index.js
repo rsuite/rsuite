@@ -11,15 +11,14 @@ import {
   Divider,
 } from 'rsuite';
 import { FaGithub, FaBook, FaRocket } from 'react-icons/fa';
-import 'rsuite/dist/rsuite.min.css';
 
 import Layout from '../components/layout';
 import Image from '../components/image';
-import SEO from '../components/seo';
+import Seo from '../components/seo';
 
 const IndexPage = () => (
   <Layout>
-    <SEO title="Home" />
+    <Seo title="Home" />
     <div style={{ maxWidth: '800px', margin: '0 auto' }}>
       <Stack direction="column" spacing={24}>
         {/* Hero Section */}

@@ -5,16 +5,15 @@ const HtmlwebpackPlugin = require('html-webpack-plugin');
 
 const config = {
   devServer: {
-    allowedHosts: 'all',
     historyApiFallback: true,
     compress: true,
-    host: '0.0.0.0',
-    port: 3100
+    port: 'auto'
   },
   entry: {
     app: './src/index.js'
   },
   output: {
+    clean: true,
     filename: '[name].bundle.js',
     path: path.resolve(__dirname, 'dist'),
     publicPath: '/'
@@ -27,21 +26,8 @@ const config = {
         use: ['babel-loader']
       },
       {
-        test: /\.(less|css)$/,
-        use: [
-          {
-            loader: MiniCssExtractPlugin.loader
-          },
-          'css-loader',
-          {
-            loader: 'less-loader',
-            options: {
-              lessOptions: {
-                javascriptEnabled: true
-              }
-            }
-          }
-        ]
+        test: /\.css$/,
+        use: [MiniCssExtractPlugin.loader, 'css-loader']
       }
     ]
   },

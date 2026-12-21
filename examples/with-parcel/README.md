@@ -1,20 +1,12 @@
-# Parcel example
+# React Suite + Parcel
 
-# How to use
+Use Node.js 22.13+ and npm. From this directory, run:
 
-Download the example
-
-```shell script
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/main | tar -xz --strip=2 rsuite-main/examples/with-preact
-cd with-preact
+```sh
+npm ci
+npm start
 ```
 
-install and run
+Parcel starts from `index.html`. Edit `index.js` to try hot reload.
 
-```shell script
-npm install
-npm run start
-# or
-yarn
-yarn start
-```
+Build for production with `npm run build`.

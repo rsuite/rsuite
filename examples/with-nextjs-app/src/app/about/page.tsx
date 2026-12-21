@@ -34,7 +34,7 @@ export default function About() {
         <Button
           appearance="primary"
           size="lg"
-          href="https://rsuitejs.com/guide/use-next-pages/"
+          href="https://rsuitejs.com/guide/use-next-app/"
           target="_blank"
           rel="noopener noreferrer"
         >

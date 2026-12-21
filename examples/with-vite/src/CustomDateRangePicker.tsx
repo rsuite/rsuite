@@ -1,12 +1,18 @@
-import { DateRangePicker, Heading, Box } from 'rsuite';
+import { DateRangePicker, useMediaQuery } from 'rsuite';
+import 'rsuite/Drawer/styles/index.css';
+import 'rsuite/DateRangePicker/styles/index.css';
 
-const CustomDateRangePicker = () => {
+export default function CustomDateRangePicker() {
+  const [compact] = useMediaQuery('(max-width: 640px)');
+
   return (
-    <Box mt={10}>
-      <Heading level={3}>Custom DateRangePicker</Heading>
-      <DateRangePicker mt={10} placement="auto" />
-    </Box>
+    <DateRangePicker
+      aria-label="Date range"
+      block
+      defaultOpen
+      editable={false}
+      showOneCalendar={compact}
+      placement="bottom"
+    />
   );
-};
-
-export default CustomDateRangePicker;
+}

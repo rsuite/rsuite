@@ -44,9 +44,7 @@ custom-i18n/
 ### Installation
 
 ```bash
-npm install
-# or
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 ### Development
@@ -54,20 +52,16 @@ pnpm install
 Start the development server:
 
 ```bash
-npm run dev
-# or
 pnpm dev
 ```
 
-The application will be available at `http://localhost:3100`
+Open the local URL printed by Webpack.
 
 ### Production Build
 
 Build for production:
 
 ```bash
-npm run build
-# or
 pnpm build
 ```
 

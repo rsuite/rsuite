@@ -1,54 +1,23 @@
 import React from 'react';
 import { Nav } from 'rsuite';
-import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
-
-// eslint-disable-next-line react/display-name
-const NavLink = React.forwardRef((props, ref) => {
-  const location = useLocation();
-  return (
-    <Nav.Item
-      {...props}
-      ref={ref}
-      active={props.activeKey ? props.to === props.activeKey : props.to === location.pathname}
-      as={Link}
-    />
-  );
-});
+import { HashRouter, Link, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 
 export default function App() {
   return (
     <HashRouter>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <PageLayout activeKey="/" codePath="src/App.js">
-              <Home />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/about"
-          element={
-            <PageLayout activeKey="/about" codePath="src/App.js">
-              <About />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/users"
-          element={
-            <PageLayout activeKey="/users" codePath="src/App.js">
-              <Users />
-            </PageLayout>
-          }
-        />
+        <Route element={<PageLayout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="users" element={<Users />} />
+        </Route>
       </Routes>
     </HashRouter>
   );
 }
 
-function PageLayout({ activeKey, codePath, children }) {
+function PageLayout() {
+  const { pathname } = useLocation();
   const cards = [
     {
       title: 'Docs',
@@ -77,18 +46,18 @@ function PageLayout({ activeKey, codePath, children }) {
       <div className="page-description">
         <p>
           Get started by editing&nbsp;
-          <code className="page-code">{codePath}</code>
+          <code className="page-code">src/App.js</code>
         </p>
-        <Nav>
-          <NavLink to="/" activeKey={activeKey}>
+        <Nav activeKey={pathname}>
+          <Nav.Item as={Link} to="/" eventKey="/">
             Home
-          </NavLink>
-          <NavLink to="/about" activeKey={activeKey}>
+          </Nav.Item>
+          <Nav.Item as={Link} to="/about" eventKey="/about">
             About
-          </NavLink>
-          <NavLink to="/users" activeKey={activeKey}>
+          </Nav.Item>
+          <Nav.Item as={Link} to="/users" eventKey="/users">
             Users
-          </NavLink>
+          </Nav.Item>
         </Nav>
       </div>
 
@@ -99,7 +68,7 @@ function PageLayout({ activeKey, codePath, children }) {
         </div>
       </div>
 
-      <div style={{ maxWidth: 'var(--max-width)', width: '100%' }}>{children}</div>
+      <div style={{ maxWidth: 'var(--max-width)', width: '100%' }}><Outlet /></div>
 
       <div className="page-grid">
         {cards.map(card => (

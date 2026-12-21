@@ -1,17 +1,10 @@
-# Snowpack example
+# React Suite + Snowpack
 
-## How to use
+This example keeps Snowpack 3 for existing projects. It uses the prebuilt React Suite bundle to avoid transpiling date-fns with Snowpack. Open http://localhost:8080 to try the date picker. For new projects, see [Vite](../with-vite).
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/main | tar -xz --strip=2 rsuite-main/examples/with-snowpack
-cd with-snowpack
+```sh
+npm install
+npm run dev
 ```
 
-Install it and run:
-
-- `yarn install` (or use npm if you want)
-- `yarn dev`: This will automatically start snowpack dev server at [http://localhost:3000/](http://localhost:3000/) and watch files for change.
-
-Tip: snowpack 3.8.8 version has bugs
+Run `npm run build` for a production build.

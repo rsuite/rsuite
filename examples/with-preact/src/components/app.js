@@ -1,22 +1,19 @@
-import { Router } from 'preact-router';
-import { CustomProvider } from 'rsuite';
-
 import React from 'react';
-
-// Code-splitting is automated for `routes` directory
+import { Router } from 'preact-router';
+import { CustomProvider, useMediaQuery } from 'rsuite';
 import Home from '../routes/home';
 import Profile from '../routes/profile';
 
-const App = () => (
-  <CustomProvider theme='dark'>
-    <div id="app">
+export default function App() {
+  const [dark] = useMediaQuery('(prefers-color-scheme: dark)');
+
+  return (
+    <CustomProvider theme={dark ? 'dark' : 'light'}>
       <Router>
         <Home path="/" />
         <Profile path="/profile/" user="me" />
         <Profile path="/profile/:user" />
       </Router>
-    </div>
-  </CustomProvider>
-);
-
-export default App;
+    </CustomProvider>
+  );
+}

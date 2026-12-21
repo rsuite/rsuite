@@ -1,15 +1,11 @@
-# Vite example
+# React Suite + Vite
 
-## How to use
+Use Node.js 22.13+ and pnpm 8. From this directory, run:
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/main | tar -xz --strip=2 rsuite-main/examples/with-vite
-cd with-vite
+```sh
+pnpm install
+pnpm dev
 ```
 
-Install it and run:
-
-- `pnpm install`
-- `pnpm dev`
+Click **Choose dates** to load the date picker and its styles on demand.
+Edit `src/App.tsx` to try Fast Refresh. Run `pnpm build` to type-check and build for production.

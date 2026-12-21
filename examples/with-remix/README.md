@@ -1,43 +1,12 @@
-# RSuite + Remix Example
+# React Suite + React Router framework mode (Remix)
 
-This example shows how to use **RSuite** in a **Remix** app (built on **React Router v7**) with a layout aligned to the `with-nextjs-pages` example.
+Use Node.js 22.13+ and npm. From this directory, run:
 
-## Pages
-
-- `/`
-  - Home page with Remix + RSuite branding
-- `/rsuite`
-  - RSuite page (logo-only center) + helpful links
-
-## Features
-
-- **Remix app runtime** (React Router v7)
-- **RSuite** integrated (CSS included)
-- **Vite** dev server
-- Simple, consistent layout via `PageLayout`
-
-## Getting Started
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start dev server:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Open:
+This example uses React Router 7 with Vite and server rendering. Visit `/` and `/rsuite`. Route definitions live in `app/routes.ts` and shared styles in `app/app.css`. For client-only routing, see [with-react-router](../with-react-router).
 
-- http://localhost:5173
-
-## Build
-
-```bash
-npm run build
-```
-
-Run the production build with `npm start`.
+Build for production with `npm run build`.

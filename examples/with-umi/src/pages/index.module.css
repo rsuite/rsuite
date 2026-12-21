@@ -130,7 +130,6 @@
 
   .grid {
     grid-template-columns: 1fr;
-    margin-bottom: 120px;
     max-width: 320px;
     text-align: center;
   }
@@ -152,46 +151,15 @@
     height: 300px;
   }
 
+  .main {
+    padding: 2rem 1rem;
+  }
+
   .description {
+    flex-direction: column;
+    gap: 1rem;
     font-size: 0.8rem;
-  }
-
-  .description a {
-    padding: 1rem;
-  }
-
-  .description p,
-  .description div {
-    display: flex;
-    justify-content: center;
-    position: fixed;
-    width: 100%;
-  }
-
-  .description p {
-    align-items: center;
-    inset: 0 0 auto;
-    padding: 2rem 1rem 1.4rem;
-    border-radius: 0;
-    border: none;
-    border-bottom: 1px solid rgb(var(--callout-border-rgb) / 25%);
-    background: linear-gradient(
-      to bottom,
-      rgb(var(--background-start-rgb) / 100%),
-      rgb(var(--callout-rgb) / 50%)
-    );
-    background-clip: padding-box;
-    backdrop-filter: blur(24px);
-  }
-
-  .description div {
-    align-items: flex-end;
-    pointer-events: none;
-    inset: auto 0 0;
-    padding: 2rem;
-    height: 200px;
-    background: linear-gradient(to bottom, transparent 0%, rgb(var(--background-end-rgb)) 40%);
-    z-index: 1;
+    text-align: center;
   }
 }
 

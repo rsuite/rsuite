@@ -1,13 +1,4 @@
 [ignore]
-.*/build/.*
-[include]
-
-[libs]
-/flow-typed
-
-[lints]
-
+.*/dist/.*
 
 [options]
-
-[strict]

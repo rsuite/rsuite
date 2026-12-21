@@ -1,46 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React Suite CDN example</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/rsuite@6.3.1/dist/rsuite.min.css" />
+  </head>
+  <body>
+    <main id="root" style="padding: 24px"></main>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/rsuite@6.3.1/dist/rsuite.min.js"></script>
+    <script>
+      function Counter() {
+        const [count, setCount] = React.useState(0);
+        return React.createElement(
+          rsuite.Button,
+          { appearance: 'primary', onClick: () => setCount(count + 1) },
+          `Clicks: ${count}`
+        );
+      }
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>React Suite CDN example</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/rsuite@5.70.1/dist/rsuite.min.css">
-</head>
-
-<body>
-  <div id="example"></div>
-  
-  <!-- React 18 UMD builds -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  
-  <!-- rsuite 5.70.1 -->
-  <script src="https://cdn.jsdelivr.net/npm/rsuite@5.70.1/dist/rsuite.min.js"></script>
-  
-  <!-- Babel -->
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  
-  <script type="text/babel">
-    const { Button } = rsuite;
-    
-    function Hello({ text = 'Hello, world' }) {
-      const handleClick = (e) => {
-        console.log('click', e);
-      };
-      
-      return (
-        <div style={{ padding: 20 }}>
-          <Button onClick={handleClick}>{text}</Button>
-        </div>
-      );
-    }
-    
-    const root = ReactDOM.createRoot(document.getElementById('example'));
-    root.render(<Hello />);
-  </script>
-
-</body>
-
+      ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Counter));
+    </script>
+  </body>
 </html>

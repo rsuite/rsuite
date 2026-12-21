@@ -1,15 +1,10 @@
-# Reason example
+# React Suite + ReasonReact
 
-## How to use
+This legacy example keeps React 16 and React Suite 4 for `bs-rsuite-ui-react`. The start script compiles Reason before starting the watcher and Webpack.
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/master | tar -xz --strip=2 rsuite-master/examples/with-reason-webpack
-cd with-reason-webpack
+```sh
+npm install
+npm run start
 ```
 
-Install it and run:
-
-- `yarn install` (or use npm if you want)
-- `yarn start`: This will automatically start webpack dev server at [http://localhost:8080/](http://localhost:8080/) and watch files for change.
+Run `npm run build` for a production build.

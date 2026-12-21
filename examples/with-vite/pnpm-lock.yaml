@@ -12,8 +12,8 @@ dependencies:
     specifier: ^19.2.3
     version: 19.2.3(react@19.2.3)
   rsuite:
-    specifier: ^6.1.1
-    version: 6.1.1(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3)
+    specifier: ^6.3.1
+    version: 6.3.1(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3)
 
 devDependencies:
   '@eslint/js':
@@ -25,12 +25,6 @@ devDependencies:
   '@types/react-dom':
     specifier: ^19.2.3
     version: 19.2.3(@types/react@19.2.7)
-  '@typescript-eslint/eslint-plugin':
-    specifier: ^8.50.0
-    version: 8.50.0(@typescript-eslint/parser@8.50.0)(eslint@9.39.2)(typescript@5.9.3)
-  '@typescript-eslint/parser':
-    specifier: ^8.50.0
-    version: 8.50.0(eslint@9.39.2)(typescript@5.9.3)
   '@vitejs/plugin-react':
     specifier: ^5.1.2
     version: 5.1.2(vite@7.3.7)
@@ -1559,8 +1553,8 @@ packages:
     resolution: {integrity: sha512-0KpjqXRVvrYyCsX1swR/XTK0va6VQkQM6MNo7PqW77ByjAhoARA8EfrP1N4+KlKj8YS0ZUCtRT/YUuhyYDujIQ==}
     dev: true
 
-  /lodash@4.17.21:
-    resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
+  /lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
     dev: false
 
   /lru-cache@5.1.1:
@@ -1770,8 +1764,8 @@ packages:
       fsevents: 2.3.3
     dev: true
 
-  /rsuite-table@5.19.2(react-dom@19.2.3)(react@19.2.3):
-    resolution: {integrity: sha512-0mnAuvTlDjNGo3FTWqIMdlCP2+gx8NJiMYJnGvOoYMt/kcxRsWzayQRrywc2cvnHTEOjMIQFi2uHYfie0irAHg==}
+  /rsuite-table@5.19.3(react-dom@19.2.3)(react@19.2.3):
+    resolution: {integrity: sha512-SnJKSeQ+MWqtofqM7LDWgkWIceONgabUzLeLyGrGWtdI9hf0y2kxYYlMRfEtBsiJthlez1dhFfOjbEJJSsitlQ==}
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
@@ -1780,13 +1774,13 @@ packages:
       '@juggle/resize-observer': 3.4.0
       classnames: 2.5.1
       dom-lib: 3.3.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
     dev: false
 
-  /rsuite@6.1.1(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3):
-    resolution: {integrity: sha512-lbDhtPT01ljjWggj26QKHUE57aONCV88x1lk0xwAcB7wWOgjTlmUDRQN5CTW4pRXh48UFNC8s3Lq6C76jp3fjw==}
+  /rsuite@6.3.1(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3):
+    resolution: {integrity: sha512-/B7kZuacQFjba+SqlNKqFnjAc9WXPKKxMbNxuqm2+Th22Vaht+B+AaqoMEPiY6NB+dLC513bEFaSmK6L92jaGg==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -1799,14 +1793,14 @@ packages:
       classnames: 2.5.1
       date-fns: 4.1.0
       dom-lib: 3.3.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
       react-textarea-autosize: 8.5.9(@types/react@19.2.7)(react@19.2.3)
       react-use-set: 1.0.0(react@19.2.3)
       react-window: 1.8.11(react-dom@19.2.3)(react@19.2.3)
-      rsuite-table: 5.19.2(react-dom@19.2.3)(react@19.2.3)
-      schema-typed: 2.4.2
+      rsuite-table: 5.19.3(react-dom@19.2.3)(react@19.2.3)
+      schema-typed: 2.4.4
     transitivePeerDependencies:
       - '@types/react'
     dev: false
@@ -1815,10 +1809,10 @@ packages:
     resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
     dev: false
 
-  /schema-typed@2.4.2:
-    resolution: {integrity: sha512-4eYZiheiPps+I7JEKrhm/S8OIPncXqY0lKQbvI/Agn9QMJUQ3cgfFZ2spy4Ta9Qr3xLYB3/qj4wGbsNcVwEO/w==}
+  /schema-typed@2.4.4:
+    resolution: {integrity: sha512-7Oa5skCCSI1aZbmNblMvKOE20BMfzlbopIKeYW/NjMKiXhOQ/FYrCzBUCPV6VBgLz66y9GcwYHKr54br19DwGQ==}
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
     dev: false
 
   /semver@6.3.1:

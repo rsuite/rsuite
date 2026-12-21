@@ -1,20 +1,20 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import { Button, Alert, Icon } from 'rsuite';
+import { createRoot } from 'react-dom/client';
+import { Button, Message } from 'rsuite';
+import 'rsuite/Button/styles/index.css';
+import 'rsuite/Message/styles/index.css';
 
 function App() {
+  const [visible, setVisible] = React.useState(false);
+
   return (
-    <div style={{ padding: 20 }}>
-      <Button
-        onClick={() => {
-          Alert.info('Hello rsuite');
-        }}
-      >
-        <Icon icon="hand-o-up" />
-        {' Click me'}
+    <main style={{ padding: 24 }}>
+      <Button appearance="primary" onClick={() => setVisible(!visible)}>
+        Toggle message
       </Button>
-    </div>
+      {visible && <Message type="success">Hello React Suite!</Message>}
+    </main>
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+createRoot(document.getElementById('root')).render(<App />);

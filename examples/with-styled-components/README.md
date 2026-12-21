@@ -1,20 +1,12 @@
-# styled-components example
+# React Suite + styled-components
 
-## How to use
+Use Node.js 22.13+ and npm. From this directory, run:
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/master | tar -xz --strip=2 rsuite-master/examples/with-styled-components
-cd with-styled-components
-```
-
-Install it and run:
-
-```
-npm install
+```sh
+npm ci
 npm run dev
-# or
-yarn
-yarn dev
 ```
+
+Compare a regular React Suite button with the version in `src/StyledButton.js`. The example uses plain CSS and styled-components.
+
+Build for production with `npm run build`.

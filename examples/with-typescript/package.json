@@ -4,9 +4,9 @@
   "description": "example",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "webpack-dev-server --mode development --progress --hot",
-    "build": "rm -rf dist && webpack --mode production --progress"
+    "dev": "webpack serve --mode development --hot",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && webpack --mode production"
   },
   "keywords": [
     "typescript"
@@ -16,7 +16,7 @@
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "rsuite": "^6.1.0"
+    "rsuite": "^6.3.1"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",

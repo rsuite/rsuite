@@ -1,20 +1,10 @@
-# PostCSS-RTL example
+# React Suite + PostCSS RTL
 
-## How to use
+PostCSS generates directional rules for `src/index.css`. Switch directions to see the border, progress bar and slider change sides.
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/master | tar -xz --strip=2 rsuite-master/examples/with-postcss-rtl
-cd with-postcss-rtl
-```
-
-Install it and run:
-
-```
+```sh
 npm install
 npm run dev
-# or
-yarn
-yarn dev
 ```
+
+Run `npm run build` for a production build.

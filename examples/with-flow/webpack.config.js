@@ -1,51 +1,16 @@
-const path = require('path');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const HtmlwebpackPlugin = require('html-webpack-plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-const config = {
-  devServer: {
-    disableHostCheck: true,
-    historyApiFallback: true,
-    compress: true,
-    host: '0.0.0.0',
-    port: 3100
-  },
-  entry: {
-    app: './src/index.js'
-  },
-  output: {
-    filename: '[name].bundle.js?[hash]',
-    path: path.resolve(__dirname, 'dist'),
-    publicPath: '/'
-  },
+module.exports = {
+  entry: './src/index.js',
+  output: { clean: true },
+  devServer: { port: 'auto' },
   module: {
     rules: [
-      {
-        test: /\.js$/,
-        use: ['babel-loader?babelrc']
-      },
-      {
-        test: /\.(less|css)$/,
-        use: [
-          {
-            loader: MiniCssExtractPlugin.loader
-          },
-          'css-loader',
-          'less-loader?javascriptEnabled=true'
-        ]
-      }
+      { test: /\.js$/, exclude: /node_modules/, use: 'babel-loader' },
+      { test: /\.css$/, use: ['style-loader', 'css-loader'] }
     ]
   },
   plugins: [
-    new HtmlwebpackPlugin({
-      template: 'src/index.html',
-      inject: true
-    }),
-    new MiniCssExtractPlugin({
-      filename: '[name].css',
-      chunkFilename: '[id].css'
-    })
+    new HtmlWebpackPlugin({ template: './src/index.html' })
   ]
 };
-
-module.exports = config;

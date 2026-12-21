@@ -22,8 +22,8 @@ dependencies:
     specifier: ^6.8.7
     version: 6.8.9(react@18.3.1)
   rsuite:
-    specifier: ^6.1.0
-    version: 6.1.0(@types/react@18.3.27)(react-dom@18.3.1)(react@18.3.1)
+    specifier: ^6.3.1
+    version: 6.3.1(@types/react@18.3.27)(react-dom@18.3.1)(react@18.3.1)
 
 devDependencies:
   '@babel/core':
@@ -2947,6 +2947,11 @@ packages:
 
   /lodash@4.17.21:
     resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
+    dev: true
+
+  /lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
+    dev: false
 
   /loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
@@ -3567,8 +3572,8 @@ packages:
     engines: {node: '>= 4'}
     dev: true
 
-  /rsuite-table@5.19.2(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha512-0mnAuvTlDjNGo3FTWqIMdlCP2+gx8NJiMYJnGvOoYMt/kcxRsWzayQRrywc2cvnHTEOjMIQFi2uHYfie0irAHg==}
+  /rsuite-table@5.19.3(react-dom@18.3.1)(react@18.3.1):
+    resolution: {integrity: sha512-SnJKSeQ+MWqtofqM7LDWgkWIceONgabUzLeLyGrGWtdI9hf0y2kxYYlMRfEtBsiJthlez1dhFfOjbEJJSsitlQ==}
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
@@ -3577,13 +3582,13 @@ packages:
       '@juggle/resize-observer': 3.4.0
       classnames: 2.5.1
       dom-lib: 3.3.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
     dev: false
 
-  /rsuite@6.1.0(@types/react@18.3.27)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha512-a/CdPVzeEMLWKsfnr7Y6NOjaLOSK4Yngj2Hy9Vuxk2fubZX2wtBKapwM76Sn1t29VqVfzikl3ozqx6StsSK3EQ==}
+  /rsuite@6.3.1(@types/react@18.3.27)(react-dom@18.3.1)(react@18.3.1):
+    resolution: {integrity: sha512-/B7kZuacQFjba+SqlNKqFnjAc9WXPKKxMbNxuqm2+Th22Vaht+B+AaqoMEPiY6NB+dLC513bEFaSmK6L92jaGg==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -3596,14 +3601,14 @@ packages:
       classnames: 2.5.1
       date-fns: 4.1.0
       dom-lib: 3.3.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       react-textarea-autosize: 8.5.9(@types/react@18.3.27)(react@18.3.1)
       react-use-set: 1.0.0(react@18.3.1)
       react-window: 1.8.11(react-dom@18.3.1)(react@18.3.1)
-      rsuite-table: 5.19.2(react-dom@18.3.1)(react@18.3.1)
-      schema-typed: 2.4.2
+      rsuite-table: 5.19.3(react-dom@18.3.1)(react@18.3.1)
+      schema-typed: 2.4.4
     transitivePeerDependencies:
       - '@types/react'
     dev: false
@@ -3631,10 +3636,10 @@ packages:
       loose-envify: 1.4.0
     dev: false
 
-  /schema-typed@2.4.2:
-    resolution: {integrity: sha512-4eYZiheiPps+I7JEKrhm/S8OIPncXqY0lKQbvI/Agn9QMJUQ3cgfFZ2spy4Ta9Qr3xLYB3/qj4wGbsNcVwEO/w==}
+  /schema-typed@2.4.4:
+    resolution: {integrity: sha512-7Oa5skCCSI1aZbmNblMvKOE20BMfzlbopIKeYW/NjMKiXhOQ/FYrCzBUCPV6VBgLz66y9GcwYHKr54br19DwGQ==}
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
     dev: false
 
   /schema-utils@4.3.3:
@@ -3775,14 +3780,6 @@ packages:
   /shell-quote@1.12.0:
     resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
     engines: {node: '>= 0.4'}
-    dev: true
-
-  /side-channel-list@1.0.0:
-    resolution: {integrity: sha512-FCLHtRD/gnpCiCHEiJLOwdmFP+wzCmDEkc9y7NsYxeF4u7Btsn1ZuwgwJGxImImHicJArLP4R0yX4c2KCrMrTA==}
-    engines: {node: '>= 0.4'}
-    dependencies:
-      es-errors: 1.3.0
-      object-inspect: 1.13.4
     dev: true
 
   /side-channel-list@1.0.1:

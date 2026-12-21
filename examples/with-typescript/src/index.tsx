@@ -1,20 +1,19 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { CustomProvider } from 'rsuite';
+import { CustomProvider, useMediaQuery } from 'rsuite';
 
 import { Hello } from './components/Hello';
 
 import 'rsuite/dist/rsuite-no-reset.min.css';
 
-const container = document.getElementById('example');
+function App() {
+  const [dark] = useMediaQuery('(prefers-color-scheme: dark)');
 
-if (container) {
-  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  const root = createRoot(container);
-
-  root.render(
-    <CustomProvider theme={mediaQuery.matches ? 'dark' : 'light'}>
+  return (
+    <CustomProvider theme={dark ? 'dark' : 'light'}>
       <Hello compiler="TypeScript" framework="React" />
     </CustomProvider>
   );
 }
+
+createRoot(document.getElementById('example')!).render(<App />);

@@ -2,14 +2,13 @@ import React from 'react';
 import { Link } from 'gatsby';
 import { Panel, Button, Stack, Heading, Text } from 'rsuite';
 import { FaHome } from 'react-icons/fa';
-import 'rsuite/dist/rsuite.min.css';
 
 import Layout from '../components/layout';
-import SEO from '../components/seo';
+import Seo from '../components/seo';
 
 const NotFoundPage = () => (
   <Layout>
-    <SEO title="404: Not found" />
+    <Seo title="404: Not found" />
     <div style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center' }}>
       <Panel bordered shaded>
         <Stack direction="column" spacing={16} alignItems="center">

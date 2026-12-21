@@ -1,11 +1,5 @@
-import { Button, Modal } from "rsuite";
+import { Button } from 'rsuite';
 
-const App = () => {
-  return (
-    <div>
-      <Modal></Modal>
-      <Button>React Suite</Button>
-    </div>
-  );
-};
-export default App;
+export default function App({ children = 'React Suite' }) {
+  return <Button appearance="primary">{children}</Button>;
+}

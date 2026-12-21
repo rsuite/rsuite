@@ -9,6 +9,6 @@ let style = {j|
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding:100px
+    padding: 24px
   }
 |j};

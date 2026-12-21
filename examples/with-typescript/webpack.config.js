@@ -6,11 +6,11 @@ module.exports = {
   devServer: {
     historyApiFallback: true,
     compress: true,
-    host: '0.0.0.0',
-    port: 3000
+    port: 'auto'
   },
   entry: './src/index.tsx',
   output: {
+    clean: true,
     filename: 'bundle.js',
     path: __dirname + '/dist',
     publicPath: '/'
@@ -26,9 +26,9 @@ module.exports = {
 
   module: {
     rules: [
-      // All files with a '.ts' or '.tsx' extension will be handled by 'awesome-typescript-loader'.
       {
         test: /\.tsx?$/,
+        exclude: /node_modules/,
         loader: 'babel-loader',
         options: {
           babelrc: true,

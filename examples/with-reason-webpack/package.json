@@ -1,36 +1,29 @@
 {
   "name": "rsuite-with-reason",
   "version": "0.1.0",
+  "private": true,
   "scripts": {
     "build:reason": "bsb -make-world",
-    "build:webpack": "NODE_ENV=production webpack",
-    "build": "concurrently 'yarn build:reason' 'yarn build:webpack'",
+    "build": "npm run build:reason && webpack --mode production",
     "clean": "bsb -clean-world",
-    "start": "concurrently 'yarn start:reason' 'yarn start:webpack' webpack-dev-server",
-    "start:reason": "bsb -make-world -w",
-    "start:webpack": "webpack -w"
+    "prestart": "npm run build:reason",
+    "start": "concurrently -k \"bsb -make-world -w\" \"webpack serve --mode development\""
   },
-  "keywords": [
-    "BuckleScript"
-  ],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
     "bs-rsuite-ui-react": "^1.2.2",
     "react": "16.14.0",
     "react-dom": "16.14.0",
-    "reason-react": "^0.8.0"
+    "reason-react": "^0.8.0",
+    "rsuite": "4.11.1"
   },
   "devDependencies": {
-    "bs-platform": "^8.0.3",
-    "concurrently": "^4.0.1",
-    "css-loader": "^3.5.3",
-    "html-webpack-plugin": "^3.2.0",
-    "less": "^3.11.2",
-    "less-loader": "^6.1.0",
-    "style-loader": "^1.2.1",
-    "webpack": "^4.43.0",
-    "webpack-cli": "^3.1.2",
-    "webpack-dev-server": "^3.1.9"
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.0",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.105.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0",
+    "bs-platform": "^7.1.1",
+    "concurrently": "^9.1.2"
   }
 }

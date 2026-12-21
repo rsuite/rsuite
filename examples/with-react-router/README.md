@@ -1,20 +1,12 @@
-# react-router-dom example
+# React Suite + React Router
 
-## How to use
+Use Node.js 22.13+ and npm. From this directory, run:
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/master | tar -xz --strip=2 rsuite-master/examples/with-react-router
-cd with-react-router
-```
-
-Install it and run:
-
-```
-npm install
+```sh
+npm ci
 npm run dev
-# or
-yarn
-yarn dev
 ```
+
+Navigate between Home, About and Users. `src/App.js` uses a shared layout, `HashRouter` and the current pathname to highlight the active link. For server rendering, see [the React Router framework example](../with-remix).
+
+Build for production with `npm run build`.

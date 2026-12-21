@@ -2,29 +2,26 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "rm -rf dist && webpack --mode production --progress  --color",
-    "dev": "webpack-dev-server --mode development --progress --color --hot"
+    "dev": "webpack serve --mode development --hot",
+    "build": "webpack --mode production"
   },
   "dependencies": {
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "rsuite": "^5.16.3"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rsuite": "^6.3.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.0.0",
-    "@babel/preset-env": "^7.0.0",
-    "@babel/preset-react": "^7.0.0",
-    "babel-loader": "^8.0.0",
-    "css-loader": "^6.7.1",
-    "css-minimizer-webpack-plugin": "^4.0.0",
-    "html-webpack-plugin": "^5.5.0",
-    "less": "^3.8.1",
-    "less-loader": "^11.0.0",
-    "mini-css-extract-plugin": "^2.6.1",
-    "rtlcss": "^2.5.0",
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
+    "babel-loader": "^9.2.1",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.0",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.105.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0",
     "rtlcss-webpack-plugin": "^4.0.7",
-    "webpack": "^5.74.0",
-    "webpack-cli": "^4.10.0",
-    "webpack-dev-server": "^4.9.3"
+    "mini-css-extract-plugin": "^2.9.0"
   }
 }

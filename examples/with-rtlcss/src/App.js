@@ -1,42 +1,27 @@
 import React from 'react';
 import { Button, ButtonToolbar, CustomProvider, Progress, Slider } from 'rsuite';
 
-import { writeDirection } from './utils';
+export default function App() {
+  const [rtl, setRtl] = React.useState(false);
 
-function App() {
-  const [direction, setDirection] = React.useState(false);
-  const onChangeDirection = (dir) => {
-    setDirection(dir);
-    writeDirection(dir);
-  };
+  function setDirection(dir) {
+    document.documentElement.dir = dir;
+    document.getElementById('app-styles').href = dir === 'rtl' ? './style.rtl.css' : './style.css';
+    setRtl(dir === 'rtl');
+  }
 
   return (
-    <div style={{ padding: 100 }}>
-      <CustomProvider rtl={direction === 'rtl'}>
+    <CustomProvider rtl={rtl}>
+      <main>
         <ButtonToolbar>
-          <Progress.Line percent={30} status="active" />
-          <hr />
-          <Slider />
-          <hr />
-          <Button
-            onClick={() => {
-              onChangeDirection('rtl');
-            }}
-          >
-            Right to Left
-          </Button>
-
-          <Button
-            onClick={() => {
-              onChangeDirection('ltr');
-            }}
-          >
-            Left to Right
-          </Button>
+          <Button onClick={() => setDirection('rtl')}>Right to left</Button>
+          <Button onClick={() => setDirection('ltr')}>Left to right</Button>
         </ButtonToolbar>
-      </CustomProvider>
-    </div>
+        <hr />
+        <Progress percent={30} />
+        <hr />
+        <Slider defaultValue={30} />
+      </main>
+    </CustomProvider>
   );
 }
-
-export default App;

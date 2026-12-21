@@ -1,10 +1,12 @@
 import React from 'react';
-import { DatePicker } from 'rsuite';
-const App = () => {
+import rsuite from 'rsuite/dist/rsuite.min.js';
+
+const { DatePicker } = rsuite;
+
+export default function App() {
   return (
-    <div className="container">
-      <DatePicker defaultValue={new Date()}></DatePicker>
-    </div>
+    <main style={{ padding: 24 }}>
+      <DatePicker defaultValue={new Date()} />
+    </main>
   );
-};
-export default App;
+}

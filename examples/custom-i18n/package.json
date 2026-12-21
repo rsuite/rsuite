@@ -3,13 +3,13 @@
   "version": "0.2.0",
   "scripts": {
     "dev": "webpack serve --mode development --hot",
-    "build": "rm -rf dist && webpack --mode production"
+    "build": "webpack --mode production"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-intl": "^6.8.7",
-    "rsuite": "^6.1.0",
+    "rsuite": "^6.3.1",
     "@rsuite/icons": "^1.4.0"
   },
   "devDependencies": {

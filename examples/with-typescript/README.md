@@ -1,22 +1,12 @@
-# with typescript example
+# React Suite + TypeScript
 
-## How to use
+Use Node.js 22.13+ and npm. From this directory, run:
 
-Download the example:
-
-```
-curl https://codeload.github.com/rsuite/rsuite/tar.gz/main | tar -xz --strip=2 rsuite-main/examples/with-typescript
-cd with-typescript
-```
-
-Install it and run:
-
-```
-npm install
+```sh
+npm ci
 npm run dev
-# or
-yarn
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Babel compiles the TSX in `src/index.tsx`. Run `npm run typecheck` to check types separately. The production build runs this check before Webpack.
+
+Build for production with `npm run build`.

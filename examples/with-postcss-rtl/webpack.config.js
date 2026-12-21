@@ -1,64 +1,28 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
-const path = require('path');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const HtmlwebpackPlugin = require('html-webpack-plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-const config = {
-  devServer: {
-    disableHostCheck: true,
-    historyApiFallback: true,
-    compress: true,
-    host: '0.0.0.0',
-    port: 3100
-  },
-  entry: {
-    app: './src/index.js'
-  },
-  output: {
-    filename: '[name].bundle.js?[hash]',
-    path: path.resolve(__dirname, 'dist'),
-    publicPath: '/'
-  },
+module.exports = {
+  entry: './src/index.js',
+  output: { clean: true },
+  devServer: { port: 'auto' },
   module: {
     rules: [
+      { test: /\.js$/, exclude: /node_modules/, use: 'babel-loader' },
+      { test: /\.css$/, include: /node_modules/, use: ['style-loader', 'css-loader'] },
       {
-        test: /\.js$/,
-        use: ['babel-loader?babelrc']
-      },
-      {
-        test: /\.(less|css)$/,
+        test: /\.css$/,
+        exclude: /node_modules/,
         use: [
-          {
-            loader: MiniCssExtractPlugin.loader
-          },
+          'style-loader',
           'css-loader',
-          'less-loader?javascriptEnabled=true',
           {
             loader: 'postcss-loader',
-            options: {
-              plugins: function() {
-                return [
-                  require('postcss-rtl')({
-                    //onlyDirection: 'rtl'
-                  })
-                ];
-              }
-            }
+            options: { postcssOptions: { plugins: [require('postcss-rtl')()] } }
           }
         ]
       }
     ]
   },
   plugins: [
-    new HtmlwebpackPlugin({
-      template: 'src/index.html',
-      inject: true
-    }),
-    new MiniCssExtractPlugin({
-      filename: '[name].css',
-      chunkFilename: '[id].css'
-    })
+    new HtmlWebpackPlugin({ template: './src/index.html' })
   ]
 };
-
-module.exports = config;

@@ -5,14 +5,13 @@ const HtmlwebpackPlugin = require('html-webpack-plugin');
 const config = {
   devServer: {
     historyApiFallback: true,
-    host: '0.0.0.0',
-    port: 3100,
-    allowedHosts: 'all'
+    port: 'auto'
   },
   entry: {
     app: './src/index.js'
   },
   output: {
+    clean: true,
     filename: '[name].bundle.js',
     path: path.resolve(__dirname, 'dist'),
     publicPath: '/'

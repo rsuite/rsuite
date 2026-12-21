@@ -25,8 +25,8 @@ dependencies:
     specifier: ^5.4.0
     version: 5.5.0(react@19.2.3)
   rsuite:
-    specifier: ^6.1.0
-    version: 6.1.0(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3)
+    specifier: ^6.3.1
+    version: 6.3.1(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3)
 
 devDependencies:
   '@types/node':
@@ -1601,8 +1601,8 @@ packages:
     engines: {node: '>=0.10.0'}
     dev: false
 
-  /rsuite-table@5.19.2(react-dom@19.2.3)(react@19.2.3):
-    resolution: {integrity: sha512-0mnAuvTlDjNGo3FTWqIMdlCP2+gx8NJiMYJnGvOoYMt/kcxRsWzayQRrywc2cvnHTEOjMIQFi2uHYfie0irAHg==}
+  /rsuite-table@5.19.3(react-dom@19.2.3)(react@19.2.3):
+    resolution: {integrity: sha512-SnJKSeQ+MWqtofqM7LDWgkWIceONgabUzLeLyGrGWtdI9hf0y2kxYYlMRfEtBsiJthlez1dhFfOjbEJJSsitlQ==}
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
@@ -1616,8 +1616,8 @@ packages:
       react-dom: 19.2.3(react@19.2.3)
     dev: false
 
-  /rsuite@6.1.0(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3):
-    resolution: {integrity: sha512-a/CdPVzeEMLWKsfnr7Y6NOjaLOSK4Yngj2Hy9Vuxk2fubZX2wtBKapwM76Sn1t29VqVfzikl3ozqx6StsSK3EQ==}
+  /rsuite@6.3.1(@types/react@19.2.7)(react-dom@19.2.3)(react@19.2.3):
+    resolution: {integrity: sha512-/B7kZuacQFjba+SqlNKqFnjAc9WXPKKxMbNxuqm2+Th22Vaht+B+AaqoMEPiY6NB+dLC513bEFaSmK6L92jaGg==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -1636,8 +1636,8 @@ packages:
       react-textarea-autosize: 8.5.9(@types/react@19.2.7)(react@19.2.3)
       react-use-set: 1.0.0(react@19.2.3)
       react-window: 1.8.11(react-dom@19.2.3)(react@19.2.3)
-      rsuite-table: 5.19.2(react-dom@19.2.3)(react@19.2.3)
-      schema-typed: 2.4.2
+      rsuite-table: 5.19.3(react-dom@19.2.3)(react@19.2.3)
+      schema-typed: 2.4.4
     transitivePeerDependencies:
       - '@types/react'
     dev: false
@@ -1646,8 +1646,8 @@ packages:
     resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
     dev: false
 
-  /schema-typed@2.4.2:
-    resolution: {integrity: sha512-4eYZiheiPps+I7JEKrhm/S8OIPncXqY0lKQbvI/Agn9QMJUQ3cgfFZ2spy4Ta9Qr3xLYB3/qj4wGbsNcVwEO/w==}
+  /schema-typed@2.4.4:
+    resolution: {integrity: sha512-7Oa5skCCSI1aZbmNblMvKOE20BMfzlbopIKeYW/NjMKiXhOQ/FYrCzBUCPV6VBgLz66y9GcwYHKr54br19DwGQ==}
     dependencies:
       lodash: 4.18.1
     dev: false
