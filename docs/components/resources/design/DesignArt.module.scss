@@ -1,0 +1,19 @@
+.art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper,
+  .pointer {
+    transition: transform 0.34s cubic-bezier(0.2, 0.75, 0.28, 1);
+  }
+  .art:hover {
+    .paper {
+      transform: translateY(-6px);
+    }
+    .pointer {
+      transform: translate(-18px, 4px);
+    }
+  }
+}

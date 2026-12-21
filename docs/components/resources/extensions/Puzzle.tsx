@@ -49,11 +49,9 @@ const pieces = [
   }
 ] as const;
 
-interface Props {
-  zh: boolean;
-  active: Filter;
-  onSelect: (group: Group) => void;
-}
+type Props =
+  | { zh: boolean; active: Filter; onSelect: (group: Group) => void }
+  | { zh?: never; active?: never; onSelect?: never };
 
 export default function Puzzle({ zh, active, onSelect }: Props) {
   const id = useId();
@@ -62,8 +60,9 @@ export default function Puzzle({ zh, active, onSelect }: Props) {
     <svg
       className={styles.puzzle}
       viewBox="0 0 450 266"
-      role="group"
-      aria-label={zh ? '按拼图选择扩展分类' : 'Choose an extension category'}
+      aria-hidden={!onSelect}
+      role={onSelect ? 'group' : undefined}
+      aria-label={onSelect && (zh ? '按拼图选择扩展分类' : 'Choose an extension category')}
     >
       <defs>
         <path id={id + '-tile'} d={tile} transform="translate(-50 -50)" />
@@ -91,7 +90,7 @@ export default function Puzzle({ zh, active, onSelect }: Props) {
       {pieces.map(({ group, x, y, surface, side, ink, Icon }) => {
         const shape = '#' + id + '-' + group;
         const label = groups[group][zh ? 1 : 0];
-        const select = () => onSelect(group);
+        const select = onSelect && (() => onSelect(group));
         return (
           <g key={group} transform={`translate(${x} ${y})`}>
             <use
@@ -103,20 +102,23 @@ export default function Puzzle({ zh, active, onSelect }: Props) {
               pointerEvents="none"
             />
             <g
-              role="button"
-              tabIndex={0}
-              aria-label={label}
-              aria-pressed={active === group}
-              className={styles.target}
+              role={select ? 'button' : undefined}
+              tabIndex={select ? 0 : undefined}
+              aria-label={select && label}
+              aria-pressed={select && active === group}
+              className={select && styles.target}
               onClick={select}
-              onKeyDown={event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  if (!event.repeat) select();
-                }
-              }}
+              onKeyDown={
+                select &&
+                (event => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    if (!event.repeat) select();
+                  }
+                })
+              }
             >
-              <title>{label}</title>
+              {select && <title>{label}</title>}
               <use href={shape} fill="transparent" />
               <g className={styles.block}>
                 <use href={shape} y="18" fill={side} stroke={side} strokeWidth="1.4" />

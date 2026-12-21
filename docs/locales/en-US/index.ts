@@ -227,16 +227,6 @@ export default {
     noComponent: "Can't find the component you want? ",
     requestNewComponent: 'Request to add new components'
   },
-  resourcesDesign: {
-    defaultHeader: 'Design - Light theme',
-    defaultDescription: 'Component design - Sketch Measure.',
-    darkHeader: 'Design - Dark theme',
-    darkDescription: 'Component design - Sketch Measure.',
-    figmaHeader: 'Figma Open Source Library',
-    figmaDescription: 'Open source library that can be used directly on Figma.',
-    sketchHeader: 'Sketch Symbols',
-    sketchDescription: 'Provide symbols imported by Sketch.'
-  },
   resourcesIcons: {
     searchNoResults: 'No results for',
     tryOther: 'Try using the following icons:'

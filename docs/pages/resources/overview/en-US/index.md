@@ -1,5 +1,5 @@
-# Resources overview
+# Resources & Tools
 
-Templates, icons, colors and extensions for React Suite projects.
+Explore design assets, build a theme or start a React Suite project.
 
-<!--{include:<section-overview>}-->
+<!--{include:<resource-gallery>}-->

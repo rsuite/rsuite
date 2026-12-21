@@ -27,7 +27,6 @@ export const groups = Array.from(new Set(icons.map(icon => icon.categoryName)), 
   name,
   count: icons.filter(icon => icon.categoryName === name).length
 }));
-export const shortcuts = ['Search', 'Calendar', 'Heart', 'Gear', 'Folder', 'Send', 'Star', 'Code'];
 
 // Match common terms as well as the component's exact (sometimes historical) spelling.
 const aliases: Record<string, string> = {

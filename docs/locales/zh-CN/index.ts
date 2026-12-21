@@ -226,16 +226,6 @@ export default {
     noComponent: '没有找到想要的组件？',
     requestNewComponent: '申请添加新组件'
   },
-  resourcesDesign: {
-    defaultHeader: '组件设计 - 默认主题',
-    defaultDescription: '组件设计在线访问版本',
-    darkHeader: '组件设计 - 暗黑主题',
-    darkDescription: '组件设计在线访问版本',
-    figmaHeader: 'Figma 开源组件包',
-    figmaDescription: '可以直接在 Figma 平台使用的开源组件包',
-    sketchHeader: 'Sketch 组件包',
-    sketchDescription: '提供给 Sketch 导入的组件包'
-  },
   resourcesIcons: {
     searchNoResults: '没有搜索结果',
     tryOther: '尝试使用以下图标库:'

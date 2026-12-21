@@ -1,13 +1,5 @@
 # Example Projects
 
-A selection of example projects to get started with.
+Choose a starter, copy the commands and run React Suite locally. Explore routing, themes and internationalization in working projects.
 
----
-
-## Official examples
-
-<!--{include:(resources/examples/en-US/official-examples.md)}-->
-
-## Community applications
-
-https://github.com/rsuite/rsuite/discussions/11
+<!--{include:<example-projects>}-->

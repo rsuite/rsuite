@@ -1,0 +1,19 @@
+.art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window,
+  .play {
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .art:hover {
+    .window {
+      transform: translate(4px, 3px);
+    }
+    .play {
+      transform: translate(6px, -6px);
+    }
+  }
+}

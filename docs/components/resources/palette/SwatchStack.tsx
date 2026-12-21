@@ -4,11 +4,10 @@ import tinycolor from 'tinycolor2';
 import type { getPalette } from '@/utils/palette';
 import styles from './SwatchStack.module.scss';
 
-interface SwatchStackProps {
-  palette: ReturnType<typeof getPalette>;
-  label: string;
-  onClick: () => void;
-}
+type SwatchStackProps = { palette: ReturnType<typeof getPalette> } & (
+  | { label: string; onClick: () => void }
+  | { label?: never; onClick?: never }
+);
 
 // A single rounded tile, projected onto the top and the bevel of each layer.
 const face =
@@ -17,14 +16,15 @@ const edge =
   'M-158.5 0 Q-158.5 5 -147 10 L-24 64 Q0 74 24 64 L147 10 Q158.5 5 158.5 0 V10 Q158.5 15 147 20 L24 74 Q0 84 -24 74 L-147 20 Q-158.5 15 -158.5 10Z';
 
 export default function SwatchStack({ palette, label, onClick }: SwatchStackProps) {
+  const Wrapper = onClick ? 'button' : 'div';
   const id = useId();
   const paint = (name: string) => `url(#${id}-${name})`;
   const logo = tinycolor.readability(palette[5].hex, '#fff') < 1.8 ? '#111113' : '#fff';
 
   return (
-    <button
+    <Wrapper
       className={styles.stack}
-      type="button"
+      type={onClick ? 'button' : undefined}
       aria-label={label}
       title={label}
       onClick={onClick}
@@ -90,6 +90,6 @@ export default function SwatchStack({ palette, label, onClick }: SwatchStackProp
           </g>
         ))}
       </svg>
-    </button>
+    </Wrapper>
   );
 }

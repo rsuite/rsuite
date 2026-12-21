@@ -1,13 +1,5 @@
 # 示例项目
 
-请参考以下一些入门项目，来帮助您快速开始。
+选择一个入门项目，复制命令在本地运行 React Suite。通过示例了解路由、主题和国际化配置。
 
----
-
-## 官方示例
-
-<!--{include:(resources/examples/zh-CN/official-examples.md)}-->
-
-## 社区应用
-
-https://github.com/rsuite/rsuite/discussions/11
+<!--{include:<example-projects>}-->

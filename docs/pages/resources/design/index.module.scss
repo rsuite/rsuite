@@ -1,0 +1,119 @@
+:global(.rs-document-nav-content):has(> .art) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  color: var(--home-title);
+
+  > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  > :global(.rcv-markdown):first-child {
+    grid-area: 1 / 1;
+    align-self: end;
+    padding-top: 20px;
+
+    h1 {
+      font-size: clamp(48px, 4.25vw, 68px);
+      line-height: 1.05;
+      font-weight: 550;
+      letter-spacing: -0.06em;
+      margin: 0;
+    }
+
+    p {
+      font-size: clamp(16px, 1.2vw, 18px);
+      max-width: 475px;
+      line-height: 1.6;
+      margin: 14px 0 0;
+      text-wrap: pretty;
+    }
+  }
+
+  p {
+    unicode-bidi: plaintext;
+  }
+
+  > .links {
+    grid-area: 2 / 1;
+  }
+
+  > .art {
+    grid-area: 1 / 2 / 3;
+  }
+}
+
+.art {
+  width: min(96%, 418px);
+  margin: 4px auto 14px;
+  align-self: center;
+}
+
+.links {
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 20px 0 32px;
+  gap: 10px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--home-line);
+    border-radius: 100px;
+    padding: 0 15px;
+    height: 42px;
+    font-size: 14px;
+    color: var(--home-title);
+    background: var(--home-panel);
+    font-weight: 500;
+    text-decoration: none;
+
+    svg:first-child {
+      font-size: 21px;
+    }
+    svg:last-child {
+      color: var(--home-muted);
+    }
+    &:hover,
+    &:focus-visible {
+      border-color: var(--home-accent);
+      color: var(--home-accent);
+    }
+  }
+}
+@media (max-width: 760px) {
+  :global(.rs-document-nav-content):has(> .art) {
+    grid-template-columns: minmax(0, 1fr);
+    > .art {
+      grid-area: 3 / 1;
+      width: min(100%, 315px);
+      margin: 0 auto 12px;
+    }
+    > :global(.rcv-markdown):first-child {
+      padding-top: 16px;
+      p {
+        margin-top: 12px;
+        font-size: 15px;
+      }
+    }
+  }
+  .links {
+    margin: 16px 0;
+  }
+}
+
+@media (max-width: 410px), (min-width: 761px) and (max-width: 1120px) {
+  .links {
+    gap: 6px;
+    a {
+      font-size: 12px;
+      padding-inline: 10px;
+      gap: 5px;
+      svg:first-child {
+        font-size: 18px;
+      }
+    }
+  }
+}
