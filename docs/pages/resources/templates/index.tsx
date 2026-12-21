@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FaGithub } from 'react-icons/fa';
-import { LuArrowRight, LuArrowUpRight, LuMaximize2, LuTerminal } from 'react-icons/lu';
+import { LuArrowRight, LuArrowUpRight, LuMaximize2, LuMonitor, LuTerminal } from 'react-icons/lu';
 import { SiStackblitz } from 'react-icons/si';
 import Link from '@/components/Link';
 import Page from '@/components/layout/Page';
@@ -56,9 +56,16 @@ function TemplateCard({
       <div className={styles.body}>
         <p>{item.summary}</p>
         <div className={styles.actions}>
+          <a
+            href={`https://rsuite-${item.id}-template.netlify.app/`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <LuMonitor aria-hidden /> {zh ? '在线体验' : 'Live demo'} <LuArrowUpRight aria-hidden />
+          </a>
           <a href={`https://stackblitz.com/github/${repo}`} target="_blank" rel="noreferrer">
             <SiStackblitz aria-hidden />
-            {zh ? '在 StackBlitz 打开' : 'Open in StackBlitz'} <LuArrowUpRight aria-hidden />
+            StackBlitz
           </a>
           <a href={`https://github.com/${repo}`} target="_blank" rel="noreferrer">
             <FaGithub aria-hidden /> GitHub

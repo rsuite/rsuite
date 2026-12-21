@@ -286,7 +286,7 @@
     svg {
       font-size: 16px;
     }
-    &:first-child svg:first-child {
+    &:first-child {
       color: var(--home-accent);
     }
   }
@@ -402,6 +402,15 @@
     font-size: 11px;
     span + span::before {
       padding: 0 5px;
+    }
+  }
+}
+
+@container (max-width: 325px) {
+  .actions {
+    gap: 12px 6px;
+    a:first-child {
+      flex-basis: 100%;
     }
   }
 }
