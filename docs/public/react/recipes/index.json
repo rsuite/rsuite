@@ -1,0 +1,106 @@
+[
+  {
+    "id": "member-editor",
+    "title": "Edit a member in a paginated table",
+    "description": "Filter rows, edit an email in a modal and retry a failed save without losing the draft or page.",
+    "components": ["Table", "Pagination", "Modal", "Input", "Button"],
+    "keywords": ["成员管理", "表格编辑", "分页", "弹窗", "搜索"],
+    "signals": {
+      "phrases": ["member editor", "edit a row", "成员管理", "表格编辑"],
+      "topics": [
+        ["member", "members", "成员", "用户资料"],
+        ["table", "row", "rows", "grid", "表格", "列表"],
+        ["edit", "edited", "editing", "update", "修改", "编辑", "更改"],
+        ["modal", "dialog", "popup", "弹窗", "弹框", "对话框"]
+      ],
+      "details": [
+        ["pagination", "paginated", "page", "分页", "翻页", "页码", "首页", "第一页"],
+        ["draft", "草稿", "保留输入"],
+        ["save", "saving", "retry", "保存", "重试"]
+      ]
+    }
+  },
+  {
+    "id": "registration-form",
+    "title": "Register an account",
+    "description": "Validate a form locally, check email availability and prevent duplicate submissions during both requests.",
+    "components": ["Form", "Schema", "Button"],
+    "keywords": ["注册表单", "异步表单", "表单校验", "异步验证", "重复提交"],
+    "signals": {
+      "phrases": ["register", "registration", "sign up", "signup", "create an account", "注册", "开户", "异步验证", "重复提交"],
+      "topics": [
+        ["register", "registration", "sign up", "signup", "account", "注册", "开户"],
+        ["email", "邮箱", "邮件地址"],
+        ["form", "fields", "表单", "字段"],
+        ["schema", "validate", "validation", "valid", "invalid", "校验", "验证", "validated", "validating"],
+        ["submit", "submission", "submissions", "提交"]
+      ],
+      "details": [
+        ["available", "availability", "taken", "in use", "占用", "可用性", "查重"],
+        ["duplicate", "double", "repeated", "重复", "防重", "连点"]
+      ]
+    }
+  },
+  {
+    "id": "remote-select",
+    "title": "Search for a remote assignee",
+    "description": "Debounce input, cancel stale searches and retry a failed lookup with a numeric selection.",
+    "components": ["Input", "SelectPicker", "useAsyncSearch", "Button"],
+    "keywords": ["远程搜索", "异步搜索", "防抖", "选择器", "取消请求"],
+    "signals": {
+      "phrases": ["typeahead", "autocomplete", "自动补全", "远程选择", "远程搜索", "异步搜索"],
+      "topics": [
+        ["search", "lookup", "query", "find", "搜索", "查询", "查找", "检索", "searchable", "searching", "searches"],
+        ["typeahead", "autocomplete", "dropdown", "selectpicker", "下拉", "候选", "联想", "自动补全"],
+        ["debounce", "debounced", "typing", "as i type", "防抖", "输入"]
+      ],
+      "details": [
+        ["remote", "server", "network", "async", "远程", "异步", "服务端", "后端", "服务器", "http", "api"],
+        ["cancel", "abort", "abortsignal", "discard", "取消", "中止", "忽略"],
+        ["stale", "outdated", "obsolete", "previous request", "旧请求", "过期", "上一次"],
+        ["retry", "重试"]
+      ]
+    }
+  },
+  {
+    "id": "order-filters",
+    "title": "Filter orders by date and status",
+    "description": "Combine inclusive local date ranges with multiple statuses and reset both controls together.",
+    "components": ["DateRangePicker", "CheckPicker", "Table", "Button"],
+    "keywords": ["订单筛选", "日期范围", "多选", "表格"],
+    "signals": {
+      "phrases": ["order filters", "date range", "订单筛选", "日期范围", "时间区间"],
+      "topics": [
+        ["order", "orders", "订单"],
+        ["date", "dates", "day", "days", "daterangepicker", "日期", "时间", "当天"],
+        ["status", "statuses", "states", "状态"]
+      ],
+      "details": [
+        ["filter", "filters", "filtering", "筛选", "过滤"],
+        ["range", "between", "interval", "inclusive", "范围", "区间", "起止", "开始", "结束"],
+        ["multiple", "multi select", "checkpicker", "多选", "多个"],
+        ["reset", "clear", "重置", "清空", "清除"]
+      ]
+    }
+  },
+  {
+    "id": "tree-permissions",
+    "title": "Grant department permissions",
+    "description": "Cascade tree selections, preview enabled leaves and submit only unique leaf IDs.",
+    "components": ["CheckTreePicker", "Tree", "Button"],
+    "keywords": ["树形权限", "部门权限", "级联选择", "禁用"],
+    "signals": {
+      "phrases": ["tree permissions", "树形权限", "部门权限", "树形选择", "级联选择"],
+      "topics": [
+        ["tree", "hierarchy", "checktreepicker", "树形", "树状", "组织架构", "树节点"],
+        ["department", "departments", "部门", "组织"],
+        ["permissions", "permission", "grant", "access", "授权", "权限"],
+        ["cascade", "cascading", "parent", "children", "descendants", "级联", "联动", "父节点", "子节点"],
+        ["leaf", "leaves", "叶子", "叶节点", "末级"]
+      ],
+      "details": [
+        ["disabled", "muted", "禁用", "不可选"]
+      ]
+    }
+  }
+]

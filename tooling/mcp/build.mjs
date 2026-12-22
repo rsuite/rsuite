@@ -10,8 +10,9 @@ const license = await readFile(resolve(dirname(sdkEntry), '../../../LICENSE'), '
 
 // Ship the stdio implementation without installing the SDK's HTTP adapters at runtime.
 await build({
-  entryPoints: ['src/index.ts'],
-  outfile: 'dist/index.js',
+  // Both entry points inline the Skill's matcher for standalone installs.
+  entryPoints: ['src/index.ts', 'src/rsuite-service.ts'],
+  outdir: 'dist',
   bundle: true,
   platform: 'node',
   format: 'esm',

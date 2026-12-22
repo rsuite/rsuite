@@ -51,10 +51,56 @@ skills/rsuite/
 ├── README.md
 └── scripts/                        # Utility scripts (Node 18+)
     ├── list_components.mjs
+    ├── compact.mjs
     ├── get_component_props.mjs
     ├── list_hooks.mjs
+    ├── get_hook.mjs
+    ├── list_recipes.mjs
+    ├── find_recipe.mjs
+    ├── get_recipe.mjs
+    ├── recipe-search.mjs
+    ├── recipe-search.d.mts
+    ├── recipes.mjs
     └── search_components.mjs
 ```
+
+From the skill directory, run `node scripts/get_component_props.mjs Col --compact`
+for a short prop reference. Omit `--compact` to include every description.
+The script also accepts nested names such as `Table.Cell`.
+
+Run `node scripts/get_hook.mjs useAsyncSearch` to
+read the signature, related types and TypeScript example. The script also
+accepts the ID `use-async-search` from `list_hooks.mjs`.
+
+## Find a workflow
+
+Describe the workflow in English or Chinese to search the
+[recipe catalog](/react/recipes/index.json). Run this command from the skill directory.
+
+```bash
+node scripts/find_recipe.mjs "Edit a row in a dialog without losing the current page"
+```
+
+A unique match returns the summary and its TSX in `code`. Otherwise
+`matches` lists candidates, or is empty if none fit. Add `--code` to print
+only TSX. This option requires a unique result.
+
+To browse summaries before choosing an ID, use two commands.
+
+```bash
+node scripts/list_recipes.mjs --limit 1 "Edit a row in a dialog without losing the current page"
+node scripts/get_recipe.mjs member-editor --code
+```
+
+The first command returns the highest ranked summary and its component
+names. Omit `--limit` to see all matches. Use `"Table Modal"` as the query
+when the recipe must use both components. If nothing fits, look up the
+individual components or hooks.
+
+Each recipe is a standalone TSX file. The member editor expects a list of
+members and an asynchronous `onSave(id, email)` callback. Update the list
+on success. Reject the promise to keep the draft open for retry. Omit
+`--code` to get the source and its description as JSON.
 
 ## Related Documentation
 

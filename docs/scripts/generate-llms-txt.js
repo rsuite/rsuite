@@ -76,6 +76,7 @@ class LLMSSimpleGenerator {
     // AI for Agents
     urls.push({ section: 'AI for Agents', name: 'LLMs.txt', url: `${this.baseUrl}/guide/llms` });
     urls.push({ section: 'AI for Agents', name: 'MCP Server', url: `${this.baseUrl}/guide/mcp-server` });
+    urls.push({ section: 'AI for Agents', name: 'Agent Skills', url: `${this.baseUrl}/guide/skills` });
 
     // Frameworks
     urls.push({ section: 'Frameworks', name: 'Vite', url: `${this.baseUrl}/guide/use-vite` });
@@ -134,6 +135,9 @@ class LLMSSimpleGenerator {
    * Generate resources URLs
    */
   generateResourceUrls() {
+    const recipes = JSON.parse(
+      readFileSync(path.join(__dirname, '../public/react/recipes/index.json'), 'utf8')
+    );
     return [
       { section: 'Resources', name: 'Templates', url: `${this.baseUrl}/resources/templates` },
       { section: 'Resources', name: 'Icons', url: `${this.baseUrl}/resources/icons` },
@@ -141,7 +145,12 @@ class LLMSSimpleGenerator {
       { section: 'Resources', name: 'Colors', url: `${this.baseUrl}/resources/colors` },
       { section: 'Resources', name: 'Palette', url: `${this.baseUrl}/resources/palette` },
       { section: 'Resources', name: 'Extension Components', url: `${this.baseUrl}/resources/extensions` },
-      { section: 'Resources', name: 'Example Projects', url: `${this.baseUrl}/resources/examples` }
+      { section: 'Resources', name: 'Example Projects', url: `${this.baseUrl}/resources/examples` },
+      ...recipes.map(({ id, title }) => ({
+        section: 'React TypeScript Recipes',
+        name: title,
+        url: `${this.baseUrl}/react/recipes/${id}.tsx`
+      }))
     ];
   }
 

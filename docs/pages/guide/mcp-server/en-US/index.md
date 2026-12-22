@@ -151,7 +151,43 @@ Find components with "picker" in the name
 | **get_component_props** | Get detailed props for specific components         |
 | **list_components**     | List all available components with optional search |
 | **list_hooks**          | List all React Suite custom hooks                  |
+| **get_hook**            | Read a hook signature, types and example           |
+| **list_recipes**        | Rank workflows for an English or Chinese request  |
+| **find_recipe**         | Get a unique workflow and its TSX in one call    |
+| **get_recipe**          | Read a standalone TSX component for one workflow  |
 | **search_components**   | Search components by name or functionality         |
+
+To inspect a component's types, call `get_component_props` with
+`{"componentId":"Table.Cell","compact":true}`. A compact result keeps
+types, required flags, defaults and selected validation notes. Omit
+`compact` for all descriptions. Component names such as `Col` resolve
+through the documentation index.
+
+Call `get_hook` with `{"hookId":"useAsyncSearch"}` or `{"hookId":"use-async-search"}`.
+The tool and the `rsuite://hook/use-async-search` resource return the same
+signature, parameters, return fields, related types and TypeScript example.
+
+## Find a workflow
+
+Call `find_recipe` with `{"query":"Debounce the search and cancel stale requests"}`
+to read the matching workflow in one call. A unique result includes
+the TSX in `code`. A broad request like `{"query":"Table"}` returns
+candidate summaries in `matches` without loading source. If nothing
+matches, the tool returns `{"matches":[]}`.
+
+### Browse summaries and select an ID
+
+Call `list_recipes` with
+`{"query":"Debounce the search and cancel stale requests","limit":1}`.
+The top summary includes `SelectPicker` and `useAsyncSearch`. You can also
+search by API name. Omit `limit` for all matches or omit both parameters
+for the [catalog](/react/recipes/index.json) without source code.
+
+Call `get_recipe` with `{"recipeId":"remote-select"}` or pass the returned
+`id` directly as `{"id":"remote-select"}`. Supply only one of these fields.
+The resource `rsuite://recipe/remote-select` also returns the source in `code`.
+Supply a search function that accepts a query and an `AbortSignal`, plus
+a callback for the selected ID.
 
 ## Common issues
 

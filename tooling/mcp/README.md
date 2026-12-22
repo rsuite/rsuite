@@ -23,7 +23,9 @@ Requires Node.js 18 or newer.
 npm install @rsuite/mcp
 ```
 
-Source builds require Node.js 20 or newer.
+Source builds require Node.js 20 or newer and the repository checkout.
+The build bundles the search module from `skills/rsuite/scripts` into
+both published entry points.
 
 ## Usage
 
@@ -178,7 +180,49 @@ Find components with "picker" in the name
 | **get_component_props** | Get detailed props for specific components         |
 | **list_components**     | List all available components with optional search |
 | **list_hooks**          | List all React Suite custom hooks                  |
+| **get_hook**            | Read a hook signature, types and example           |
+| **list_recipes**        | Rank workflows for an English or Chinese request  |
+| **find_recipe**         | Get the source of a unique match in one call     |
+| **get_recipe**          | Read one workflow as a standalone TSX component   |
 | **search_components**   | Search components by name or functionality         |
+
+Call `get_component_props` with `{"componentId":"Table.Cell","compact":true}`
+to get types, documented defaults and `isRequired: true` for required props.
+Compact output keeps descriptions for `model`, `onSubmit`, `value`,
+`onChange` and `onCascadeChange`. Omit `compact` or set it to `false` for
+full descriptions.
+Names such as `Table.Cell` and `Col` require a documentation index with
+`componentNames`. The ID `table` returns the whole document. Passing
+`{"componentId":"table","componentName":"Table.Cell"}` returns the flat
+props object for that member. Hook lookups always return full details.
+
+Call `get_hook` with `{"hookId":"useAsyncSearch"}` or
+`{"hookId":"use-async-search"}`. The result is keyed by the public hook
+name and contains `signature`, `parameters`, `returns`, `definitions`,
+`description` and a TypeScript `example`. The resource
+`rsuite://hook/use-async-search` returns the same document. Existing clients
+can still pass the hook ID to `get_component_props`.
+
+Call `find_recipe` with `{"query":"Table Modal"}` for a single workflow
+including its TSX in `code`. When several recipes match, the `matches`
+field contains ranked summaries. An empty `matches` array means no match.
+Only a unique match loads source. Use `get_recipe` for an ID you already know.
+
+For summaries only, call `list_recipes` with
+`{"query":"Debounce the search and cancel obsolete requests","limit":1}`
+or `{"query":"输入时防抖并取消旧请求","limit":1}` to find `remote-select`.
+The server ranks catalog summaries locally and returns matching components
+without source code. A query made up of API names, such as `Table Modal`,
+requires all of them. An empty query lists the catalog. Omit the positive
+integer `limit` for all matches. If no summary fits, look up the individual APIs.
+
+Call `get_recipe` with `{"recipeId":"remote-select"}` for the summary
+and its `code` field. The tool also accepts the ID from the result
+as `{"id":"remote-select"}`. Pass exactly one of the two fields.
+Each TSX file exports the props and a default component. Load the RSuite
+stylesheet once and supply the data and callbacks declared in the file.
+Recipe lookups require a docs site serving `/react/recipes/index.json`
+and the corresponding TSX files.
 
 ## Available Resources
 
@@ -187,6 +231,7 @@ The server provides access to component type definitions through the following U
 - `rsuite://index` - Complete index of components and hooks
 - `rsuite://component/{componentId}` - Type definitions for a specific component
 - `rsuite://hook/{hookId}` - Information about a specific hook
+- `rsuite://recipe/{recipeId}` - Same JSON as `get_recipe`
 
 ## Configuration
 

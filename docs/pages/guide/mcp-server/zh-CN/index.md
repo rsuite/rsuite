@@ -151,7 +151,26 @@ Button 的 appearance 类型是什么？
 | **get_component_props** | 获取特定组件的详细属性           |
 | **list_components**     | 列出所有可用组件，支持可选搜索   |
 | **list_hooks**          | 列出所有 React Suite 自定义 Hook |
+| **get_hook**            | 查询 Hook 的调用签名、类型和示例 |
+| **list_recipes**        | 按中英文业务需求排序示例摘要     |
+| **find_recipe**         | 一次查询获取唯一匹配的示例和源码 |
+| **get_recipe**          | 获取指定业务示例的完整 TSX 源码  |
 | **search_components**   | 按名称或功能搜索组件             |
+
+调用 `get_component_props` 时传入 `{"componentId":"Table.Cell","compact":true}`，即可精简查询属性类型、必填标记、默认值和部分校验说明。省略 `compact` 可查看完整描述。也可直接输入 `Col` 等组件名，工具会通过文档索引找到它所属的组件。
+
+调用 `get_hook` 时可传入 `{"hookId":"useAsyncSearch"}` 或 `{"hookId":"use-async-search"}`。
+该工具和 `rsuite://hook/use-async-search` 资源会返回相同的调用签名、参数、返回值、相关类型和 TypeScript 示例。
+
+## 查找业务示例
+
+调用 `find_recipe` 并传入 `{"query":"输入时防抖并取消旧请求"}`，即可一次获取远程搜索示例和 `code` 字段中的 TSX 源码。传入 `{"query":"Table"}` 这类匹配多个示例的查询时，`matches` 只列出候选摘要。没有匹配时返回 `{"matches":[]}`。
+
+### 先查看摘要，再按 ID 选择
+
+调用 `list_recipes` 并传入 `{"query":"输入时防抖并取消旧请求","limit":1}`，即可获得排名第一的远程搜索示例摘要，其中包含 `SelectPicker` 和 `useAsyncSearch`。也可以直接用组件名或 Hook 名查询。省略 `limit` 可查看全部匹配结果，省略两个参数可查看不含源码的[完整目录](/react/recipes/index.json)。
+
+调用 `get_recipe` 时，可以传入 `{"recipeId":"remote-select"}`，也可以直接使用摘要中的 `{"id":"remote-select"}`，两个字段只传一个。读取 `rsuite://recipe/remote-select` 也能从 `code` 字段获取 TSX 源码。使用时传入接收搜索词和 `AbortSignal` 的查询函数，以及处理所选 ID 的回调。
 
 ## 常见问题
 

@@ -74,24 +74,42 @@ Valid `color` values: `red | orange | yellow | green | cyan | blue | violet`.
 ### Form with validation
 
 ```tsx
-import { Form, Schema, Button } from 'rsuite';
+import { Form, Schema, Button, type FormProps } from 'rsuite';
 
 const model = Schema.Model({
   name: Schema.Types.StringType().isRequired('Name is required.'),
-  email: Schema.Types.StringType().isEmail('Invalid email.')
+  email: Schema.Types.StringType().isRequired('Email is required.').isEmail('Invalid email.')
 });
 
-<Form model={model} onSubmit={handleSubmit}>
-  <Form.Group controlId="name">
-    <Form.ControlLabel>Name</Form.ControlLabel>
-    <Form.Control name="name" />
-  </Form.Group>
-  <Form.Group controlId="email">
-    <Form.ControlLabel>Email</Form.ControlLabel>
-    <Form.Control name="email" type="email" />
-  </Form.Group>
-  <Button type="submit" appearance="primary">Save</Button>
-</Form>;
+export function ProfileForm({ save }: { save: (name: string, email: string) => void }) {
+  const handleSubmit: FormProps['onSubmit'] = value => {
+    if (value) save(value.name, value.email);
+  };
+
+  return (
+    <Form model={model} onSubmit={handleSubmit}>
+      <Form.Group controlId="name">
+        <Form.Label>Name</Form.Label>
+        <Form.Control name="name" />
+      </Form.Group>
+      <Form.Group controlId="email">
+        <Form.Label>Email</Form.Label>
+        <Form.Control name="email" type="email" />
+      </Form.Group>
+      <Button type="submit" appearance="primary">Save</Button>
+    </Form>
+  );
+}
+```
+
+Let `Form` validate its `model` before calling `onSubmit`. Infer the callback
+parameter inline or use `FormProps['onSubmit']` for a named handler.
+It accepts a nullable record even when `formDefaultValue` sets all fields.
+For manual validation, each field in `model.check(values)` is optional.
+
+```ts
+const result = model.check(values);
+const message = result.name?.hasError ? result.name.errorMessage : undefined;
 ```
 
 ### Table
@@ -152,17 +170,41 @@ import SearchIcon from '@rsuite/icons/Search';
 
 For live data on components, props, and hooks, prefer the official sources in this order:
 
-1. **MCP Server** — `@rsuite/mcp` exposes `get_component_props`, `list_components`, `list_hooks`, `search_components`. See <https://rsuitejs.com/guide/mcp-server>.
+1. **MCP Server** — `@rsuite/mcp` provides component, hook and recipe lookups. See <https://rsuitejs.com/guide/mcp-server>.
 2. **LLMs.txt** — <https://rsuitejs.com/llms.txt> and <https://rsuitejs.com/llms-full.txt>.
 3. **Helper scripts** bundled with this skill (see below) that hit the public React Suite docs API.
+
+For a quick type lookup, pass `compact: true` to `get_component_props`
+or append `--compact` to the script. Omit it for all descriptions.
+Look up compound names directly, for example `Table.Cell` or `Col`.
+
+When you need a working example, call `find_recipe` with an English or
+Chinese request such as `{"query":"Edit a row in a dialog and keep the current page"}`.
+A unique match includes `code`. Adapt that TSX to the application's types,
+callbacks and requirements. If the response contains `matches`, compare the
+summaries and fetch only the suitable ID with `get_recipe`, for example
+`{"recipeId":"member-editor"}`. For an empty list use the component and
+hook tools. For summaries only, or with older servers, call `list_recipes`.
+
+For a hook, call `get_hook` with `{"hookId":"useAsyncSearch"}` or run the
+matching script. Both the exported name and the ID from `list_hooks` work.
+Read `parameters`, `returns`, and `definitions` before implementing a
+callback. Use the TypeScript `example` to check the call shape. With older
+tools, query `get_component_props` with `componentId` set to the hook ID.
+If the docs server lacks the definition, check the installed RSuite types
+when available. Avoid guessing additional lookup scripts or casting the hook.
 
 ## Scripts
 
 Utility scripts are included to fetch component data programmatically:
 
 - `scripts/list_components.mjs` — list all React Suite components
-- `scripts/get_component_props.mjs <ComponentName>` — get props for a specific component
+- `scripts/get_component_props.mjs <ComponentName> [--compact]` — get props for a specific component
 - `scripts/list_hooks.mjs` — list all custom hooks
+- `scripts/get_hook.mjs <hookNameOrId>` — read a hook signature and example
+- `scripts/list_recipes.mjs [--limit N] [query]` — rank workflow summaries by request or API names
+- `scripts/find_recipe.mjs [--code] <query>` — fetch a unique match in one call
+- `scripts/get_recipe.mjs <recipeId> [--code]` — retrieve a recipe as JSON or plain TSX
 - `scripts/search_components.mjs <query>` — search components by name
 
 Run with Node 18+:
@@ -170,6 +212,8 @@ Run with Node 18+:
 ```bash
 node scripts/list_components.mjs
 node scripts/get_component_props.mjs Button
+node scripts/get_hook.mjs useAsyncSearch
+node scripts/find_recipe.mjs --code "Edit a table row in a dialog"
 ```
 
 ## Do / Don't

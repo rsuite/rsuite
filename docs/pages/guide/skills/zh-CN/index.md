@@ -51,10 +51,43 @@ skills/rsuite/
 ├── README.md
 └── scripts/                        # 工具脚本（Node 18+）
     ├── list_components.mjs
+    ├── compact.mjs
     ├── get_component_props.mjs
     ├── list_hooks.mjs
+    ├── get_hook.mjs
+    ├── list_recipes.mjs
+    ├── find_recipe.mjs
+    ├── get_recipe.mjs
+    ├── recipe-search.mjs
+    ├── recipe-search.d.mts
+    ├── recipes.mjs
     └── search_components.mjs
 ```
+
+在技能目录中运行 `node scripts/get_component_props.mjs Col --compact`，可精简查询组件属性。省略 `--compact` 可查看全部描述。脚本也支持 `Table.Cell` 等子组件名。
+
+运行 `node scripts/get_hook.mjs useAsyncSearch`，可查看调用签名、相关类型和 TypeScript 示例。也可以使用 `list_hooks.mjs` 返回的 ID `use-async-search`。
+
+## 查找业务示例
+
+用中文或英文描述业务需求，即可搜索[示例目录](/react/recipes/index.json)。在技能目录中运行以下命令。
+
+```bash
+node scripts/find_recipe.mjs "在弹窗编辑成员邮箱，保存后保留当前页码"
+```
+
+只有一个匹配时，返回值包含摘要和 `code` 字段中的 TSX 源码。多个匹配时，`matches` 列出候选摘要。没有匹配时，`matches` 为空数组。加上 `--code` 可只输出源码，此时需要唯一匹配。
+
+如果想先查看摘要，再按 ID 获取源码，也可以分两步查询。
+
+```bash
+node scripts/list_recipes.mjs --limit 1 "在弹窗编辑成员邮箱，保存后保留当前页码"
+node scripts/get_recipe.mjs member-editor --code
+```
+
+第一条命令只返回排名第一的示例摘要和组件名。省略 `--limit` 可查看全部匹配结果。用 `"Table Modal"` 查询时，结果必须同时包含这两个组件。没有合适的示例时，可单独查询组件或 Hook。
+
+每个示例都是独立的 TSX 文件。成员编辑示例需要传入成员列表和异步回调 `onSave(id, email)`。保存成功后更新列表，保存失败时让 Promise 拒绝，弹窗会保留草稿以便重试。省略 `--code` 可获得含说明和源码的 JSON。
 
 ## 相关文档
 
