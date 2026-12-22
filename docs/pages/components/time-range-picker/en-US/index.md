@@ -104,7 +104,7 @@ Tab moves between time columns. Use Up and Down to change the time, Home and End
 | onExiting       | () => void                                             | Callback fired as the overlay begins to transition out                              |             |
 | onOk            | (value: [Date, Date]) => void                          | Callback fired when clicked OK button                                               |             |
 | onOpen          | () => void                                             | Callback fired when open component                                                  |             |
-| onShortcutClick | (shortcut: Range, event) => void                       | Callback fired when shortcut clicked                                                |             |
+| onShortcutClick | [ShortcutClick](#code-ts-range-code)                       | Callback fired when shortcut clicked                                                |             |
 | openOnInputClick | boolean `(true)`                                       | Set to false to edit the input and open the popup with a separate button            | ![][6.3.0]  |
 | open            | boolean                                                | whether open the component                                                          |             |
 | placeholder     | string                                                 | Setting placeholders                                                                |             |
@@ -119,4 +119,15 @@ Tab moves between time columns. Use Up and Down to change the time, Home and End
 | value           | [Date, Date]                                           | The current value (controlled)                                                      |             |
 
 <!--{include:(_common/types/placement.md)}-->
-<!--{include:(_common/types/range.md)}-->
+
+#### `ts:Range`
+
+```ts
+import type { TimeRangePickerProps } from 'rsuite';
+
+type Range = NonNullable<TimeRangePickerProps['ranges']>[number];
+type ShortcutClick = NonNullable<TimeRangePickerProps['onShortcutClick']>;
+```
+
+A shortcut’s `value` can be a date pair (`[Date, Date]`), `null`, or a function that receives the optional current range and returns either. `ShortcutClick` is the separate type of the `onShortcutClick` callback.
+
