@@ -75,7 +75,7 @@ MaskedInput is an input mask component. It can create input masks for phone numb
 | ------------ | ------------------------------------- | -------------------------------------------------------------------- |
 | as           | ElementType `('input')`               | You can use a custom element type for this component                 |
 | classPrefix  | string `('input')`                    | The prefix of the component CSS class                                |
-| defaultValue | string                                | Default value (uncontrolled)                                         |
+| defaultValue | string \| number \| readonly string[] | Default value (uncontrolled)                                         |
 | disabled     | boolean                               | Render the component in a disabled state                             |
 | htmlSize     | number                                | Sets the native HTML size attribute.                                 |
 | id           | string                                | The HTML input id                                                    |
@@ -85,7 +85,7 @@ MaskedInput is an input mask component. It can create input masks for phone numb
 | readOnly     | boolean                               | Render the component in a read-only state                            |
 | size         | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')` | An input can have different sizes                                    |
 | type         | string `('text')`                     | HTML input type                                                      |
-| value        | string                                | Current value (controlled)                                           |
+| value        | string \| number \| readonly string[] | Current value (controlled)                                           |
 
 ### `<InputGroup>`
 

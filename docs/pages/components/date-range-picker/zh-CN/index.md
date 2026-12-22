@@ -157,7 +157,7 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 | container            | HTMLElement \| (() => HTMLElement)                              | 设置渲染的容器                                                               |             |
 | defaultCalendarValue | [Date, Date]                                                    | 默认日历面板日期                                                             |             |
 | defaultOpen          | boolean                                                         | 默认打开                                                                     |             |
-| defaultValue         | [Date, Date]                                                    | 默认值（非受控）                                                             |             |
+| defaultValue         | [Date, Date] \| null                                            | 默认值（非受控）                                                             |             |
 | disabled             | boolean                                                         | 禁用组件                                                                     |             |
 | editable             | boolean `(true)`                                                | 渲染为 Input 输入框，可以通过键盘输入日期                                    |             |
 | format               | string `('dd/MM/yyyy')`                                         | 日期显示格式化                                                               |             |
@@ -174,7 +174,7 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 | popupClassName       | string                                                          | 自定义弹出框的 CSS 类名                                                      |             |
 | popupStyle           | CSSProperties                                                   | 自定义弹出框的样式                                                           |             |
 | monthDropdownProps   | [MonthDropdownProps][month-dropdown-props]                      | 月份下拉框属性                                                               |             |
-| onChange             | (value: [Date, Date]) => void                                   | 值改变后的回调函数                                                           |             |
+| onChange             | (value: [Date, Date] \| null, event) => void                    | 值改变后的回调函数                                                           |             |
 | onClean              | (event) => void                                                 | 清除值后的回调函数                                                           |             |
 | onClose              | () => void                                                      | 关闭回调函数                                                                 |             |
 | onEnter              | () => void                                                      | 显示前动画过渡的回调函数                                                     |             |
@@ -204,7 +204,7 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 | showOneCalendar      | boolen                                                          | 显示一个日历                                                                 |             |
 | showWeekNumbers      | boolean                                                         | 显示周数量                                                                   |             |
 | size                 | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                           | 设置组件尺寸                                                                 |             |
-| value                | [Date, Date]                                                    | 当前值（受控）                                                               |             |
+| value                | [Date, Date] \| null                                            | 当前值（受控）                                                               |             |
 | weekStart            | 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 `(0)`                           | 一周的第一天索引 (0 - 星期日)。如果设置了 `isoWeek`，则忽略此属性            | ![][5.62.0] |
 
 <!--{include:(_common/types/placement.md)}-->

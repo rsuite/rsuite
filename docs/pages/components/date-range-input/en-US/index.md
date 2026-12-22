@@ -46,11 +46,11 @@ The DateRangeInput components let the user select a date range with the keyboard
 | Property     | Type`(default)`                             | Description                                               |
 | ------------ | ------------------------------------------- | --------------------------------------------------------- |
 | character    | string `(' ~ ')`                            | The character between the start and end dates             |
-| defaultValue | [Date, Date]〡 null                         | The default value (uncontrolled)                          |
+| defaultValue | [Date \| null, Date \| null] \| null       | The default value (uncontrolled)                          |
 | disabled     | boolean                                     | Whether disabled the component                            |
 | format       | string `('dd/MM/yyyy')`                     | Format of the date when rendered in the input             |
-| onChange     | (date: [Date, Date]〡 null , event) => void | Callback fired when value changed                         |
+| onChange     | (date: [Date \| null, Date \| null] \| null, event) => void | Callback fired when value changed                         |
 | plaintext    | boolean                                     | Whether plaintext the component                           |
 | readOnly     | boolean                                     | Whether read only the component                           |
-| size         | 'lg'〡'md'〡'sm'〡'xs' `('md')`             | Date input can have different sizes                       |
-| value        | [Date, Date]〡 null                         | The selected value. Used when the component is controlled |
+| size         | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`             | Date input can have different sizes                       |
+| value        | [Date \| null, Date \| null] \| null       | The selected value. Used when the component is controlled |

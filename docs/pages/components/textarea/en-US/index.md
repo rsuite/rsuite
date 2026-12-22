@@ -33,7 +33,7 @@ A flexible textarea component for multi-line text input. Supports autosizing to 
 | as           | ElementType `('textarea')`                              | Custom element type for the component       |
 | autosize     | boolean                                                 | Whether to auto resize the textarea height  |
 | classPrefix  | string `('textarea')`                                   | The prefix of the component CSS class       |
-| defaultValue | string                                                  | Default value (uncontrolled)                |
+| defaultValue | string \| number \| readonly string[]                   | Default value (uncontrolled)                |
 | disabled     | boolean                                                 | Disabled state                              |
 | maxRows      | number                                                  | Maximum number of rows for auto resize      |
 | minRows      | number                                                  | Minimum number of rows for auto resize      |
@@ -43,4 +43,4 @@ A flexible textarea component for multi-line text input. Supports autosizing to 
 | resize       | 'none' \| 'both' \| 'horizontal' \| 'vertical' `(none)` | Whether to allow the textarea to be resized |
 | rows         | number `(3)`                                            | Number of visible text lines                |
 | size         | 'xs' \| 'sm' \| 'md' \| 'lg' `(md)`                     | The size of the textarea                    |
-| value        | string                                                  | Value (controlled)                          |
+| value        | string \| number \| readonly string[]                   | Value (controlled)                          |

@@ -14,7 +14,7 @@
         "defaultValue": "input"
       },
       "defaultValue": {
-        "type": "string",
+        "type": "string | number | readonly string[]",
         "isRequired": false,
         "description": "Default value (uncontrolled)"
       },
@@ -66,7 +66,7 @@
         "defaultValue": "text"
       },
       "value": {
-        "type": "string",
+        "type": "string | number | readonly string[]",
         "isRequired": false,
         "description": "Current value (controlled)"
       }

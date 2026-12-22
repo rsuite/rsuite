@@ -33,7 +33,7 @@
         "description": "Expand by default"
       },
       "eventKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The event key corresponding to the panel."
       },
@@ -72,7 +72,7 @@
         "description": "Whether it is a collapsible panel"
       },
       "activeKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "Expand the Panel, corresponding to the 'Panel' of 'eventkey'"
       },
@@ -82,7 +82,7 @@
         "description": "The prefix of the component CSS class"
       },
       "defaultActiveKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The default expansion panel"
       },

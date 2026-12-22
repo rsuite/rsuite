@@ -134,13 +134,13 @@ HTML:
 | formError        | object                                                | Error messages for the form                                                          |            |
 | formValue        | object                                                | Values of the form (controlled)                                                      |            |
 | layout           | 'horizontal' \| 'vertical' \| 'inline' `('vertical')` | The layout style of the form                                                         |            |
-| model            | Schema                                                | Instance of SchemaModel                                                              |            |
+| model            | Schema                                                | A Schema.Model instance. Field results from `model.check(values)` are optional. Use `result.name?.hasError` and `result.name?.errorMessage`. |            |
 | nestedField      | boolean `(false)`                                     | Allows support for nested fields                                                     |            |
 | onChange         | (formValue: object, event) => void                    | Callback triggered on data change                                                    |            |
 | onCheck          | (formError: object) => void                           | Callback triggered on data validation                                                |            |
 | onError          | (formError: object) => void                           | Callback triggered on validation errors                                              |            |
 | onReset          | (formValue: object, event: FormEvent) => void         | Callback triggered on form reset                                                     |            |
-| onSubmit         | (formValue: object, event: FormEvent) => void         | Callback triggered on form submission, only occurs when form data is validated       |            |
+| onSubmit         | (formValue: Record<string, any> \| null, event?: FormEvent) => void | Called after validation succeeds. Check for null. Infer the argument inline or type a named handler as `FormProps['onSubmit']`. Default values do not narrow its parameter type. |            |
 | plaintext        | boolean `(false)`                                     | Renders the form in plain text                                                       |            |
 | readOnly         | boolean `(false)`                                     | Sets the form to read-only mode                                                      |            |
 | resolver         | [Resolver](#code-ts-resolver-code)                    | Validation resolver for third-party schema libraries. Takes precedence over `model`. | ![][6.2.0] |

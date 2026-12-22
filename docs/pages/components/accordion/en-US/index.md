@@ -66,10 +66,10 @@ When `defaultActiveKey` or `activeKey` is set, only one panel can be expanded.
 
 | Property         | Type `(Default)`                  | Description                                  |
 | ---------------- | --------------------------------- | -------------------------------------------- |
-| activeKey        | string                            | The active item's event key.                 |
+| activeKey        | string \| number                  | The active item's event key.                 |
 | bordered         | boolean                           | Show border.                                 |
 | classPrefix      | string                            | The prefix of the component CSS class.       |
-| defaultActiveKey | string                            | The default active item's event key.         |
+| defaultActiveKey | string \| number                  | The default active item's event key.         |
 | onSelect         | (eventKey: string, event) => void | Callback fired when the active item changes. |
 
 ### `<Accordion.Panel>`
@@ -81,6 +81,6 @@ When `defaultActiveKey` or `activeKey` is set, only one panel can be expanded.
 | classPrefix     | string `('panel')` | The prefix of the component CSS class.    |
 | defaultExpanded | boolean            | Expand the panel by default.              |
 | disabled        | boolean            | Disable the panel.                        |
-| eventKey        | string             | The event key corresponding to the panel. |
+| eventKey        | string \| number   | The event key corresponding to the panel. |
 | expanded        | boolean            | Expand the panel.                         |
 | header          | ReactNode          | The title of the panel.                   |

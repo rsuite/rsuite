@@ -116,7 +116,7 @@
         "defaultValue": "placeholder"
       },
       "width": {
-        "type": "number | string",
+        "type": "number",
         "isRequired": false,
         "description": "The graph width.",
         "defaultValue": "100%"

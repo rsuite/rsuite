@@ -66,10 +66,10 @@
 
 | 属性             | 类型 `(默认值)`                   | 描述                         |
 | ---------------- | --------------------------------- | ---------------------------- |
-| activeKey        | string                            | 激活的项的事件键。           |
+| activeKey        | string \| number                  | 激活的项的事件键。           |
 | bordered         | boolean                           | 显示边框。                   |
 | classPrefix      | string                            | 组件 CSS 类名的前缀。        |
-| defaultActiveKey | string                            | 默认激活的项的事件键。       |
+| defaultActiveKey | string \| number                  | 默认激活的项的事件键。       |
 | onSelect         | (eventKey: string, event) => void | 当激活的项发生变化时的回调。 |
 
 ### `<Accordion.Panel>`
@@ -81,6 +81,6 @@
 | classPrefix     | string `('panel')` | 组件 CSS 类名的前缀。 |
 | defaultExpanded | boolean            | 默认展开面板。        |
 | disabled        | boolean            | 禁用面板。            |
-| eventKey        | string             | 面板对应的事件键。    |
+| eventKey        | string \| number   | 面板对应的事件键。    |
 | expanded        | boolean            | 展开面板。            |
 | header          | ReactNode          | 面板标题。            |

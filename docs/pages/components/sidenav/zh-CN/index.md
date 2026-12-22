@@ -67,10 +67,10 @@
 | appearance      | 'default' \| 'inverse' \| 'subtle' `('default')` | 设置侧边导航的视觉外观样式     |
 | as              | ElementType `('div')`                            | 自定义根组件的 HTML 元素类型   |
 | classPrefix     | string `('sidenav')`                             | 组件 CSS 类名的前缀            |
-| defaultOpenKeys | string[]                                         | 初始展开下拉菜单项的键值数组   |
+| defaultOpenKeys | (string \| number)[]                             | 初始展开下拉菜单项的键值数组   |
 | expanded        | boolean `(true)`                                 | 控制侧边导航的展开/折叠状态    |
 | onOpenChange    | (openKeys: string[], event) => void              | 菜单项打开状态变化时的回调函数 |
-| openKeys        | string[]                                         | 受控的展开下拉菜单项的键值数组 |
+| openKeys        | (string \| number)[]                             | 受控的展开下拉菜单项的键值数组 |
 
 ### `<Sidenav.Header>`
 

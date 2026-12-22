@@ -130,18 +130,18 @@ Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when 
 | defaultExpandAll        | boolean                                                                                       | Default expand all nodes                                   |            |
 | defaultExpandItemValues | string[]                                                                                      | Set the value of the default expanded node                 |            |
 | defaultOpen             | boolean                                                                                       | Default open                                               |            |
-| defaultValue            | string                                                                                        | Default selected value                                     |            |
+| defaultValue            | string \| number \| null                                                                      | Default selected value                                     |            |
 | form                    | string                                                                                        | ID of the native form that receives the selected value     | ![][6.3.0] |
 | name                    | string                                                                                        | Field name used when submitting the native form            | ![][6.3.0] |
 | disabled                | boolean                                                                                       | Whether to disable the component                           |            |
-| disabledItemValues      | string[]                                                                                      | Set the value of the disabled node                         |            |
+| disabledItemValues      | number[] \| string[]                                                                          | Set the value of the disabled node                         |            |
 | expandItemValues        | string[]                                                                                      | Set the value of the expanded node (controlled)            |            |
 | getChildren             | (node: [TreeNode][node]) => Promise&lt;[TreeNode][node]&gt;                                   | Load node children data asynchronously                     |            |
 | labelKey                | string `('label')`                                                                            | Set the tree node display content to the `key` in `data`   |            |
 | listProps               | [ListProps][listprops]                                                                        | Properties of virtualized lists.                           |            |
 | loading                 | boolean `(false)`                                                                             | Whether to display a loading state indicator               |            |
 | locale                  | [PickerLocaleType](/guide/i18n/#pickers)                                                      | Localization configuration                                 |            |
-| onChange                | (value:string) => void                                                                        | Called when the tree value changes                         |            |
+| onChange                | (value: string \| number \| null, event) => void                                              | Called when the tree value changes                         |            |
 | onClean                 | (event) => void                                                                               | Called when the clear button is clicked                    |            |
 | onClose                 | () => void                                                                                    | Called when the popup is closed                            |            |
 | onEnter                 | () => void                                                                                    | Called when the popup is about to open                     |            |
@@ -172,7 +172,7 @@ Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when 
 | size                    | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                                         | A picker can have different sizes                          |            |
 | toggleAs                | ElementType `('a')`                                                                           | Custom component for the toggle button                     |            |
 | treeHeight              | number `(320)`                                                                                | The height of the tree                                     |            |
-| value                   | string                                                                                        | Set the selected value                                     |            |
+| value                   | string \| number \| null                                                                      | Set the selected value                                     |            |
 | valueKey                | string `('value')`                                                                            | Set the tree node value to the `key` in `data`             |            |
 | virtualized             | boolean                                                                                       | Whether using Virtualized List                             |            |
 

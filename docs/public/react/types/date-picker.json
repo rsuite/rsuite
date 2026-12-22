@@ -39,7 +39,7 @@
         "description": "Default value of open property"
       },
       "defaultValue": {
-        "type": "Date",
+        "type": "Date | null",
         "isRequired": false,
         "description": "The default value (uncontrolled)"
       },
@@ -113,7 +113,7 @@
         "description": "Props for the month dropdown"
       },
       "onChange": {
-        "type": "(date: Date) => void",
+        "type": "(date: Date | null, event) => void",
         "isRequired": false,
         "description": "Callback fired when value changed"
       },
@@ -292,7 +292,7 @@
         "defaultValue": "md"
       },
       "value": {
-        "type": "Date",
+        "type": "Date | null",
         "isRequired": false,
         "description": "The current value (controlled)"
       },

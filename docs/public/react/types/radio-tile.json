@@ -22,7 +22,7 @@
         "description": "Name to use for form"
       },
       "onChange": {
-        "type": "(value: string | number, event) => void",
+        "type": "(value?: string | number, event?) => void",
         "isRequired": false,
         "description": "Callback function that has been checked for changes in state"
       },

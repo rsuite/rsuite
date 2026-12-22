@@ -19,7 +19,7 @@
         "description": "The decimal separator"
       },
       "defaultValue": {
-        "type": "number",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "Default value."
       },
@@ -29,7 +29,7 @@
         "description": "Disabled component."
       },
       "formatter": {
-        "type": "(value: number) => string",
+        "type": "(value: string | number) => string",
         "isRequired": false,
         "description": "A format string used to display the number value."
       },
@@ -44,7 +44,7 @@
         "description": "Minimum value."
       },
       "onChange": {
-        "type": "(value: number , event) => void",
+        "type": "(value: string | number | null, event) => void",
         "isRequired": false,
         "description": "The callback function when value changes."
       },
@@ -77,7 +77,7 @@
         "description": "Sets the element displayed on the right side of the component."
       },
       "value": {
-        "type": "number",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "The current value (controlled)."
       }

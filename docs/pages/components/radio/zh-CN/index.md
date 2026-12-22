@@ -73,18 +73,18 @@
 | inputProps     | object                                           | 设置 input 元素的属性                      |             |
 | inputRef       | ref                                              | 将 ref 传递给 input 元素                   |             |
 | name           | string                                           | 用于表单对应的名称                         |             |
-| onChange       | (value: string, checked: boolean, event) => void | checked 状态发生改变的回调函数             |             |
-| value          | string                                           | 当前值，对应 RadioGroup 的值，判断是否选中 |             |
+| onChange       | (value: string \| number \| undefined, checked: boolean, event) => void | checked 状态发生改变的回调函数             |             |
+| value          | string \| number                                 | 当前值，对应 RadioGroup 的值，判断是否选中 |             |
 
 ### `<RadioGroup>`
 
 | 属性名称     | 类型`(默认值)`                | 描述               |
 | ------------ | ----------------------------- | ------------------ |
-| defaultValue | string                        | 默认值（非受控）   |
+| defaultValue | string \| number              | 默认值（非受控）   |
 | inline       | boolean                       | 内联布局           |
 | name         | string                        | 用于表单对应的名称 |
-| onChange     | (value:string, event) => void | 值改变后的回调函数 |
-| value        | string                        | 当前值(受控)       |
+| onChange     | (value: string \| number, event) => void | 值改变后的回调函数 |
+| value        | string \| number              | 当前值(受控)       |
 
 ### 类型定义
 

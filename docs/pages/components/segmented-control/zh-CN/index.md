@@ -67,14 +67,14 @@
 | ------------ | ----------------------------------------------------------------- | ---------------------- |
 | block        | boolean                                                           | 块级显示，撑满容器宽度 |
 | data         | [SegmentedItemDataType](#code-ts-segmented-item-data-type-code)[] | 分段项数据             |
-| defaultValue | string \| number                                                  | 默认值                 |
+| defaultValue | string \| number \| null                                          | 默认值                 |
 | disabled     | boolean                                                           | 是否禁用组件           |
 | form         | string                                                            | 关联表单的 ID          |
 | indicator    | 'pill' \| 'underline' `('pill')`                                  | 分段控件的指示器样式   |
 | name         | string                                                            | 表单名称               |
-| onChange     | (value: string \| number, event) => void                          | 值变化时的回调函数     |
+| onChange     | (value: string \| number \| null, event) => void                  | 值变化时的回调函数     |
 | size         | [Size](#code-ts-size-code) `('md')`                               | 设置组件尺寸           |
-| value        | string \| number                                                  | 值（受控）             |
+| value        | string \| number \| null                                          | 值（受控）             |
 
 ### 类型定义
 

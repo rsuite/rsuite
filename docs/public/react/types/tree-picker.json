@@ -61,7 +61,7 @@
         "description": "Default open"
       },
       "defaultValue": {
-        "type": "string",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "Default selected value"
       },
@@ -81,7 +81,7 @@
         "description": "Whether to disable the component"
       },
       "disabledItemValues": {
-        "type": "string[]",
+        "type": "number[] | string[]",
         "isRequired": false,
         "description": "Set the value of the disabled node"
       },
@@ -118,7 +118,7 @@
         "description": "Localization configuration"
       },
       "onChange": {
-        "type": "(value:string) => void",
+        "type": "(value: string | number | null, event) => void",
         "isRequired": false,
         "description": "Called when the tree value changes"
       },
@@ -280,7 +280,7 @@
         "defaultValue": "320"
       },
       "value": {
-        "type": "string",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "Set the selected value"
       },

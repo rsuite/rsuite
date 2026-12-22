@@ -20,7 +20,7 @@
         "defaultValue": "sidenav"
       },
       "defaultOpenKeys": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Array of keys for initially expanded dropdown items"
       },
@@ -36,7 +36,7 @@
         "description": "Callback triggered when the open state of menu items changes"
       },
       "openKeys": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Array of keys for controlled expanded dropdown items"
       }

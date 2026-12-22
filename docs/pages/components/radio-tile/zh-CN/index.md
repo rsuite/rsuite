@@ -36,7 +36,7 @@ WAI-ARIA: https://www.w3.org/TR/wai-aria-practices/#radiobutton
 | defaultChecked | boolean                                  | 默认被选中                             |
 | disabled       | boolean                                  | 禁用                                   |
 | name           | string                                   | 用于表单对应的名称                     |
-| onChange       | (value: string \| number, event) => void | checked 状态发生改变的回调函数         |
+| onChange       | (value?: string \| number, event?) => void | checked 状态发生改变的回调函数         |
 | value          | string \| number                         | 对应 RadioTileGroup 的值，判断是否选中 |
 
 ### `<RadioTileGroup>`

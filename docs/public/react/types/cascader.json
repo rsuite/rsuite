@@ -56,9 +56,9 @@
         "description": "The data of component"
       },
       "defaultValue": {
-        "type": "string",
+        "type": "string | number | null",
         "isRequired": false,
-        "description": "Default values of the selected items"
+        "description": "Initial selection"
       },
       "form": {
         "type": "string",
@@ -76,7 +76,7 @@
         "description": "Whether to disable the component"
       },
       "disabledItemValues": {
-        "type": "string[]",
+        "type": "string[] | number[]",
         "isRequired": false,
         "description": "Values of disabled items"
       },
@@ -109,9 +109,9 @@
         "description": "Locale text settings"
       },
       "onChange": {
-        "type": "(value:string, event) => void",
+        "type": "(value: string | number | null, event) => void",
         "isRequired": false,
-        "description": "Callback fired when value changes"
+        "description": "Clearing the selection passes `null`."
       },
       "onClean": {
         "type": "(event) => void",
@@ -226,7 +226,7 @@
         "description": "Custom render function for tree nodes"
       },
       "renderValue": {
-        "type": "(value: string, selectedPaths: [Option][item][], selected:ReactNode) => ReactNode",
+        "type": "(value: string | number, selectedPaths: [Option][item][], selected: ReactNode) => ReactNode",
         "isRequired": false,
         "description": "Custom render function for selected items"
       },
@@ -255,9 +255,9 @@
         "defaultValue": "a"
       },
       "value": {
-        "type": "string",
+        "type": "string | number | null",
         "isRequired": false,
-        "description": "Value of the component (Controlled)"
+        "description": "Controlled selection. For numeric values that can be cleared, include `null` in the generic type. No string conversion is needed."
       },
       "valueKey": {
         "type": "string",

@@ -131,6 +131,6 @@
 | children    | ReactNode               | 组件的子元素        |
 | classPrefix | string `('stat-group')` | 组件 CSS 类名的前缀 |
 | columns     | number `(4)`            | 组件的列数          |
-| spacing     | number `(6)`            | 组件的间距          |
+| spacing     | string \| number `(6)`  | 组件的间距          |
 
 [Intl]: https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat

@@ -71,10 +71,10 @@ The `appearance` prop allows you to define the appearance of the Sidenav. The av
 | appearance      | 'default' \| 'inverse' \| 'subtle' `('default')` | Specifies the visual appearance of the side navigation       |
 | as              | ElementType `('div')`                            | Custom element type for the root component                   |
 | classPrefix     | string `('sidenav')`                             | Prefix for component CSS class names                         |
-| defaultOpenKeys | string[]                                         | Array of keys for initially expanded dropdown items          |
+| defaultOpenKeys | (string \| number)[]                             | Array of keys for initially expanded dropdown items          |
 | expanded        | boolean `(true)`                                 | Controls the expanded/collapsed state of the side navigation |
 | onOpenChange    | (openKeys: string[], event) => void              | Callback triggered when the open state of menu items changes |
-| openKeys        | string[]                                         | Array of keys for controlled expanded dropdown items         |
+| openKeys        | (string \| number)[]                             | Array of keys for controlled expanded dropdown items         |
 
 ### `<Sidenav.Header>`
 

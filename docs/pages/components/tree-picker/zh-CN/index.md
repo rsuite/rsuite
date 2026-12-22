@@ -132,18 +132,18 @@
 | defaultExpandAll        | boolean                                                                                       | 默认展开所有节点                       |            |
 | defaultExpandItemValues | string[]                                                                                      | 设置默认展开节点的值                   |
 | defaultOpen             | boolean                                                                                       | 默认打开                               |            |
-| defaultValue            | string                                                                                        | 默认选中的值                           |            |
+| defaultValue            | string \| number \| null                                                                      | 默认选中的值                           |            |
 | form                    | string                                                                                        | 接收选中值的原生表单 ID                    | ![][6.3.0] |
 | name                    | string                                                                                        | 原生表单提交时使用的字段名                    | ![][6.3.0] |
 | disabled                | boolean                                                                                       | 是否禁用组件                           |            |
-| disabledItemValues      | string[]                                                                                      | 设置禁用树节点的值                     |            |
+| disabledItemValues      | number[] \| string[]                                                                          | 设置禁用树节点的值                     |            |
 | expandItemValues        | string[]                                                                                      | 设置展开节点的值（受控）               |            |
 | getChildren             | (node: [TreeNode][node]) => Promise&lt;[TreeNode][node]&gt;                                   | 异步加载节点的子节点数据               |            |
 | labelKey                | string `('label')`                                                                            | 设置树节点显示内容在 `data` 中的 `key` |            |
 | listProps               | [ListProps][listprops]                                                                        | 虚拟化长列表的相关属性                 |            |
 | loading                 | boolean `(false)`                                                                             | 是否显示一个加载中状态指示器           |            |
 | locale                  | [PickerLocaleType](/zh/guide/i18n/#pickers)                                                   | 本地化配置                             |            |
-| onChange                | (value:string) => void                                                                        | 值改变时触发回调                       |            |
+| onChange                | (value: string \| number \| null, event) => void                                              | 值改变时触发回调                       |            |
 | onClean                 | (event) => void                                                                               | 清空值时触发回调                       |            |
 | onClose                 | () => void                                                                                    | 关闭选择器的回调函数                   |            |
 | onEnter                 | () => void                                                                                    | 显示前动画过渡的回调                   |            |
@@ -174,7 +174,7 @@
 | size                    | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                                         | 设置组件尺寸                           |            |
 | toggleAs                | ElementType `('a')`                                                                           | 为组件自定义元素类型                   |            |
 | treeHeight              | number `(320)`                                                                                | 设置树的高度                           |            |
-| value                   | string                                                                                        | 设置选中节点的值                       |            |
+| value                   | string \| number \| null                                                                      | 设置选中节点的值                       |            |
 | valueKey                | string `('value')`                                                                            | 设置树节点值在 `data` 中的 `key`       |            |
 | virtualized             | boolean                                                                                       | 是否开启虚拟列表                       |            |
 

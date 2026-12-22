@@ -36,7 +36,7 @@ WAI-ARIA: https://www.w3.org/TR/wai-aria-practices/#radiobutton
 | defaultChecked | boolean                                  | Specifies the initial state: whether or not the radio is selected              |
 | disabled       | boolean                                  | The disable of component                                                       |
 | name           | string                                   | Name to use for form                                                           |
-| onChange       | (value: string \| number, event) => void | Callback function that has been checked for changes in state                   |
+| onChange       | (value?: string \| number, event?) => void | Callback function that has been checked for changes in state                   |
 | value          | string \| number                         | Corresponding to the value of RadioTileGroup, determine whether it is selected |
 
 ### `<RadioTileGroup>`

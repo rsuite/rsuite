@@ -45,11 +45,11 @@ The DateInput component lets users select a date with the keyboard.
 
 | Property     | Type`(default)`                 | Description                                               |
 | ------------ | ------------------------------- | --------------------------------------------------------- |
-| defaultValue | Date                            | The default value (uncontrolled)                          |
+| defaultValue | Date \| null                    | The default value (uncontrolled)                          |
 | disabled     | boolean                         | Whether disabled the component                            |
 | format       | string `('yyyy-MM-dd')`         | Format of the date when rendered in the input             |
-| onChange     | (date: Date, event) => void     | Callback fired when value changed                         |
+| onChange     | (date: Date \| null, event) => void | Callback fired when value changed                         |
 | plaintext    | boolean                         | Whether plaintext the component                           |
 | readOnly     | boolean                         | Whether read only the component                           |
-| size         | 'lg'〡'md'〡'sm'〡'xs' `('md')` | Date input can have different sizes                       |
-| value        | Date                            | The selected value. Used when the component is controlled |
+| size         | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')` | Date input can have different sizes                       |
+| value        | Date \| null                    | The selected value. Used when the component is controlled |

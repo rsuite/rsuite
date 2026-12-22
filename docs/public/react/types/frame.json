@@ -158,7 +158,7 @@
         "description": "Additional style"
       },
       "width": {
-        "type": "number",
+        "type": "string | number",
         "isRequired": false,
         "description": "Width of the sidebar"
       }

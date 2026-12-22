@@ -94,17 +94,17 @@
 | columnWidth        | number                                                                           | 设置选项列表的宽度                                 |
 | container          | HTMLElement \| (() => HTMLElement)                                               | 设置渲染的容器                                     |
 | data \*            | [Option][item][]                                                                 | 组件数据                                           |
-| defaultValue       | string                                                                           | 默认值（非受控）                                   |
+| defaultValue       | string \| number \| null                                                         | 初始选中值（非受控） |
 | form               | string                                                                           | 接收选中值的原生表单 ID                                  |
 | name               | string                                                                           | 原生表单提交时使用的字段名                                  |
 | disabled           | boolean                                                                          | 禁用组件                                           |
-| disabledItemValues | string[]                                                                         | 禁用选项                                           |
+| disabledItemValues | string[] \| number[]                                                             | 禁用选项的值 |
 | getChildren        | (item: [Option][item]) => Promise&lt;[Option][item][]&gt;                        | 异步加载树节点的子级                               |
 | height             | number `(320)`                                                                   | 设置 Dropdown 的高度                               |
 | labelKey           | string `('label')`                                                               | 设置选项显示内容在 `data` 中的 `key`               |
 | loading            | boolean `(false)`                                                                | 是否显示一个加载中状态指示器                       |
 | locale             | [PickerLocaleType](/zh/guide/i18n/#pickers)                                      | 定义本地化设置，使组件文本根据用户地区显示相应语言 |
-| onChange           | (value:string, event) => void                                                    | `value` 发生改变时的回调函数                       |
+| onChange           | (value: string \| number \| null, event) => void                                 | 清空选择时传入 `null`。 |
 | onClean            | (event) => void                                                                  | 清除值后的回调函数                                 |
 | onClose            | () => void                                                                       | 关闭回调函数                                       |
 | onEnter            | () => void                                                                       | 显示前动画过渡的回调函数                           |
@@ -127,12 +127,12 @@
 | renderExtraFooter  | () => ReactNode                                                                  | 自定义页脚内容                                     |
 | renderSearchItem   | (node: ReactNode, items: [Option][item][]) => ReactNode                          | 自定义渲染搜索结果选项                             |
 | renderTreeNode     | (node: ReactNode, item: [Option][item]) => ReactNode                             | 自定义选项                                         |
-| renderValue        | (value:string, selectedPaths: [Option][item][], selected:ReactNode) => ReactNode | 自定义被选中的选项                                 |
+| renderValue        | (value: string \| number, selectedPaths: [Option][item][], selected: ReactNode) => ReactNode | 自定义被选中的选项 |
 | responsive         | boolean \| string `(true)`                                                       | 在小屏幕、指定断点或媒体查询匹配时使用抽屉             |
 | searchable         | boolean `(true)`                                                                 | 可以搜索                                           |
 | size               | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                            | 设置组件尺寸                                       |
 | toggleAs           | ElementType `('a')`                                                              | 为组件自定义元素类型                               |
-| value              | string                                                                           | 当前值（受控）                                     |
+| value              | string \| number \| null                                                         | 当前选中值（受控）。数字值可直接使用，允许清空时请在泛型参数中包含 `null`。 |
 | valueKey           | string `('value')`                                                               | 设置选项值在 `data` 中的 `key`                     |
 
 <!--{include:(_common/types/item-data-type.md)}-->

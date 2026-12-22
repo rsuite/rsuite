@@ -159,7 +159,7 @@ Has keyboard interaction for the DateInput component by default.
 | cleanable             | boolean `(true)`                                       | Whether the selected value can be cleared                                                                        |             |
 | container             | HTMLElement \| (() => HTMLElement)                     | Sets the rendering container                                                                                     |             |
 | defaultOpen           | boolean                                                | Default value of open property                                                                                   |             |
-| defaultValue          | Date                                                   | The default value (uncontrolled)                                                                                 |             |
+| defaultValue          | Date \| null                                           | The default value (uncontrolled)                                                                                 |             |
 | disabled              | boolean                                                | Whether disabled the component                                                                                   |             |
 | editable              | boolean `(true)`                                       | Rendered as an input, the date can be entered via the keyboard                                                   |             |
 | format                | string `('dd/MM/yyyy')`                                | Format of the date when rendered in the input                                                                    |             |
@@ -173,7 +173,7 @@ Has keyboard interaction for the DateInput component by default.
 | loading               | boolean `(false)`                                      | Whether to display a loading state indicator                                                                     |             |
 | locale                | [DateTimeFormats](/guide/i18n/#date-time-formats)      | Define localization settings to show component text in the user's regional language                              |             |
 | monthDropdownProps    | [MonthDropdownProps][month-dropdown-props]             | Props for the month dropdown                                                                                     |             |
-| onChange              | (date: Date) => void                                   | Callback fired when value changed                                                                                |             |
+| onChange              | (date: Date \| null, event) => void                    | Callback fired when value changed                                                                                |             |
 | onChangeCalendarDate  | (date: Date, event) => void                            | Callback function that changes the calendar date.                                                                |             |
 | onClean               | (event) => void                                        | Callback fired when value clean                                                                                  |             |
 | onClose               | () => void                                             | Callback fired when close component                                                                              |             |
@@ -208,7 +208,7 @@ Has keyboard interaction for the DateInput component by default.
 | showMeridiem          | boolean                                                | Display hours in 12 format                                                                                       |             |
 | showWeekNumbers       | boolean                                                | Whether to show week numbers                                                                                     |             |
 | size                  | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                  | A picker can have different sizes                                                                                |             |
-| value                 | Date                                                   | The current value (controlled)                                                                                   |             |
+| value                 | Date \| null                                           | The current value (controlled)                                                                                   |             |
 | weekStart             | 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 `(0)`                  | The index of the first day of the week (0 - Sunday). If `isoWeek` is `true`, the value of `weekStart` is ignored | ![][5.62.0] |
 
 <!--{include:(_common/types/placement.md)}-->

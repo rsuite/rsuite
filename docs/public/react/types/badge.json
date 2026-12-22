@@ -39,7 +39,7 @@
         "defaultValue": "99"
       },
       "offset": {
-        "type": "[number,number] | [string, string]",
+        "type": "[string | number, string | number]",
         "isRequired": false,
         "description": "Define the horizontal and vertical offset of the badge relative to its wrapped element"
       },

@@ -82,7 +82,7 @@ Tab moves between time columns. Use Up and Down to change the time, Home and End
 | cleanable           | boolean `(true)`                                                | Whether the selected value can be cleared                                           |
 | container           | HTMLElement \| (() => HTMLElement)                              | Sets the rendering container                                                        |
 | defaultOpen         | boolean                                                         | Default value of open property                                                      |
-| defaultValue        | Date                                                            | The default value (uncontrolled)                                                    |
+| defaultValue        | Date \| null                                                    | The default value (uncontrolled)                                                    |
 | disabled            | boolean                                                         | Whether disabled the component                                                      |
 | editable            | boolean `(true)`                                                | Rendered as an input, the date can be entered via the keyboard                      |
 | format              | string `('HH:mm')`                                              | Format of the date when rendered in the input                                       |
@@ -92,7 +92,7 @@ Tab moves between time columns. Use Up and Down to change the time, Home and End
 | label               | ReactNode                                                       | A label displayed at the beginning of toggle button                                 |
 | loading             | boolean `(false)`                                               | Whether to display a loading state indicator                                        |
 | locale              | [DateTimeFormats](/guide/i18n/#date-time-formats)               | Define localization settings to show component text in the user's regional language |
-| onChange            | (date: Date) => void                                            | Callback fired when value changed                                                   |
+| onChange            | (date: Date \| null, event) => void                             | Callback fired when value changed                                                   |
 | onClean             | (event) => void                                                 | Callback fired when value clean                                                     |
 | onClose             | () => void                                                      | Callback fired when close component                                                 |
 | onEnter             | () => void                                                      | Callback fired before the overlay transitions in                                    |
@@ -118,7 +118,7 @@ Tab moves between time columns. Use Up and Down to change the time, Home and End
 | shouldDisableSecond | (second:number, date:Date) => boolean                           | Disabled seconds                                                                    |
 | showMeridiem        | boolean                                                         | Meridiem — 12h format                                                               |
 | size                | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                           | A picker can have different sizes                                                   |
-| value               | Date                                                            | The current value (controlled)                                                      |
+| value               | Date \| null                                                    | The current value (controlled)                                                      |
 
 <!--{include:(_common/types/placement.md)}-->
 <!--{include:(_common/types/range.md)}-->

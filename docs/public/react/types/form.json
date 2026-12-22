@@ -48,7 +48,7 @@
       "model": {
         "type": "Schema",
         "isRequired": false,
-        "description": "Instance of SchemaModel"
+        "description": "A Schema.Model instance. Field results from `model.check(values)` are optional. Use `result.name?.hasError` and `result.name?.errorMessage`."
       },
       "nestedField": {
         "type": "boolean",
@@ -77,9 +77,9 @@
         "description": "Callback triggered on form reset"
       },
       "onSubmit": {
-        "type": "(formValue: object, event: FormEvent) => void",
+        "type": "(formValue: Record<string, any> | null, event?: FormEvent) => void",
         "isRequired": false,
-        "description": "Callback triggered on form submission, only occurs when form data is validated"
+        "description": "Called after validation succeeds. Check for null. Infer the argument inline or type a named handler as `FormProps['onSubmit']`. Default values do not narrow its parameter type."
       },
       "plaintext": {
         "type": "boolean",

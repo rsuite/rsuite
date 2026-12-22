@@ -87,7 +87,7 @@ Only one panel can be expanded.
 | classPrefix     | string `('panel')` | The prefix of the component CSS class     |             |
 | collapsible     | boolean            | Whether it is a collapsible panel         |             |
 | defaultExpanded | boolean            | Expand by default                         |             |
-| eventKey        | string             | The event key corresponding to the panel. |             |
+| eventKey        | string \| number   | The event key corresponding to the panel. |             |
 | expanded        | boolean            | Expand the Panel                          |             |
 | header          | ReactNode          | The head displays information.            |             |
 | id              | string             | HTML ID attribute                         |             |
@@ -99,7 +99,7 @@ Only one panel can be expanded.
 | Property         | Type `(Default)`                  | Description                                                  |
 | ---------------- | --------------------------------- | ------------------------------------------------------------ |
 | accordion        | boolean                           | Whether it is a collapsible panel                            |
-| activeKey        | string                            | Expand the Panel, corresponding to the 'Panel' of 'eventkey' |
+| activeKey        | string \| number                  | Expand the Panel, corresponding to the 'Panel' of 'eventkey' |
 | classPrefix      | string                            | The prefix of the component CSS class                        |
-| defaultActiveKey | string                            | The default expansion panel                                  |
+| defaultActiveKey | string \| number                  | The default expansion panel                                  |
 | onSelect         | (eventKey: string, event) => void | Toggles the callback function for the expand panel           |

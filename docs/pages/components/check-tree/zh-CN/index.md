@@ -89,14 +89,14 @@
 | data \*                 | [TreeNode][node][]                                                                             | 渲染树的数据                           |             |
 | defaultExpandAll        | boolean                                                                                        | 默认展开所有节点                       |             |
 | defaultExpandItemValues | string[]                                                                                       | 设置默认展开节点的值                   |             |
-| defaultValue            | string[]                                                                                       | 默认选中的值                           |             |
-| disabledItemValues      | string[]                                                                                       | 禁用节点列表                           |             |
+| defaultValue            | (string \| number)[]                                                                           | 默认选中的值                           |             |
+| disabledItemValues      | (string \| number)[]                                                                           | 禁用节点列表                           |             |
 | expandItemValues        | string[]                                                                                       | 设置展开节点的值（受控）               |             |
 | getChildren             | (item: [TreeNode][node]) => Promise&lt;[TreeNode][node]&gt;                                    | 异步加载节点数据                       |             |
 | height                  | number `(360px)`                                                                               | 设置树的高度                           |             |
 | labelKey                | string `('label')`                                                                             | 设置树节点显示内容在 `data` 中的 `key` |             |
 | listProps               | [ListProps][listprops]                                                                         | 虚拟化长列表的相关属性                 |             |
-| onChange                | (values: string[]) => void                                                                     | 值改变的回调                           |             |
+| onChange                | (values: (string \| number)[], event) => void                                                  | 值改变的回调                           |             |
 | onExpand                | (expandItemValues: string[], item: [TreeNode][node], concat:(data, children) => Array) => void | 树节点展开子节点时的回调               |             |
 | onSearch                | (keyword: string) => void                                                                      | 搜索回调函数                           |             |
 | onSelect                | (item: [TreeNode][node],value: string, event) => void                                          | 选择树节点后的回调函数                 |             |
@@ -105,8 +105,8 @@
 | scrollShadow            | boolean                                                                                        | 滚动时候显示内容区域的阴影             | ![][5.62.0] |
 | searchable              | boolean                                                                                        | 是否显示搜索框                         | ![][5.61.0] |
 | searchKeyword           | string                                                                                         | 为搜索框设置搜索关键词                 |             |
-| uncheckableItemValues   | string[]                                                                                       | 设置不显示复选框的树节点值             |             |
-| value                   | string[]                                                                                       | 当前选中的值                           |             |
+| uncheckableItemValues   | (string \| number)[]                                                                           | 设置不显示复选框的树节点值             |             |
+| value                   | (string \| number)[]                                                                           | 当前选中的值                           |             |
 | valueKey                | string `('value')`                                                                             | 设置树节点值在 `data` 中的 `key`       |             |
 | virtualized             | boolean                                                                                        | 是否开启虚拟列表                       |             |
 

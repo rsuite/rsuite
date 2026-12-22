@@ -95,4 +95,4 @@ Card is a container component for displaying data, which can contain multiple ch
 | classPrefix | string `('card-group')` | The prefix of the component class name |
 | children    | ReactNode               | The children of the component          |
 | columns     | number                  | The number of columns of the group     |
-| spacing     | number `(16)`           | The spacing between the stats          |
+| spacing     | string \| number `(16)` | The spacing between the stats          |

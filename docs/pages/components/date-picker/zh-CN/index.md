@@ -157,7 +157,7 @@ DatePicker 是一个高度可定制的组件，用户可以输入或选择不同
 | cleanable             | boolean `(true)`                                       | 可以清除                                                              |             |
 | container             | HTMLElement \| (() => HTMLElement)                     | 设置渲染的容器                                                        |             |
 | defaultOpen           | boolean                                                | 默认打开                                                              |             |
-| defaultValue          | Date                                                   | 默认值（非受控）                                                      |             |
+| defaultValue          | Date \| null                                           | 默认值（非受控）                                                      |             |
 | disabled              | boolean                                                | 禁用组件                                                              |             |
 | editable              | boolean `(true)`                                       | 渲染为 Input 输入框，可以通过键盘输入日期                             |             |
 | format                | string `('dd/MM/yyyy')`                                | 日期显示格式化                                                        |             |
@@ -171,7 +171,7 @@ DatePicker 是一个高度可定制的组件，用户可以输入或选择不同
 | loading               | boolean `(false)`                                      | 是否显示一个加载中状态指示器                                          |             |
 | locale                | [DateTimeFormats](/zh/guide/i18n/#date-time-formats)   | 定义本地化设置，使组件文本根据用户地区显示相应语言                    |             |
 | monthDropdownProps    | [MonthDropdownProps][month-dropdown-props]             | 月份下拉框属性                                                        |             |
-| onChange              | (date: Date) => void                                   | 值改变后的回调函数                                                    |             |
+| onChange              | (date: Date \| null, event) => void                    | 值改变后的回调函数                                                    |             |
 | onChangeCalendarDate  | (date: Date, event) => void                            | 日历日期改变后的回调函数                                              |             |
 | onClean               | (event) => void                                        | 清除值后的回调函数                                                    |             |
 | onClose               | () => void                                             | 关闭回调函数                                                          |             |
@@ -208,7 +208,7 @@ DatePicker 是一个高度可定制的组件，用户可以输入或选择不同
 | showMeridiem          | boolean                                                | 显示 12 小时制的时间格式                                              |             |
 | showWeekNumbers       | boolean                                                | 显示周数量                                                            |             |
 | size                  | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                  | 组件设置尺寸                                                          |             |
-| value                 | Date                                                   | 值`受控                                                               |             |
+| value                 | Date \| null                                           | 值`受控                                                               |             |
 | weekStart             | 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 `(0)`                  | 一周的第一天索引 (0 - 星期日)。如果设置了 `isoWeek`，则忽略此属性。   | ![][5.62.0] |
 
 <!--{include:(_common/types/placement.md)}-->

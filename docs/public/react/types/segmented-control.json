@@ -12,7 +12,7 @@
         "description": "Data of segmented items"
       },
       "defaultValue": {
-        "type": "string | number",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "Default value"
       },
@@ -37,7 +37,7 @@
         "description": "Name to use for form"
       },
       "onChange": {
-        "type": "(value: string | number, event) => void",
+        "type": "(value: string | number | null, event) => void",
         "isRequired": false,
         "description": "Callback fired when the value changes"
       },
@@ -48,7 +48,7 @@
         "defaultValue": "md"
       },
       "value": {
-        "type": "string | number",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "Value (controlled)"
       }

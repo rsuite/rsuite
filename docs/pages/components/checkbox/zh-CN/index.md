@@ -77,7 +77,7 @@
 | indeterminate  | boolean                                                    | 作为一个全选框时，子项部分被选择后的样式设置 |             |
 | inputRef       | Ref                                                        | HTML input 元素                              |             |
 | name           | string                                                     | 用于表单对应的名称                           |             |
-| onChange       | (value: string \| number, checked: boolean, event) => void | checked 状态发生改变的回调函数               |             |
+| onChange       | (value: string \| number \| undefined, checked: boolean, event) => void | checked 状态发生改变的回调函数               |             |
 | title          | string                                                     | HTML title                                   |             |
 | value          | string \| number                                           | 值，对应 CheckboxGroup 的值，判断是否选中    |             |
 
@@ -85,11 +85,11 @@
 
 | 属性名称     | 类型 `(默认值)`                             | 描述               |
 | ------------ | ------------------------------------------- | ------------------ |
-| defaultValue | string[] \| number[]                        | 默认值（非受控）   |
+| defaultValue | (string \| number)[]                        | 默认值（非受控）   |
 | inline       | boolean                                     | 内联布局           |
 | name         | string                                      | 用于表单对应的名称 |
-| onChange     | (value:string[] \| number[], event) => void | 值改变后的回调函数 |
-| value        | string[] \| number[]                        | 当前值(受控)       |
+| onChange     | (value: (string \| number)[], event) => void | 值改变后的回调函数 |
+| value        | (string \| number)[]                        | 当前值(受控)       |
 
 
 ### 类型定义

@@ -1,0 +1,25 @@
+{
+  "useMediaQuery": {
+    "description": "Return one boolean per query in input order, even for a single query. Pass false as the second argument to disable subscriptions.",
+    "signature": "useMediaQuery(query: Query | Query[], enabled?: boolean): boolean[]",
+    "parameters": [
+      {
+        "name": "query",
+        "isRequired": true,
+        "type": "string | string[]"
+      },
+      {
+        "name": "enabled",
+        "isRequired": false,
+        "type": "boolean"
+      }
+    ],
+    "returns": {
+      "type": "boolean[]"
+    },
+    "definitions": {
+      "Query": "type Query = string;"
+    },
+    "example": "import { useMediaQuery } from 'rsuite';\n\nexport function useReducedMotion() {\n  const [reduced] = useMediaQuery('(prefers-reduced-motion: reduce)');\n  return reduced;\n}"
+  }
+}

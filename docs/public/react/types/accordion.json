@@ -2,7 +2,7 @@
   "Accordion": {
     "props": {
       "activeKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The active item's event key."
       },
@@ -17,7 +17,7 @@
         "description": "The prefix of the component CSS class."
       },
       "defaultActiveKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The default active item's event key."
       },
@@ -57,7 +57,7 @@
         "description": "Disable the panel."
       },
       "eventKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The event key corresponding to the panel."
       },

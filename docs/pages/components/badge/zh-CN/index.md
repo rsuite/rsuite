@@ -63,7 +63,7 @@ Badge 组件通过 `size` 属性支持不同的尺寸。
 | content     | number \| ReactNode                                    | 标记内容                                        |            |
 | invisible   | boolean                                                | 标记是否不可见                                  | ![][6.0.0] |
 | maxCount    | number`(99)`                                           | 最大计数（仅当 `content` 为 number 类型时有效） |            |
-| offset      | [number,number] \| [string, string]                    | 定义标记相对于其被包裹元素的水平和垂直偏移      | ![][6.0.0] |
+| offset      | [string \| number, string \| number]                   | 定义标记相对于其被包裹元素的水平和垂直偏移      | ![][6.0.0] |
 | outline     | boolean`(true)`                                        | 是否为轮廓模式                                  | ![][6.0.0] |
 | placement   | [PlacementCorners](#code-ts-placement-corners-code)    | 设置标记在被包裹元素的位置                      | ![][6.0.0] |
 | shape       | 'rectangle' \| 'circle'                                | 被包裹元素的形状                                | ![][6.0.0] |

@@ -42,7 +42,7 @@
         "description": "Expand all nodes By default"
       },
       "defaultExpandedRowKeys": {
-        "type": "string[]",
+        "type": "readonly string[]",
         "isRequired": false,
         "description": "Specify the default expanded row by `rowkey`"
       },
@@ -52,7 +52,7 @@
         "description": "Sort type"
       },
       "expandedRowKeys": {
-        "type": "string[]",
+        "type": "readonly string[]",
         "isRequired": false,
         "description": "Specify the default expanded row by `rowkey` (Controlled)"
       },
@@ -173,7 +173,7 @@
         "defaultValue": "46"
       },
       "rowKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "Each row corresponds to the unique `key` in `data`",
         "defaultValue": "key"

@@ -85,15 +85,15 @@
 | classPrefix      | string `('number-input')`                                    | 组件 CSS 类的前缀                        |
 | controls         | boolean \| ((trigger: 'up' \| 'down') => ReactNode) `(true)` | 显示或隐藏控制按钮，或通过函数自定义图标 |
 | decimalSeparator | string                                                       | 小数点分隔符                             |
-| defaultValue     | number                                                       | 默认值（非受控）                         |
+| defaultValue     | string \| number \| null                                     | 默认值（非受控）                         |
 | disabled         | boolean                                                      | 禁用                                     |
-| formatter        | (value: number) => string                                    | 格式化输入框的值                         |
+| formatter        | (value: string \| number) => string                          | 格式化输入框的值                         |
 | max              | number                                                       | 最大值                                   |
 | min              | number                                                       | 最小值                                   |
-| onChange         | (value: number, event) => void                               | `value` 发生改变时的回调函数             |
+| onChange         | (value: string \| number \| null, event) => void             | `value` 发生改变时的回调函数             |
 | prefix           | ReactNode                                                    | 前缀                                     |
 | scrollable       | boolean `(true)`                                             | 是否可以通过鼠标滚动更新值               |
 | size             | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                        | 设置输入框尺寸                           |
 | step             | number `(1)`                                                 | 每次改变步数，可以为小数                 |
 | suffix           | ReactNode                                                    | 后缀                                     |
-| value            | number                                                       | 当前值（受控）                           |
+| value            | string \| number \| null                                     | 当前值（受控）                           |

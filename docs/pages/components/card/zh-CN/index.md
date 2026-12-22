@@ -95,4 +95,4 @@ Card 是一个数据展示的容器组件，可以包含多个子组件，如图
 | children    | ReactNode               | 组件的子元素     |
 | classPrefix | string `('card-group')` | 组件类名的前缀   |
 | columns     | number                  | 卡片组的列数     |
-| spacing     | number `(16)`           | 卡片组的间距     |
+| spacing     | string \| number `(16)` | 卡片组的间距     |

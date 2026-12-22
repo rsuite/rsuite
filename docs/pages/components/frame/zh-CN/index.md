@@ -82,4 +82,4 @@
 | className   | string                  | 自定义 CSS 类名      |
 | collapsible | boolean                 | 是否可折叠           |
 | style       | CSSProperties           | 自定义样式           |
-| width       | number                  | 侧边栏宽度           |
+| width       | string \| number        | 侧边栏宽度           |

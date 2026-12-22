@@ -1,0 +1,32 @@
+{
+  "useToaster": {
+    "description": "Use inside CustomProvider. Await push to obtain the toast key if a toast was added. Use remove with that key or clear all toasts.",
+    "signature": "useToaster(): { push: (message: React.ReactNode, options?: ToastContainerProps) => string | Promise<string | undefined> | undefined; remove: (key: string) => void; clear: () => void; }",
+    "parameters": [],
+    "returns": {
+      "type": "{ push: (message: React.ReactNode, options?: ToastContainerProps) => string | Promise<string | undefined> | undefined; remove: (key: string) => void; clear: () => void; }",
+      "properties": {
+        "push": {
+          "type": "(message: React.ReactNode, options?: ToastContainerProps) => string | Promise<string | undefined> | undefined",
+          "isRequired": true,
+          "description": "Push a toast message."
+        },
+        "remove": {
+          "type": "(key: string) => void",
+          "isRequired": true,
+          "description": "Remove a toast message."
+        },
+        "clear": {
+          "type": "() => void",
+          "isRequired": true,
+          "description": "Clear all toast messages."
+        }
+      }
+    },
+    "definitions": {
+      "ToastContainerProps": "interface ToastContainerProps extends WithAsProps {\n  /**\n   * The placement of the message box。\n   *\n   * @default 'topCenter'\n   */\n  placement?: PlacementType;\n\n  /**\n   * Set the message to appear in the specified container\n   */\n  container?: HTMLElement | (() => HTMLElement) | null;\n\n  /**\n   * The number of milliseconds to wait before automatically closing a message.\n   */\n  duration?: number;\n\n  /**\n   * Reset the hide timer if the mouse moves over the message.\n   */\n  mouseReset?: boolean;\n}",
+      "PlacementType": "type PlacementType =\n  | 'topCenter'\n  | 'bottomCenter'\n  | 'topStart'\n  | 'topEnd'\n  | 'bottomStart'\n  | 'bottomEnd';"
+    },
+    "example": "import { useToaster, Message } from 'rsuite';\n\nexport function useSavedNotice() {\n  const toaster = useToaster();\n  return () => toaster.push(<Message type=\"success\">Saved</Message>, { duration: 3000 });\n}"
+  }
+}

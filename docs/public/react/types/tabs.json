@@ -2,7 +2,7 @@
   "Tabs": {
     "props": {
       "activeKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The `eventKey` of the active tab."
       },
@@ -24,7 +24,7 @@
         "defaultValue": "tabs"
       },
       "defaultActiveKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The `eventKey` of the active tab by default."
       },

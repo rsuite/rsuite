@@ -63,7 +63,7 @@ If the Badge position is not reasonable, you can use the `offset` property to ma
 | content     | number \| ReactNode                                    | The content of the badge                                                               |            |
 | invisible   | boolean                                                | Whether the badge is invisible                                                         | ![][6.0.0] |
 | maxCount    | number`(99)`                                           | Max count number（Only valid if `content` is type number）                             |            |
-| offset      | [number,number] \| [string, string]                    | Define the horizontal and vertical offset of the badge relative to its wrapped element | ![][6.0.0] |
+| offset      | [string \| number, string \| number]                   | Define the horizontal and vertical offset of the badge relative to its wrapped element | ![][6.0.0] |
 | outline     | boolean`(true)`                                        | Whether to use outline mode                                                            | ![][6.0.0] |
 | placement   | [PlacementCorners](#code-ts-placement-corners-code)    | Set the position of the badge in the wrapped element                                   | ![][6.0.0] |
 | shape       | 'rectangle' \| 'circle'                                | The shape of the wrapped element                                                       | ![][6.0.0] |

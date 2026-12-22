@@ -48,12 +48,12 @@
         "description": "Name to use for form"
       },
       "onChange": {
-        "type": "(value: string, checked: boolean, event) => void",
+        "type": "(value: string | number | undefined, checked: boolean, event) => void",
         "isRequired": false,
         "description": "Callback function that has been checked for changes in state"
       },
       "value": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "Value, corresponding to the value of the Radiogroup, to determine whether the"
       }
@@ -62,7 +62,7 @@
   "RadioGroup": {
     "props": {
       "defaultValue": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The default value (uncontrolled)"
       },
@@ -77,12 +77,12 @@
         "description": "Name to use for form"
       },
       "onChange": {
-        "type": "(value:string, event) => void",
+        "type": "(value: string | number, event) => void",
         "isRequired": false,
         "description": "Callback function with value changed"
       },
       "value": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The current value (controlled)"
       }

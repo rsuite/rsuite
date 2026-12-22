@@ -2,10 +2,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const { createHookDocuments } = require('./hook-types');
 
 /**
- * Generate component type files
- * Read component.config.json and generate index.json and props JSON files for each component
+ * Generate the type index, component props and public hook signatures.
  */
 
 function readTypeDefinition(typeName) {
@@ -110,6 +110,7 @@ function parsePropsTable(content, componentName) {
     return null;
   }
   
+  const hasVersionColumn = /\|\s*Version\s*\|/i.test(lines[tableStartIndex]);
   let dataStartIndex = tableStartIndex + 2;
   
   for (let i = dataStartIndex; i < lines.length; i++) {
@@ -128,14 +129,11 @@ function parsePropsTable(content, componentName) {
       const propName = content.slice(0, firstPipeIndex).trim();
       let remaining = content.slice(firstPipeIndex + 1);
       
-      const parts = remaining.split('|').map(part => part.trim());
+      const parts = remaining.split(/(?<!\\)\|/).map(part => part.trim());
       
       if (parts.length >= 2) {
-        const lastPart = parts[parts.length - 1];
-        const isVersionColumn = lastPart === '' || lastPart.includes('![]') || lastPart.includes('version');
-        
         let typeAndDefault, description;
-        if (isVersionColumn && parts.length >= 3) {
+        if (hasVersionColumn && parts.length >= 3) {
           description = parts[parts.length - 2];
           typeAndDefault = parts.slice(0, -2).join('|').trim();
         } else {
@@ -167,7 +165,7 @@ function parsePropsTable(content, componentName) {
   return Object.keys(props).length > 0 ? props : null;
 }
 
-function generateComponentProps(componentId, outputDir) {
+function generateComponentProps(componentId, outputDir, componentNames) {
   const docPath = path.join(__dirname, `../pages/components/${componentId}/en-US/index.md`);
   const propsPath = path.join(__dirname, `../pages/components/${componentId}/en-US/props.md`);
   const outputPath = path.join(outputDir, `${componentId}.json`);
@@ -208,6 +206,10 @@ function generateComponentProps(componentId, outputDir) {
       return false;
     }
     
+    for (const name of Object.keys(result)) {
+      if (Object.hasOwn(componentNames, name)) throw new Error('Duplicate component ' + name);
+      componentNames[name] = componentId;
+    }
     fs.writeFileSync(outputPath, JSON.stringify(result, null, 2), 'utf8');
     
     console.log(`✅ Generated: ${componentId}.json (${Object.keys(result).length} components)`);
@@ -239,14 +241,18 @@ try {
         if (item.components && Array.isArray(item.components)) {
           components.push(item.id);
         }
-        if (item.hooks && Array.isArray(item.hooks)) {
-          hooks.push(item.id);
+        if (Array.isArray(item.hooks)) {
+          if (item.hooks.length !== 1 || item.components) {
+            throw new Error('Expected a dedicated page for hook ' + item.id);
+          }
+          hooks.push({ id: item.id, name: item.hooks[0] });
         }
       }
     });
   }
   
   extractItems(configData);
+  const hookDocuments = createHookDocuments(hooks);
   
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
@@ -255,23 +261,23 @@ try {
   
   const outputData = {
     components: components.sort(),
-    hooks: hooks.sort()
+    hooks: hooks.map(hook => hook.id).sort(),
+    componentNames: {}
   };
-  
-  fs.writeFileSync(outputPath, JSON.stringify(outputData, null, 2), 'utf8');
-  
-  console.log('✅ Generated component index file:', outputPath);
   console.log(`📊 Found ${components.length} components:`);
   console.log(components.join(', '));
   console.log(`🪝 Found ${hooks.length} hooks:`);
-  console.log(hooks.join(', '));
+  console.log(outputData.hooks.join(', '));
+  for (const id of outputData.hooks) {
+    fs.writeFileSync(path.join(outputDir, id + '.json'), JSON.stringify(hookDocuments[id], null, 2) + '\n');
+  }
   
   console.log('\n🔄 Generating component props files...');
   let successCount = 0;
   let failCount = 0;
   
   for (const componentId of components) {
-    const success = generateComponentProps(componentId, outputDir);
+    const success = generateComponentProps(componentId, outputDir, outputData.componentNames);
     if (success) {
       successCount++;
     } else {
@@ -284,8 +290,10 @@ try {
   console.log(`❌ Failed: ${failCount}`);
   
   if (failCount > 0) {
-    console.log(`⚠️  ${failCount} component props files failed to generate. Please check the corresponding documentation files.`);
+    throw new Error(failCount + ' component props files failed to generate');
   }
+  fs.writeFileSync(outputPath, JSON.stringify(outputData, null, 2), 'utf8');
+  console.log('✅ Generated component index file:', outputPath);
   
 } catch (error) {
   console.error('❌ Generation failed:', error.message);

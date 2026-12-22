@@ -1,0 +1,91 @@
+{
+  "useLocaleSearch": {
+    "description": "Filter local items with locale-aware text matching. The default match is contains. Supply dependencies for values captured by getText.",
+    "signature": "useLocaleSearch<T>(options: UseLocaleSearchOptions<T>): UseLocaleSearchReturn<T>",
+    "parameters": [
+      {
+        "name": "options",
+        "isRequired": true,
+        "type": "UseLocaleSearchOptions<T>",
+        "properties": {
+          "items": {
+            "type": "readonly T[]",
+            "isRequired": true,
+            "description": ""
+          },
+          "query": {
+            "type": "string",
+            "isRequired": true,
+            "description": ""
+          },
+          "getText": {
+            "type": "(item: T) => string",
+            "isRequired": true,
+            "description": "Extract searchable text. Inline functions use the latest committed callback."
+          },
+          "match": {
+            "type": "LocaleSearchMatch",
+            "isRequired": false,
+            "description": ""
+          },
+          "locale": {
+            "type": "string | readonly string[]",
+            "isRequired": false,
+            "description": "Override CustomProvider's locale."
+          },
+          "collatorOptions": {
+            "type": "Intl.CollatorOptions",
+            "isRequired": false,
+            "description": "Compared by option values, so inline objects do not restart every render."
+          },
+          "dependencies": {
+            "type": "DependencyList",
+            "isRequired": false,
+            "description": "Values captured by getText that must restart an unchanged query."
+          },
+          "enabled": {
+            "type": "boolean",
+            "isRequired": false,
+            "description": ""
+          }
+        }
+      }
+    ],
+    "returns": {
+      "type": "UseLocaleSearchReturn<T>",
+      "properties": {
+        "items": {
+          "type": "T[]",
+          "isRequired": true,
+          "description": "Current results. Empty while pending, disabled or failed. Treat this array as immutable."
+        },
+        "reload": {
+          "type": "() => void",
+          "isRequired": true,
+          "description": "Run the current query again using the latest search function."
+        },
+        "status": {
+          "type": "\"idle\" | \"pending\" | \"success\" | \"error\"",
+          "isRequired": true,
+          "description": ""
+        },
+        "loading": {
+          "type": "boolean",
+          "isRequired": true,
+          "description": ""
+        },
+        "error": {
+          "type": "Error | null",
+          "isRequired": true,
+          "description": ""
+        }
+      }
+    },
+    "definitions": {
+      "LocaleSearchMatch": "type LocaleSearchMatch = 'contains' | 'startsWith' | 'endsWith';",
+      "UseLocaleSearchReturn": "type UseLocaleSearchReturn<T> = UseAsyncSearchReturn<T>;",
+      "UseAsyncSearchReturn": "type UseAsyncSearchReturn<T> = {\n  /** Current results. Empty while pending, disabled or failed. Treat this array as immutable. */\n  items: T[];\n  /** Run the current query again using the latest search function. */\n  reload: () => void;\n} & (\n  | { status: 'idle'; loading: false; error: null }\n  | { status: 'pending'; loading: true; error: null }\n  | { status: 'success'; loading: false; error: null }\n  | { status: 'error'; loading: false; error: Error }\n);"
+    },
+    "example": "import { useLocaleSearch } from 'rsuite';\n\nexport function useCityNames(items: readonly string[], query: string) {\n  const result = useLocaleSearch({ items, query, getText: city => city, match: 'startsWith' });\n  return result.items;\n}"
+  }
+}

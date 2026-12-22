@@ -82,7 +82,7 @@ TimePicker 是一个允许用户选择时间值的组件。
 | cleanable           | boolean `(true)`                                                | 可以清除                                           |
 | container           | HTMLElement \| (() => HTMLElement)                              | 设置渲染的容器                                     |
 | defaultOpen         | boolean                                                         | 默认打开                                           |
-| defaultValue        | Date                                                            | 默认值（非受控）                                   |
+| defaultValue        | Date \| null                                                    | 默认值（非受控）                                   |
 | disabled            | boolean                                                         | 禁用组件                                           |
 | editable            | boolean `(true)`                                                | 渲染为 Input 输入框，可以通过键盘输入日期          |
 | format              | string `('HH:mm')`                                              | 日期显示格式化                                     |
@@ -92,7 +92,7 @@ TimePicker 是一个允许用户选择时间值的组件。
 | label               | ReactNode                                                       | 在按钮开头显示的标签                               |
 | loading             | boolean `(false)`                                               | 是否显示一个加载中状态指示器                       |
 | locale              | [DateTimeFormats](/zh/guide/i18n/#date-time-formats)            | 定义本地化设置，使组件文本根据用户地区显示相应语言 |
-| onChange            | (date: Date) => void                                            | 值改变后的回调函数                                 |
+| onChange            | (date: Date \| null, event) => void                             | 值改变后的回调函数                                 |
 | onClean             | (event) => void                                                 | 清除值后的回调函数                                 |
 | onClose             | () => void                                                      | 关闭回调函数                                       |
 | onEnter             | () => void                                                      | 显示前动画过渡的回调函数                           |
@@ -118,7 +118,7 @@ TimePicker 是一个允许用户选择时间值的组件。
 | shouldDisableSecond | (second:number, date:Date) => boolean                           | 禁用秒                                             |
 | showMeridiem        | boolean                                                         | 显示 12 小时制的时间格式                           |
 | size                | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                           | 组件设置尺寸                                       |
-| value               | Date                                                            | 当前值（受控）                                     |
+| value               | Date \| null                                                    | 当前值（受控）                                     |
 
 <!--{include:(_common/types/placement.md)}-->
 <!--{include:(_common/types/range.md)}-->

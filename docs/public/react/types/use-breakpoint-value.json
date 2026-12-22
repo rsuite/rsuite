@@ -1,0 +1,37 @@
+{
+  "useBreakpointValue": {
+    "description": "Return the value for the last matching breakpoint, or defaultValue if none match.",
+    "signature": "useBreakpointValue<T = any>(breakpoints: Record<Query, T>, options?: UseBreakpointValueOptions<T>): T | undefined",
+    "parameters": [
+      {
+        "name": "breakpoints",
+        "isRequired": true,
+        "type": "Record<string, T>"
+      },
+      {
+        "name": "options",
+        "isRequired": false,
+        "type": "UseBreakpointValueOptions<T>",
+        "properties": {
+          "defaultValue": {
+            "type": "T",
+            "isRequired": false,
+            "description": "The default value to return if no screen size matches."
+          },
+          "enabled": {
+            "type": "boolean",
+            "isRequired": false,
+            "description": "Whether to enable the media query, defaults to true"
+          }
+        }
+      }
+    ],
+    "returns": {
+      "type": "T | undefined"
+    },
+    "definitions": {
+      "Query": "type Query = string;"
+    },
+    "example": "import { useBreakpointValue } from 'rsuite';\n\nexport function useColumns() {\n  return useBreakpointValue({ sm: 2, lg: 4 }, { defaultValue: 1 });\n}"
+  }
+}

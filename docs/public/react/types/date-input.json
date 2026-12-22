@@ -2,7 +2,7 @@
   "DateInput": {
     "props": {
       "defaultValue": {
-        "type": "Date",
+        "type": "Date | null",
         "isRequired": false,
         "description": "The default value (uncontrolled)"
       },
@@ -18,7 +18,7 @@
         "defaultValue": "yyyy-MM-dd"
       },
       "onChange": {
-        "type": "(date: Date, event) => void",
+        "type": "(date: Date | null, event) => void",
         "isRequired": false,
         "description": "Callback fired when value changed"
       },
@@ -33,13 +33,13 @@
         "description": "Whether read only the component"
       },
       "size": {
-        "type": "'lg'〡'md'〡'sm'〡'xs'",
+        "type": "'lg' | 'md' | 'sm' | 'xs'",
         "isRequired": false,
         "description": "Date input can have different sizes",
         "defaultValue": "md"
       },
       "value": {
-        "type": "Date",
+        "type": "Date | null",
         "isRequired": false,
         "description": "The selected value. Used when the component is controlled"
       }

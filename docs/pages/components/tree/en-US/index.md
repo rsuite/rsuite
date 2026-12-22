@@ -82,15 +82,15 @@
 | data \*                 | [TreeNode][node][]                                                                          | Data to render the tree                                    |             |
 | defaultExpandAll        | boolean                                                                                     | Default expand all nodes                                   |             |
 | defaultExpandItemValues | string[]                                                                                    | Set the value of the default expanded node                 |             |
-| defaultValue            | string                                                                                      | Default selected Value                                     |             |
-| disabledItemValues      | string[]                                                                                    | Disabled tree node values                                  |             |
+| defaultValue            | string \| number \| null                                                                    | Default selected Value                                     |             |
+| disabledItemValues      | number[] \| string[]                                                                        | Disabled tree node values                                  |             |
 | draggable               | boolean                                                                                     | Whether to enable drag and drop                            |             |
 | expandItemValues        | string[]                                                                                    | Set the value of the expanded node (controlled)            |             |
 | getChildren             | (node: [TreeNode][node]) => Promise&lt;[TreeNode][node] &gt;                                | Load node children data asynchronously                     |             |
 | height                  | number `(360px)`                                                                            | The height of the tree                                     |             |
 | labelKey                | string `('label')`                                                                          | Set the tree node display content to the `key` in `data`   |             |
 | listProps               | [ListProps][listprops]                                                                      | Properties of virtualized lists                            |             |
-| onChange                | (value:string) => void                                                                      | Called when the tree value changes                         |             |
+| onChange                | (value: string \| number \| null, event) => void                                            | Called when the tree value changes                         |             |
 | onDragEnd               | (node: [TreeNode][node], event) => void                                                     | Called when drag ends                                      |             |
 | onDragEnter             | (node: [TreeNode][node], event) => void                                                     | Called when drag enters a node                             |             |
 | onDragLeave             | (node: [TreeNode][node], event) => void                                                     | Called when drag leaves a node                             |             |
@@ -106,7 +106,7 @@
 | searchable              | boolean                                                                                     | Whether to show the search box                             | ![][5.61.0] |
 | searchKeyword           | string                                                                                      | Set search keywords for the search box                     |             |
 | showIndentLine          | boolean                                                                                     | Whether to show the indent line                            |             |
-| value                   | string                                                                                      | Set the current selected value                             |             |
+| value                   | string \| number \| null                                                                    | Set the current selected value                             |             |
 | valueKey                | string `('value')`                                                                          | Set the tree node value to the `key` in `data`             |             |
 | virtualized             | boolean                                                                                     | Whether using Virtualized List                             |             |
 

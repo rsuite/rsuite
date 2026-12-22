@@ -111,19 +111,19 @@ Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when 
 | data \*                 | [TreeNode][node][]                                                                             | Data to render the tree                                     |
 | defaultExpandAll        | boolean                                                                                        | Default expand all nodes                                    |
 | defaultExpandItemValues | string[]                                                                                       | Set the value of the default expanded node                  |
-| defaultValue            | string[]                                                                                       | Default selected Value                                      |
+| defaultValue            | (string \| number)[]                                                                           | Default selected Value                                      |
 | form                    | string                                                                                         | ID of the native form that receives the selected value      |
 | name                    | string                                                                                         | Field name used when submitting the native form             |
 | disabled                | boolean                                                                                        | Whether the component is disabled                           |
-| disabledItemValues      | string[]                                                                                       | Disabled tree node values                                   |
+| disabledItemValues      | (string \| number)[]                                                                           | Disabled tree node values                                   |
 | expandItemValues        | string[]                                                                                       | Set the value of the expanded node (controlled)             |
 | getChildren             | (item: [TreeNode][node]) => Promise&lt;[TreeNode][node]&gt;                                    | Load node children data asynchronously                      |
 | labelKey                | string `('label')`                                                                             | Set the tree node display content to the `key` in `data`    |
 | listProps               | [ListProps][listprops]                                                                         | Properties of virtualized lists                             |
 | loading                 | boolean `(false)`                                                                              | Whether the component is in a loading state                 |
 | locale                  | [PickerLocaleType](/guide/i18n/#pickers)                                                       | Localization configuration                                  |
-| onCascadeChange         | (values:string[], event:SyntheticEvent) => void                                                | In the cascade case, the leaf node's value change callbacks |
-| onChange                | (values:string[]) => void                                                                      | Called when the tree value changes                          |
+| onCascadeChange         | (values: (string \| number)[], event: SyntheticEvent) => void                                  | With cascade enabled, receives selected leaf values even when onChange returns a parent value. |
+| onChange                | (values: (string \| number)[], event) => void                                                  | Called when the tree value changes                          |
 | onClean                 | (event) => void                                                                                | Called when the clear button is clicked                     |
 | onClose                 | () => void                                                                                     | Called when the popup is closed                             |
 | onEnter                 | () => void                                                                                     | Called when the popup is about to open                      |
@@ -154,8 +154,8 @@ Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when 
 | size                    | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                                          | The size of the component                                   |
 | toggleAs                | ElementType `('a')`                                                                            | Custom component for the toggle button                      |
 | treeHeight              | number `(320)`                                                                                 | The height of the tree                                      |
-| uncheckableItemValues   | string[]                                                                                       | Set the tree node values that do not display checkboxes     |
-| value                   | string[]                                                                                       | Selected value                                              |
+| uncheckableItemValues   | (string \| number)[]                                                                           | Set the tree node values that do not display checkboxes     |
+| value                   | (string \| number)[]                                                                           | Selected value                                              |
 | valueKey                | string `('value')`                                                                             | Set the `key` of the tree node value in `data`              |
 | virtualized             | boolean                                                                                        | Whether to enable virtualized lists                         |
 

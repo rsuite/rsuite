@@ -1,0 +1,39 @@
+{
+  "useDialog": {
+    "description": "Use inside CustomProvider. Await confirm for a boolean or prompt for text or false on cancel. A missing dialog container can resolve to undefined.",
+    "signature": "useDialog(): { alert: (message: React.ReactNode, options?: AlertOptions) => Promise<any>; confirm: (message: React.ReactNode, options?: ConfirmOptions) => Promise<any>; prompt: (message: React.ReactNode, options?: PromptOptions) => Promise<any>; open: <P extends object>(as: React.ComponentType<P & { onClose: (result?: any) => void; }>, payload?: P, options?: OpenOptions) => Promise<any>; }",
+    "parameters": [],
+    "returns": {
+      "type": "{ alert: (message: React.ReactNode, options?: AlertOptions) => Promise<any>; confirm: (message: React.ReactNode, options?: ConfirmOptions) => Promise<any>; prompt: (message: React.ReactNode, options?: PromptOptions) => Promise<any>; open: <P extends object>(as: React.ComponentType<P & { onClose: (result?: any) => void; }>, payload?: P, options?: OpenOptions) => Promise<any>; }",
+      "properties": {
+        "alert": {
+          "type": "(message: React.ReactNode, options?: AlertOptions) => Promise<any>",
+          "isRequired": true,
+          "description": ""
+        },
+        "confirm": {
+          "type": "(message: React.ReactNode, options?: ConfirmOptions) => Promise<any>",
+          "isRequired": true,
+          "description": ""
+        },
+        "prompt": {
+          "type": "(message: React.ReactNode, options?: PromptOptions) => Promise<any>",
+          "isRequired": true,
+          "description": ""
+        },
+        "open": {
+          "type": "<P extends object>(as: React.ComponentType<P & { onClose: (result?: any) => void; }>, payload?: P, options?: OpenOptions) => Promise<any>",
+          "isRequired": true,
+          "description": ""
+        }
+      }
+    },
+    "definitions": {
+      "AlertOptions": "interface AlertOptions {\n  /** Title of the dialog */\n  title?: ReactNode;\n\n  /** Text for OK button */\n  okText?: string;\n\n  /** Callback when dialog is closed */\n  onClose?: () => void;\n}",
+      "ConfirmOptions": "interface ConfirmOptions extends Omit<AlertOptions, 'onClose'> {\n  /** Severity of the dialog */\n  severity?: 'info' | 'success' | 'warning' | 'error';\n  /** Text for Cancel button */\n  cancelText?: string;\n  /** Callback with the confirmation result when dialog is closed */\n  onClose?: (result: boolean) => void;\n}",
+      "PromptOptions": "interface PromptOptions extends Omit<AlertOptions, 'onClose'> {\n  /** Default value for the input */\n  defaultValue?: string;\n  /** Text for Cancel button */\n  cancelText?: string;\n  /** Validate function for prompt input */\n  validate?: (value: string) => [isValid: boolean, errorMessage?: string];\n  /** Callback with the input value, or false when the dialog is cancelled */\n  onClose?: (result: string | false) => void;\n}",
+      "OpenOptions": "interface OpenOptions<T = any> {\n  /** Callback when dialog is closed */\n  onClose?: (result?: T) => void;\n}"
+    },
+    "example": "import { useDialog } from 'rsuite';\n\nexport function useConfirmDiscard() {\n  const dialog = useDialog();\n  return async () => (await dialog.confirm('Discard changes?', { severity: 'warning' })) === true;\n}"
+  }
+}

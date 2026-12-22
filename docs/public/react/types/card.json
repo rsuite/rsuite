@@ -134,7 +134,7 @@
         "description": "The number of columns of the group"
       },
       "spacing": {
-        "type": "number",
+        "type": "string | number",
         "isRequired": false,
         "description": "The spacing between the stats",
         "defaultValue": "16"

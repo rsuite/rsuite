@@ -94,17 +94,17 @@ Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when 
 | columnWidth        | number                                                                            | Sets the width of the column                                |
 | container          | HTMLElement \| (() => HTMLElement)                                                | Sets the rendering container                                |
 | data \*            | [Option][item][]                                                                  | The data of component                                       |
-| defaultValue       | string                                                                            | Default values of the selected items                        |
+| defaultValue       | string \| number \| null                                                          | Initial selection |
 | form               | string                                                                            | ID of the native form that receives the selected value      |
 | name               | string                                                                            | Field name used when submitting the native form             |
 | disabled           | boolean                                                                           | Whether to disable the component                            |
-| disabledItemValues | string[]                                                                          | Values of disabled items                                    |
+| disabledItemValues | string[] \| number[]                                                              | Values of disabled items |
 | getChildren        | (item: [Option][item]) => Promise&lt;[Option][item][]&gt;                         | Asynchronously load the children of the tree node           |
 | height             | number `(320)`                                                                    | The height of Dropdown                                      |
 | labelKey           | string `('label')`                                                                | Set label key in data                                       |
 | loading            | boolean `(false)`                                                                 | Whether to display a loading state indicator                |
 | locale             | [PickerLocaleType](/guide/i18n/#pickers)                                          | Locale text settings                                        |
-| onChange           | (value:string, event) => void                                                     | Callback fired when value changes                           |
+| onChange           | (value: string \| number \| null, event) => void                                  | Clearing the selection passes `null`. |
 | onClean            | (event) => void                                                                   | Callback fired when value is cleared                        |
 | onClose            | () => void                                                                        | Callback fired when component closes                        |
 | onEnter            | () => void                                                                        | Callback fired before the overlay transitions in            |
@@ -127,12 +127,12 @@ Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when 
 | renderExtraFooter  | () => ReactNode                                                                   | Custom render function for extra footer                     |
 | renderSearchItem   | (node: ReactNode, items: [Option][item][]) => ReactNode                           | Custom render function for search result items              |
 | renderTreeNode     | (node: ReactNode, item: [Option][item]) => ReactNode                              | Custom render function for tree nodes                       |
-| renderValue        | (value: string, selectedPaths: [Option][item][], selected:ReactNode) => ReactNode | Custom render function for selected items                   |
+| renderValue        | (value: string \| number, selectedPaths: [Option][item][], selected: ReactNode) => ReactNode | Custom render function for selected items |
 | responsive         | boolean \| string `(true)`                                                        | Use a Drawer on small screens, at a breakpoint or for a matching media query |
 | searchable         | boolean `(true)`                                                                  | Whether the component is searchable                         |
 | size               | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                                             | Size of the component                                       |
 | toggleAs           | ElementType `('a')`                                                               | Custom element for the component                            |
-| value              | string                                                                            | Value of the component (Controlled)                         |
+| value              | string \| number \| null                                                          | Controlled selection. For numeric values that can be cleared, include `null` in the generic type. No string conversion is needed. |
 | valueKey           | string `('value')`                                                                | Set value key in data                                       |
 
 <!--{include:(_common/types/item-data-type.md)}-->

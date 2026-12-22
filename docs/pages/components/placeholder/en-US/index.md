@@ -75,6 +75,6 @@ Placeholder before component loaded.
 | as          | ElementType               | You can use a custom element type.     |
 | className   | string                    | The class name of the component.       |
 | classPrefix | string `('placeholder')`  | The prefix of the component CSS class. |
-| width       | number \| string `(100%)` | The graph width.                       |
+| width       | number `(100%)`           | The graph width.                       |
 | height      | number `(200)`            | The graph height.                      |
 | active      | boolean                   | Whether the placeholder is active.     |

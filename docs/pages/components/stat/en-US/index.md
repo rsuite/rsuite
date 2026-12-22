@@ -131,6 +131,6 @@ Make the stat group responsive to different screen sizes.
 | children    | ReactNode               | The children of the component         |
 | classPrefix | string `('stat-group')` | The prefix of the component CSS class |
 | columns     | number `(4)`            | The number of columns of the group    |
-| spacing     | number `(6)`            | The spacing between the stats         |
+| spacing     | string \| number `(6)`  | The spacing between the stats         |
 
 [Intl]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat

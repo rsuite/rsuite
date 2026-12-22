@@ -42,7 +42,7 @@ When using `endIcon`, the password visibility toggle icon will be overridden.
 | Property             | Type `(Default)`                      | Description                                                      |
 | -------------------- | ------------------------------------- | ---------------------------------------------------------------- |
 | classPrefix          | string `('password-input')`           | The prefix of the component CSS class.                           |
-| defaultValue         | string                                | Default value (uncontrolled)                                     |
+| defaultValue         | string \| number \| readonly string[] | Default value (uncontrolled)                                     |
 | defaultVisible       | boolean                               | Default visibility state of the password                         |
 | disabled             | boolean                               | Render the component in a disabled state                         |
 | endIcon              | ReactNode                             | End icon for the input field                                     |
@@ -53,7 +53,7 @@ When using `endIcon`, the password visibility toggle icon will be overridden.
 | renderVisibilityIcon | (visible: boolean) => ReactNode       | Custom icon for visibility toggle                                |
 | size                 | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')` | An input can have different sizes                                |
 | startIcon            | ReactNode                             | Start icon for the input field                                   |
-| value                | string                                | Current value (controlled)                                       |
+| value                | string \| number \| readonly string[] | Current value (controlled)                                       |
 | visible              | boolean                               | Controls whether the password is visible                         |
 
 ### `<PasswordStrengthMeter>`

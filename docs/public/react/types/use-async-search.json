@@ -1,0 +1,70 @@
+{
+  "useAsyncSearch": {
+    "description": "Pass one options object. The search callback receives { query, signal }. Changing the query replaces the previous request. Debounce the query before passing it to the hook if needed.",
+    "signature": "useAsyncSearch<T>(options: UseAsyncSearchOptions<T>): UseAsyncSearchReturn<T>",
+    "parameters": [
+      {
+        "name": "options",
+        "isRequired": true,
+        "type": "UseAsyncSearchOptions<T>",
+        "properties": {
+          "query": {
+            "type": "string",
+            "isRequired": true,
+            "description": "The controlled query. A changed query starts a new request."
+          },
+          "search": {
+            "type": "(context: AsyncSearchContext) => readonly T[] | PromiseLike<readonly T[]>",
+            "isRequired": true,
+            "description": "Return matching items. Inline functions are supported: changing this function\nalone does not start a request. The next request uses the latest committed function."
+          },
+          "dependencies": {
+            "type": "DependencyList",
+            "isRequired": false,
+            "description": "Additional values that restart the search when they change, compared with Object.is.\nInclude data sources, locale and other values read by search that affect its results."
+          },
+          "enabled": {
+            "type": "boolean",
+            "isRequired": false,
+            "description": "Whether to search. Defaults to true. Disabling aborts work and clears results."
+          }
+        }
+      }
+    ],
+    "returns": {
+      "type": "UseAsyncSearchReturn<T>",
+      "properties": {
+        "items": {
+          "type": "T[]",
+          "isRequired": true,
+          "description": "Current results. Empty while pending, disabled or failed. Treat this array as immutable."
+        },
+        "reload": {
+          "type": "() => void",
+          "isRequired": true,
+          "description": "Run the current query again using the latest search function."
+        },
+        "status": {
+          "type": "\"idle\" | \"pending\" | \"success\" | \"error\"",
+          "isRequired": true,
+          "description": ""
+        },
+        "loading": {
+          "type": "boolean",
+          "isRequired": true,
+          "description": ""
+        },
+        "error": {
+          "type": "Error | null",
+          "isRequired": true,
+          "description": ""
+        }
+      }
+    },
+    "definitions": {
+      "AsyncSearchContext": "interface AsyncSearchContext {\n  /** The query belonging to this request. */\n  query: string;\n  /** Aborted when this request is replaced, disabled or unmounted. */\n  signal: AbortSignal;\n}",
+      "UseAsyncSearchReturn": "type UseAsyncSearchReturn<T> = {\n  /** Current results. Empty while pending, disabled or failed. Treat this array as immutable. */\n  items: T[];\n  /** Run the current query again using the latest search function. */\n  reload: () => void;\n} & (\n  | { status: 'idle'; loading: false; error: null }\n  | { status: 'pending'; loading: true; error: null }\n  | { status: 'success'; loading: false; error: null }\n  | { status: 'error'; loading: false; error: Error }\n);"
+    },
+    "example": "import { useAsyncSearch } from 'rsuite';\n\nexport function useCatalog<T>(query: string, load: (term: string, signal: AbortSignal) => Promise<T[]>) {\n  const { items, loading, error, reload } = useAsyncSearch<T>({\n    query,\n    enabled: query.length > 0,\n    search: ({ query, signal }) => load(query, signal)\n  });\n  return { items, loading, error, reload };\n}"
+  }
+}

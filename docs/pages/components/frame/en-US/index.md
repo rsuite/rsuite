@@ -82,4 +82,4 @@ A layout component for wrapping page content.
 | className   | string                  | Additional classes                              |
 | collapsible | boolean                 | Whether the sidebar can be collapsed            |
 | style       | CSSProperties           | Additional style                                |
-| width       | number                  | Width of the sidebar                            |
+| width       | string \| number        | Width of the sidebar                            |

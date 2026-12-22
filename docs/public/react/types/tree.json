@@ -29,12 +29,12 @@
         "description": "Set the value of the default expanded node"
       },
       "defaultValue": {
-        "type": "string",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "Default selected Value"
       },
       "disabledItemValues": {
-        "type": "string[]",
+        "type": "number[] | string[]",
         "isRequired": false,
         "description": "Disabled tree node values"
       },
@@ -71,7 +71,7 @@
         "description": "Properties of virtualized lists"
       },
       "onChange": {
-        "type": "(value:string) => void",
+        "type": "(value: string | number | null, event) => void",
         "isRequired": false,
         "description": "Called when the tree value changes"
       },
@@ -151,7 +151,7 @@
         "description": "Whether to show the indent line"
       },
       "value": {
-        "type": "string",
+        "type": "string | number | null",
         "isRequired": false,
         "description": "Set the current selected value"
       },

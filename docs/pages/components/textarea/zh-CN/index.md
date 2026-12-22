@@ -33,7 +33,7 @@
 | as           | ElementType `('textarea')`                              | 自定义组件元素类型       |
 | autosize     | boolean                                                 | 是否根据内容自动调整高度 |
 | classPrefix  | string `('textarea')`                                   | 组件 CSS 类名前缀        |
-| defaultValue | string                                                  | 非受控初始值             |
+| defaultValue | string \| number \| readonly string[]                   | 非受控初始值             |
 | disabled     | boolean                                                 | 禁用状态                 |
 | maxRows      | number                                                  | 自动高度时的最大行数     |
 | minRows      | number                                                  | 自动高度时的最小行数     |
@@ -43,4 +43,4 @@
 | resize       | 'none' \| 'both' \| 'horizontal' \| 'vertical' `(none)` | 是否允许用户拖动调整大小 |
 | rows         | number `(3)`                                            | 可见文本行数             |
 | size         | 'xs' \| 'sm' \| 'md' \| 'lg' `(md)`                     | 文本域尺寸               |
-| value        | string                                                  | 受控值                   |
+| value        | string \| number \| readonly string[]                   | 受控值                   |

@@ -133,13 +133,13 @@
 | formError        | object                                                | 表单的错误信息                                       |            |
 | formValue        | object                                                | 表单的值（受控组件）                                 |            |
 | layout           | 'horizontal' \| 'vertical' \| 'inline' `('vertical')` | 表单布局方式                                         |            |
-| model            | Schema                                                | SchemaModel 实例对象                                 |            |
+| model            | Schema                                                | Schema.Model 实例。`model.check(values)` 的字段结果可能缺失，请通过 `result.name?.hasError` 和 `result.name?.errorMessage` 读取。 |            |
 | nestedField      | boolean `(false)`                                     | 支持表单数据嵌套                                     |            |
 | onChange         | (formValue: object, event) => void                    | 数据改变时的回调函数                                 |            |
 | onCheck          | (formError: object) => void                           | 数据校验时的回调函数                                 |            |
 | onError          | (formError: object) => void                           | 校验出错时的回调函数                                 |            |
 | onReset          | (formValue: object, event?: FormEvent) => void        | 表单重置时的回调函数                                 |            |
-| onSubmit         | (formValue: object, event?: FormEvent) => void        | 提交表单时的回调函数，仅在数据校验通过后触发         |            |
+| onSubmit         | (formValue: Record<string, any> \| null, event?: FormEvent) => void | 校验通过后触发。读取字段前请先检查是否为 null。内联回调可让 TypeScript 推断参数类型，具名回调可使用 `FormProps['onSubmit']`。表单默认值不会收窄回调参数类型。 |            |
 | plaintext        | boolean `(false)`                                     | 将表单显示为纯文本                                   |            |
 | readOnly         | boolean `(false)`                                     | 将表单设置为只读                                     |            |
 | resolver         | [Resolver](#code-ts-resolver-code)                    | 用于第三方 Schema 库的校验解析器，优先级高于 `model` | ![][6.2.0] |

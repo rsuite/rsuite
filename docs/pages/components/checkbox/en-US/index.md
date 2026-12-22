@@ -77,7 +77,7 @@ Manage checkbox group state with the `value` and `onChange` props for controlled
 | indeterminate  | boolean                                                    | When being a checkbox , setting styles after the child part is selected |             |
 | inputRef       | Ref                                                        | Ref of input element                                                    |             |
 | name           | string                                                     | Used for the name of the form                                           |             |
-| onChange       | (value: string \| number, checked: boolean, event) => void | Callback fired when checkbox is triggered and state changes             |             |
+| onChange       | (value: string \| number \| undefined, checked: boolean, event) => void | Callback fired when checkbox is triggered and state changes             |             |
 | title          | string                                                     | HTML title                                                              |             |
 | value          | string \| number                                           | Correspond to the value of CheckboxGroup, determine whether to select   |             |
 
@@ -85,11 +85,11 @@ Manage checkbox group state with the `value` and `onChange` props for controlled
 
 | Property     | Type `(default)`                            | Description                                                 |
 | ------------ | ------------------------------------------- | ----------------------------------------------------------- |
-| defaultValue | string[] \| number[]                        | The default value                                           |
+| defaultValue | (string \| number)[]                        | The default value                                           |
 | inline       | boolean                                     | Inline layout                                               |
 | name         | string                                      | Used for the name of the form                               |
-| onChange     | (value:string[] \| number[], event) => void | Callback fired when checkbox is triggered and state changes |
-| value        | string[] \| number[]                        | Value of checked box (Controlled)                           |
+| onChange     | (value: (string \| number)[], event) => void | Callback fired when checkbox is triggered and state changes |
+| value        | (string \| number)[]                        | Value of checked box (Controlled)                           |
 
 ### Type Definitions
 

@@ -1,0 +1,47 @@
+{
+  "useClipboard": {
+    "description": "Copy text in a secure browser context. Feedback resets after 2000 ms by default. Set timeout to 0 for a manual reset.",
+    "signature": "useClipboard(options?: UseClipboardOptions): UseClipboardReturn",
+    "parameters": [
+      {
+        "name": "options",
+        "isRequired": false,
+        "type": "UseClipboardOptions",
+        "properties": {
+          "timeout": {
+            "type": "number",
+            "isRequired": false,
+            "description": "Milliseconds before resetting `copied`. Set to 0 to disable automatic reset."
+          }
+        }
+      }
+    ],
+    "returns": {
+      "type": "UseClipboardReturn",
+      "properties": {
+        "copied": {
+          "type": "boolean",
+          "isRequired": true,
+          "description": "Whether the latest copy operation succeeded."
+        },
+        "error": {
+          "type": "Error | null",
+          "isRequired": true,
+          "description": "The error from the latest copy operation, if any."
+        },
+        "copy": {
+          "type": "(text: string) => Promise<boolean>",
+          "isRequired": true,
+          "description": "Copy text and return whether the clipboard write succeeded."
+        },
+        "reset": {
+          "type": "() => void",
+          "isRequired": true,
+          "description": "Clear feedback and ignore the result of any pending copy operation."
+        }
+      }
+    },
+    "definitions": {},
+    "example": "import { useClipboard } from 'rsuite';\n\nexport function useCopyLink(url: string) {\n  const { copy, copied, error, reset } = useClipboard({ timeout: 1500 });\n  return { copyLink: () => copy(url), copied, error, reset };\n}"
+  }
+}

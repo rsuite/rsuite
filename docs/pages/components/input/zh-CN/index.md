@@ -75,7 +75,7 @@ MaskedInput 是一个输入掩码组件。 它可以为电话、日期、货币�
 | ------------ | ------------------------------------- | -------------------------------------- |
 | as           | ElementType `('input')`               | 为组件自定义元素类型                   |
 | classPrefix  | string `('input')`                    | 组件 CSS 类的前缀                      |
-| defaultValue | string                                | 默认值（非受控）                       |
+| defaultValue | string \| number \| readonly string[] | 默认值（非受控）                       |
 | disabled     | boolean                               | 禁用状态                               |
 | htmlSize     | number                                | 设置原生 input 的 size 属性            |
 | id           | string                                | HTML input 的 id                       |
@@ -85,7 +85,7 @@ MaskedInput 是一个输入掩码组件。 它可以为电话、日期、货币�
 | readOnly     | boolean                               | 只读状态                               |
 | size         | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')` | 设置输入框尺寸                         |
 | type         | string `('text')`                     | HTML input 类型                        |
-| value        | string                                | 当前值（受控）                         |
+| value        | string \| number \| readonly string[] | 当前值（受控）                         |
 
 ### `<InputGroup>`
 

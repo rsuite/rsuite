@@ -64,7 +64,7 @@
         "description": "Disabled status"
       },
       "eventKey": {
-        "type": "string",
+        "type": "string | number",
         "isRequired": false,
         "description": "The value of the current option"
       },

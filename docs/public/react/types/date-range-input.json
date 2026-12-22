@@ -8,7 +8,7 @@
         "defaultValue": " ~ "
       },
       "defaultValue": {
-        "type": "[Date, Date]〡 null",
+        "type": "[Date | null, Date | null] | null",
         "isRequired": false,
         "description": "The default value (uncontrolled)"
       },
@@ -24,7 +24,7 @@
         "defaultValue": "dd/MM/yyyy"
       },
       "onChange": {
-        "type": "(date: [Date, Date]〡 null , event) => void",
+        "type": "(date: [Date | null, Date | null] | null, event) => void",
         "isRequired": false,
         "description": "Callback fired when value changed"
       },
@@ -39,13 +39,13 @@
         "description": "Whether read only the component"
       },
       "size": {
-        "type": "'lg'〡'md'〡'sm'〡'xs'",
+        "type": "'lg' | 'md' | 'sm' | 'xs'",
         "isRequired": false,
         "description": "Date input can have different sizes",
         "defaultValue": "md"
       },
       "value": {
-        "type": "[Date, Date]〡 null",
+        "type": "[Date | null, Date | null] | null",
         "isRequired": false,
         "description": "The selected value. Used when the component is controlled"
       }

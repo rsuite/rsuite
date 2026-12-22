@@ -74,18 +74,18 @@ Implement controlled usage of radio groups with the `value` and `onChange` prope
 | inputProps     | object                                           | Attributes applied to the input element                                       |             |
 | inputRef       | ref                                              | Pass a ref to the input element.                                              |             |
 | name           | string                                           | Name to use for form                                                          |             |
-| onChange       | (value: string, checked: boolean, event) => void | Callback function that has been checked for changes in state                  |             |
-| value          | string                                           | Value, corresponding to the value of the Radiogroup, to determine whether the |             |
+| onChange       | (value: string \| number \| undefined, checked: boolean, event) => void | Callback function that has been checked for changes in state                  |             |
+| value          | string \| number                                 | Value, corresponding to the value of the Radiogroup, to determine whether the |             |
 
 ### `<RadioGroup>`
 
 | Property     | Type `(Default)`              | Description                          |
 | ------------ | ----------------------------- | ------------------------------------ |
-| defaultValue | string                        | The default value (uncontrolled)     |
+| defaultValue | string \| number              | The default value (uncontrolled)     |
 | inline       | boolean                       | Inline layout                        |
 | name         | string                        | Name to use for form                 |
-| onChange     | (value:string, event) => void | Callback function with value changed |
-| value        | string                        | The current value (controlled)       |
+| onChange     | (value: string \| number, event) => void | Callback function with value changed |
+| value        | string \| number              | The current value (controlled)       |
 
 ### Type definitions
 

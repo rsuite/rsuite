@@ -19,7 +19,7 @@
         "defaultValue": "textarea"
       },
       "defaultValue": {
-        "type": "string",
+        "type": "string | number | readonly string[]",
         "isRequired": false,
         "description": "Default value (uncontrolled)"
       },
@@ -72,7 +72,7 @@
         "defaultValue": "md"
       },
       "value": {
-        "type": "string",
+        "type": "string | number | readonly string[]",
         "isRequired": false,
         "description": "Value (controlled)"
       }

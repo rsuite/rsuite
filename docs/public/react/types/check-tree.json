@@ -29,12 +29,12 @@
         "description": "Set the value of the default expanded node"
       },
       "defaultValue": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Default selected Value"
       },
       "disabledItemValues": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Disabled tree node values"
       },
@@ -66,7 +66,7 @@
         "description": "Properties of virtualized lists"
       },
       "onChange": {
-        "type": "(values:string[]) => void",
+        "type": "(values: (string | number)[], event) => void",
         "isRequired": false,
         "description": "Called when the tree value changes"
       },
@@ -111,12 +111,12 @@
         "description": "Set search keywords for the search box"
       },
       "uncheckableItemValues": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Set the tree node values that do not display checkboxes"
       },
       "value": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "The value of the selected tree node"
       },

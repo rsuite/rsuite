@@ -2,7 +2,7 @@
   "TagInput": {
     "props": {
       "defaultValue": {
-        "type": "string[]",
+        "type": "readonly string[]",
         "isRequired": false,
         "description": "Default values of the selected items"
       },
@@ -22,7 +22,7 @@
         "description": "Whether disabled component"
       },
       "onChange": {
-        "type": "(value:string[], event) => void",
+        "type": "(value: readonly string[], event) => void",
         "isRequired": false,
         "description": "Callback fired when value change"
       },
@@ -49,7 +49,7 @@
         "defaultValue": "['Enter', 'Space']"
       },
       "value": {
-        "type": "string[]",
+        "type": "readonly string[]",
         "isRequired": false,
         "description": "Specifies the values of the selected items (Controlled)"
       }

@@ -61,7 +61,7 @@
         "description": "Set the value of the default expanded node"
       },
       "defaultValue": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Default selected Value"
       },
@@ -81,7 +81,7 @@
         "description": "Whether the component is disabled"
       },
       "disabledItemValues": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Disabled tree node values"
       },
@@ -118,12 +118,12 @@
         "description": "Localization configuration"
       },
       "onCascadeChange": {
-        "type": "(values:string[], event:SyntheticEvent) => void",
+        "type": "(values: (string | number)[], event: SyntheticEvent) => void",
         "isRequired": false,
-        "description": "In the cascade case, the leaf node's value change callbacks"
+        "description": "With cascade enabled, receives selected leaf values even when onChange returns a parent value."
       },
       "onChange": {
-        "type": "(values:string[]) => void",
+        "type": "(values: (string | number)[], event) => void",
         "isRequired": false,
         "description": "Called when the tree value changes"
       },
@@ -285,12 +285,12 @@
         "defaultValue": "320"
       },
       "uncheckableItemValues": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Set the tree node values that do not display checkboxes"
       },
       "value": {
-        "type": "string[]",
+        "type": "(string | number)[]",
         "isRequired": false,
         "description": "Selected value"
       },

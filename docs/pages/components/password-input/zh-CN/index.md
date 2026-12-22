@@ -42,7 +42,7 @@
 | 属性名               | 类型 `(默认值)`                       | 说明                    |
 | -------------------- | ------------------------------------- | ----------------------- |
 | classPrefix          | string `('password-input')`           | 组件 CSS 类前缀         |
-| defaultValue         | string                                | 默认值（非受控）        |
+| defaultValue         | string \| number \| readonly string[] | 默认值（非受控）        |
 | defaultVisible       | boolean                               | 默认密码可见状态        |
 | disabled             | boolean                               | 是否禁用                |
 | endIcon              | ReactNode                             | 后置图标                |
@@ -53,7 +53,7 @@
 | renderVisibilityIcon | (visible: boolean) => ReactNode       | 自定义可见性切换图标    |
 | size                 | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')` | 输入框尺寸              |
 | startIcon            | ReactNode                             | 前置图标                |
-| value                | string                                | 当前值（受控）          |
+| value                | string \| number \| readonly string[] | 当前值（受控）          |
 | visible              | boolean                               | 控制密码是否可见        |
 
 ### `<PasswordStrengthMeter>`

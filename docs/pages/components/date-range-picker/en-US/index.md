@@ -155,7 +155,7 @@ Has keyboard interaction for the DateRangeInput component by default.
 | container            | HTMLElement \| (() => HTMLElement)                              | Sets the rendering container                                                                                     |             |
 | defaultCalendarValue | [Date, Date]                                                    | Default calendar panel date                                                                                      |             |
 | defaultOpen          | boolean                                                         | Default value of open property                                                                                   |             |
-| defaultValue         | [Date, Date]                                                    | The default value (uncontrolled)                                                                                 |             |
+| defaultValue         | [Date, Date] \| null                                            | The default value (uncontrolled)                                                                                 |             |
 | disabled             | boolean                                                         | Whether disabled the component                                                                                   |             |
 | ~disabledDate~       | (date:Date) => boolean                                          | ⚠️`[Deprecated]` Use `shouldDisableDate` instead                                                                 |             |
 | editable             | boolean `(true)`                                                | Rendered as an input, the date can be entered via the keyboard                                                   |             |
@@ -171,7 +171,7 @@ Has keyboard interaction for the DateRangeInput component by default.
 | loading              | boolean `(false)`                                               | Whether to display a loading state indicator                                                                     |             |
 | locale               | [DateTimeFormats](/guide/i18n/#date-time-formats)               | Define localization settings to show component text in the user's regional language                              |             |
 | monthDropdownProps   | [MonthDropdownProps][month-dropdown-props]                      | Props for the month dropdown                                                                                     |             |
-| onChange             | (value: [Date, Date]) => void                                   | Callback fired when value changed                                                                                |             |
+| onChange             | (value: [Date, Date] \| null, event) => void                    | Callback fired when value changed                                                                                |             |
 | onClean              | (event) => void                                                 | Callback fired when value clean                                                                                  |             |
 | onClose              | () => void                                                      | Callback fired when close component                                                                              |             |
 | onEnter              | () => void                                                      | Callback fired before the overlay transitions in                                                                 |             |
@@ -201,7 +201,7 @@ Has keyboard interaction for the DateRangeInput component by default.
 | showOneCalendar      | boolen                                                          | Whether to show only one calendar                                                                                |             |
 | showWeekNumbers      | boolean                                                         | Whether to show week numbers                                                                                     |             |
 | size                 | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                           | A picker can have different sizes                                                                                |             |
-| value                | [Date, Date]                                                    | The current value (controlled)                                                                                   |             |
+| value                | [Date, Date] \| null                                            | The current value (controlled)                                                                                   |             |
 | weekStart            | 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 `(0)`                           | The index of the first day of the week (0 - Sunday). If `isoWeek` is `true`, the value of `weekStart` is ignored | ![][5.62.0] |
 
 <!--{include:(_common/types/placement.md)}-->
