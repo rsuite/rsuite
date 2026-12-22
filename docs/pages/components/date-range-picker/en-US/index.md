@@ -38,6 +38,8 @@ DateRangePicker is used to quickly enter or pick a date and time range.
 
 ### One tap
 
+With `oneTap`, a single click commits a complete date range. Without a custom `hoverRange`, the range spans the start and end of the clicked day. To allow an optional end date, use separate DatePicker controls and manage the two values in your application.
+
 <!--{include:`one-tap.md`}-->
 
 ### Show Week Numbers
@@ -184,7 +186,7 @@ Has keyboard interaction for the DateRangeInput component by default.
 | onOk                 | (value: [Date, Date]) => void                                   | Callback fired when clicked OK button                                                                            |             |
 | onOpen               | () => void                                                      | Callback fired when open component                                                                               |             |
 | onSelect             | (date:Date) => void                                             | Callback fired when date is selected                                                                             |             |
-| onShortcutClick      | (shortcut: Range, event) => void                                | Callback fired when shortcut clicked                                                                             |             |
+| onShortcutClick      | [ShortcutClick](#code-ts-range-code)                                | Callback fired when shortcut clicked                                                                             |             |
 | openOnInputClick     | boolean `(true)`                                                | Set to false to edit the input and open the popup with a separate button                                         | ![][6.3.0]  |
 | open                 | boolean                                                         | whether open the component                                                                                       |             |
 | placeholder          | string                                                          | Setting placeholders                                                                                             |             |
@@ -205,7 +207,18 @@ Has keyboard interaction for the DateRangeInput component by default.
 | weekStart            | 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 `(0)`                           | The index of the first day of the week (0 - Sunday). If `isoWeek` is `true`, the value of `weekStart` is ignored | ![][5.62.0] |
 
 <!--{include:(_common/types/placement.md)}-->
-<!--{include:(_common/types/range.md)}-->
+
+#### `ts:Range`
+
+```ts
+import type { DateRangePickerProps } from 'rsuite';
+
+type Range = NonNullable<DateRangePickerProps['ranges']>[number];
+type ShortcutClick = NonNullable<DateRangePickerProps['onShortcutClick']>;
+```
+
+A shortcut’s `value` can be a date pair (`[Date, Date]`), `null`, or a function that receives the optional current range and returns either. `ShortcutClick` is the separate type of the `onShortcutClick` callback.
+
 <!--{include:(_common/types/month-dropdown-props.md)}-->
 
 ### `ts:Value`
