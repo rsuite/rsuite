@@ -343,6 +343,38 @@ describe('Uploader pending shouldUpload approvals', () => {
     expect(test.onCompletion).not.toHaveBeenCalled();
   });
 
+  it('does not upload finished files again when a file is added', async () => {
+    const onCompletion = vi.fn();
+    const { container } = render(
+      <Uploader
+        action="/upload"
+        multiple
+        defaultFileList={[{ name: 'stored.txt', fileKey: 'stored', url: '/stored.txt' }]}
+        shouldUpload={() => Promise.resolve(true)}
+        onCompletion={onCompletion}
+      />
+    );
+    const addFile = (name: string) =>
+      act(async () => {
+        fireEvent.change(container.querySelector('input[type="file"]')!, {
+          target: { files: [new File(['test bytes'], name)] }
+        });
+      });
+
+    await addFile('alpha.txt');
+    expect(requests).toHaveLength(1);
+    act(() => requests[0].succeed());
+
+    await addFile('beta.txt');
+    expect(requests).toHaveLength(2);
+    act(() => requests[1].succeed());
+
+    expect(onCompletion.mock.calls.map(([completed]) => completed.map(file => file.name))).toEqual([
+      ['alpha.txt'],
+      ['beta.txt']
+    ]);
+  });
+
   it('preserves start(file) as the direct upload path', () => {
     const test = setup({ start: false, shouldUpload: () => false });
     act(() => test.ref.current!.start(createFile('direct')));

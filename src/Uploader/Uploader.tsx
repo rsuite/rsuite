@@ -551,7 +551,7 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
 
   const handleAjaxUpload = useEventCallback(() => {
     fileList.current.forEach(file => {
-      if (!isUploaderActive()) return;
+      if (!isUploaderActive() || file.status !== 'inited') return;
       const checkState = shouldUpload?.(file);
 
       if (checkState instanceof Promise) {
@@ -571,10 +571,8 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
         return;
       }
 
-      if (file.status === 'inited') {
-        uploadingCount.current++;
-        handleUploadFile(file);
-      }
+      uploadingCount.current++;
+      handleUploadFile(file);
     });
 
     cleanInputValue();
