@@ -10,6 +10,12 @@
     "lib": "cjs/"
   },
   "scripts": {
+    "bench:ai": "node benchmarks/ai-ui/cli.mjs",
+    "bench:ai-members": "node benchmarks/ai-ui/cli.mjs verify --task members",
+    "test:ai-ui": "node --test benchmarks/ai-ui/*.test.mjs",
+    "audit:ai-types": "node benchmarks/ai-ui/audit-types.mjs",
+    "test:ai-hooks": "node benchmarks/ai-ui/check-hooks.mjs",
+    "test:ai-recipes": "node benchmarks/ai-ui/check-recipes.mjs",
     "bench:select-picker": "node benchmarks/select-picker/run.mjs",
     "generate:component-types": "node scripts/generate-component-names.js",
     "check:component-types": "node scripts/generate-component-names.js --check",

@@ -1,0 +1,66 @@
+name: AI UI workflow checks
+
+on:
+  pull_request:
+    branches: [main, next]
+    paths:
+      - 'benchmarks/ai-ui/**'
+      - 'src/**'
+      - 'skills/rsuite/**'
+      - 'docs/public/react/types/**'
+      - 'docs/public/react/recipes/**'
+      - 'docs/pages/components/*/en-US/*.md'
+      - 'docs/pages/_common/types/*.md'
+      - 'docs/component.config.json'
+      - 'docs/scripts/generate-types.js'
+      - 'docs/scripts/generate-llms-txt.js'
+      - 'docs/scripts/hook-types.js'
+      - 'tooling/mcp/**'
+      - 'package*.json'
+      - 'tsconfig.json'
+      - '.github/workflows/ai-ui.yml'
+  push:
+    branches: [main, next]
+    paths:
+      - 'benchmarks/ai-ui/**'
+      - 'src/**'
+      - 'skills/rsuite/**'
+      - 'docs/public/react/types/**'
+      - 'docs/public/react/recipes/**'
+      - 'docs/pages/components/*/en-US/*.md'
+      - 'docs/pages/_common/types/*.md'
+      - 'docs/component.config.json'
+      - 'docs/scripts/generate-types.js'
+      - 'docs/scripts/generate-llms-txt.js'
+      - 'docs/scripts/hook-types.js'
+      - 'tooling/mcp/**'
+      - 'package*.json'
+      - 'tsconfig.json'
+      - '.github/workflows/ai-ui.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Check generated API documents
+        run: |
+          node docs/scripts/generate-types.js
+          cd docs/public/react/types
+          git diff --exit-code -- '*.json'
+          test -z "$(git ls-files --others --exclude-standard -- '*.json')"
+      - run: npm run audit:ai-types
+      - run: npm run test:ai-ui
+      - run: npm run test:ai-hooks
+      - run: npm run test:ai-recipes
+      - run: npm run bench:ai -- verify

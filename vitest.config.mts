@@ -133,7 +133,8 @@ async function createConfig() {
         exclude: [
           'coverage/**',
           'dist/**',
-          // This standalone fixture installs its optional competitors separately.
+          // Standalone benchmark applications are outside the SDK coverage scope.
+          'benchmarks/ai-ui/**',
           'benchmarks/cross-library-picker/**',
           'benchmarks/cross-library-form/**',
           'benchmarks/cross-library-table/**',
