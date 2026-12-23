@@ -16,7 +16,7 @@ interface Props {
 }
 
 function useTreeNodeProps(props: Props) {
-  const { valueKey, labelKey } = useItemDataKeys();
+  const { valueKey, labelKey, childrenKey } = useItemDataKeys();
   const {
     disabled: disabledProp,
     uncheckableItemValues,
@@ -36,7 +36,8 @@ function useTreeNodeProps(props: Props) {
         nodeData,
         flattenedNodes,
         uncheckableItemValues,
-        valueKey
+        valueKey,
+        childrenKey
       );
 
       const label = keyword ? (
@@ -69,6 +70,7 @@ function useTreeNodeProps(props: Props) {
     },
     [
       valueKey,
+      childrenKey,
       disabledProp,
       flattenedNodes,
       uncheckableItemValues,
