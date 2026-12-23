@@ -375,6 +375,45 @@ describe('Uploader pending shouldUpload approvals', () => {
     ]);
   });
 
+  it('does not ask for approval again when a file is added while one is pending', async () => {
+    const alpha = deferred();
+    const shouldUpload = vi.fn((file: FileType) =>
+      file.name === 'alpha.txt' ? alpha.promise : Promise.resolve(true)
+    );
+    const onUpload = vi.fn();
+    const onCompletion = vi.fn();
+    const { container } = render(
+      <Uploader
+        action="/upload"
+        shouldUpload={shouldUpload}
+        onUpload={onUpload}
+        onCompletion={onCompletion}
+      />
+    );
+    const addFile = (name: string) =>
+      act(async () => {
+        fireEvent.change(container.querySelector('input[type="file"]')!, {
+          target: { files: [new File(['test bytes'], name)] }
+        });
+      });
+
+    await addFile('alpha.txt');
+    await addFile('beta.txt');
+    await alpha.resolve(true);
+
+    expect(shouldUpload.mock.calls.map(([file]) => file.name)).toEqual(['alpha.txt', 'beta.txt']);
+    expect(onUpload.mock.calls.map(([file]) => file.name)).toEqual(['beta.txt', 'alpha.txt']);
+    expect(requests).toHaveLength(2);
+
+    act(() => requests[0].succeed());
+    expect(onCompletion).not.toHaveBeenCalled();
+    act(() => requests[1].succeed());
+
+    expect(onCompletion).toHaveBeenCalledOnce();
+    expect(onCompletion.mock.calls[0][0].map(file => file.name)).toEqual(['beta.txt', 'alpha.txt']);
+    expect(onCompletion.mock.calls[0][1]).toEqual([]);
+  });
+
   it('preserves start(file) as the direct upload path', () => {
     const test = setup({ start: false, shouldUpload: () => false });
     act(() => test.ref.current!.start(createFile('direct')));

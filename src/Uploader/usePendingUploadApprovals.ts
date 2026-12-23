@@ -20,6 +20,15 @@ export default function usePendingUploadApprovals(onCancel: (count: number) => v
     []
   );
 
+  const hasApproval = useCallback(
+    (file: FileType) =>
+      Array.from(pending.current).some(
+        approval =>
+          approval.file.fileKey === file.fileKey && approval.file.blobFile === file.blobFile
+      ),
+    []
+  );
+
   const cancelApprovals = useEventCallback((shouldCancel: (file: FileType) => boolean) => {
     const files: FileType[] = [];
     let count = 0;
@@ -42,5 +51,5 @@ export default function usePendingUploadApprovals(onCancel: (count: number) => v
     cancelApprovals(() => true);
   });
 
-  return { createApproval, consumeApproval, cancelApprovals, isMounted };
+  return { createApproval, consumeApproval, hasApproval, cancelApprovals, isMounted };
 }
