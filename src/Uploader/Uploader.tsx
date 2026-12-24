@@ -353,11 +353,10 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
     }
   }, [onCompletion]);
 
-  const { createApproval, consumeApproval, cancelApprovals, isMounted } = usePendingUploadApprovals(
-    count => {
+  const { createApproval, consumeApproval, hasApproval, cancelApprovals, isMounted } =
+    usePendingUploadApprovals(count => {
       uploadingCount.current -= count;
-    }
-  );
+    });
 
   const isFileQueued = useEventCallback((file: FileType) => {
     if (typeof fileListProp === 'undefined') {
@@ -549,9 +548,10 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
     }
   );
 
-  const handleAjaxUpload = useEventCallback(() => {
+  const handleAjaxUpload = useEventCallback((skipPendingApprovals = false) => {
     fileList.current.forEach(file => {
-      if (!isUploaderActive()) return;
+      if (!isUploaderActive() || file.status !== 'inited') return;
+      if (skipPendingApprovals && hasApproval(file)) return;
       const checkState = shouldUpload?.(file);
 
       if (checkState instanceof Promise) {
@@ -571,10 +571,8 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
         return;
       }
 
-      if (file.status === 'inited') {
-        uploadingCount.current++;
-        handleUploadFile(file);
-      }
+      uploadingCount.current++;
+      handleUploadFile(file);
     });
 
     cleanInputValue();
@@ -608,7 +606,7 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
 
         if (rootRef.current) {
           dispatch({ type: 'push', files: newFileList }, () => {
-            autoUpload && handleAjaxUpload();
+            autoUpload && handleAjaxUpload(true);
           });
         }
       };

@@ -314,6 +314,20 @@
   }
 }
 
+.components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--home-muted);
+  text-underline-offset: 3px;
+}
+
+.caption {
+  width: 100%;
+}
+
 .choices {
   @include controls.segments;
   margin-top: 20px;

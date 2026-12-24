@@ -40,6 +40,8 @@ DateRangePicker 用于快速输入或选择一个日期和时间范围。
 
 ### 一键选值
 
+启用 `oneTap` 后，单击一次即提交完整的日期范围。未自定义 `hoverRange` 时，范围为所选日期当天的开始时间至结束时间。如需让结束日期可选，请使用两个独立的 DatePicker，并在应用中分别管理起止值。
+
 <!--{include:`one-tap.md`}-->
 
 ### 显示周数
@@ -187,7 +189,7 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 | onOk                 | (value: [Date, Date]) => void                                   | 点击 "确定" 按钮后的回调函数                                                 |             |
 | onOpen               | () => void                                                      | 打开回调函数                                                                 |             |
 | onSelect             | (data:Date) => void                                             | 选择日期的回调函数                                                           |             |
-| onShortcutClick      | (shortcut: Range, event) => void                                | 点击快捷项的回调函数                                                         |             |
+| onShortcutClick      | [ShortcutClick](#code-ts-range-code)                                | 点击快捷项的回调函数                                                         |             |
 | openOnInputClick     | boolean `(true)`                                                | 设为 false 时，点击输入框仅编辑，使用独立按钮打开浮层                                           | ![][6.3.0]  |
 | open                 | boolean                                                         | 打开 (受控)                                                                  |             |
 | placeholder          | string                                                          | 没有值时候默认显示内容                                                       |             |
@@ -208,7 +210,18 @@ const { combine, allowedMaxDays, beforeToday } = DateRangePicker;
 | weekStart            | 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 `(0)`                           | 一周的第一天索引 (0 - 星期日)。如果设置了 `isoWeek`，则忽略此属性            | ![][5.62.0] |
 
 <!--{include:(_common/types/placement.md)}-->
-<!--{include:(_common/types/range.md)}-->
+
+#### `ts:Range`
+
+```ts
+import type { DateRangePickerProps } from 'rsuite';
+
+type Range = NonNullable<DateRangePickerProps['ranges']>[number];
+type ShortcutClick = NonNullable<DateRangePickerProps['onShortcutClick']>;
+```
+
+快捷项的 `value` 可以是日期对（`[Date, Date]`）、`null`，或者根据可选的当前日期范围返回日期对或 `null` 的函数。`ShortcutClick` 是 `onShortcutClick` 的独立回调类型。
+
 <!--{include:(_common/types/month-dropdown-props.md)}-->
 
 ### `ts:DisabledDateFunction`

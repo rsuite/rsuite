@@ -104,7 +104,7 @@ TimePicker 是一个允许用户选择时间值的组件。
 | onExiting       | () => void                                             | 退出中动画过渡的回调函数                           |
 | onOk            | (value: [Date, Date]) => void                          | 点击 "确定" 按钮后的回调函数                       |
 | onOpen          | () => void                                             | 打开回调函数                                       |
-| onShortcutClick | (shortcut: Range, event) => void                       | 点击快捷项的回调函数                               |
+| onShortcutClick | [ShortcutClick](#code-ts-range-code)                       | 点击快捷项的回调函数                               |
 | openOnInputClick | boolean `(true)`                                       | 设为 false 时，点击输入框仅编辑，使用独立按钮打开浮层                 |
 | open            | boolean                                                | 打开 (受控)                                        |
 | placeholder     | string                                                 | 没有值时候默认显示内容                             |
@@ -117,4 +117,15 @@ TimePicker 是一个允许用户选择时间值的组件。
 | value           | [Date, Date] \| null                                   | 当前值（受控）                                     |
 
 <!--{include:(_common/types/placement.md)}-->
-<!--{include:(_common/types/range.md)}-->
+
+#### `ts:Range`
+
+```ts
+import type { TimeRangePickerProps } from 'rsuite';
+
+type Range = NonNullable<TimeRangePickerProps['ranges']>[number];
+type ShortcutClick = NonNullable<TimeRangePickerProps['onShortcutClick']>;
+```
+
+快捷项的 `value` 可以是日期对（`[Date, Date]`）、`null`，或者根据可选的当前日期范围返回日期对或 `null` 的函数。`ShortcutClick` 是 `onShortcutClick` 的独立回调类型。
+
