@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import kebabCase from 'lodash/kebabCase';
 import { FaGithub } from 'react-icons/fa';
 import { LuArrowRight, LuArrowUpRight, LuMaximize2, LuMonitor, LuTerminal } from 'react-icons/lu';
 import { SiStackblitz } from 'react-icons/si';
@@ -120,6 +121,14 @@ function LocalSetup({
             ? '建议安装 Git 和 Node.js 22.12 或更高版本。复制命令并在终端运行，然后打开终端显示的本地地址。'
             : 'With Git and Node.js 22.12+ installed, run these commands and open the local URL printed in your terminal.'}
         </p>
+        <nav className={styles.components} aria-label={zh ? '相关组件' : 'Related components'}>
+          <span className={styles.caption}>{zh ? '相关组件' : 'Related components'}</span>
+          {selected.components.map(name => (
+            <Link key={name} href={`/components/${kebabCase(name)}`}>
+              {name}
+            </Link>
+          ))}
+        </nav>
       </div>
       <div className={styles.console} dir="ltr">
         <div>

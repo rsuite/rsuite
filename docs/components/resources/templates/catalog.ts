@@ -8,6 +8,7 @@ export function getTemplates(zh: boolean) {
         : 'Compare traffic by source, export reports and explore member profiles, project setup and sign-in.',
       framework: 'Next.js',
       version: 6,
+      components: ['DateRangePicker', 'Table', 'RadioTile'],
       screens: [
         { id: 'dashboard', label: zh ? '仪表盘' : 'Dashboard' },
         { id: 'members', label: zh ? '成员管理' : 'Members' },
@@ -19,10 +20,11 @@ export function getTemplates(zh: boolean) {
       id: 'project',
       title: zh ? '项目管理' : 'Project management',
       summary: zh
-        ? '查看项目风险，拖动看板任务更新进度，结合日历和团队工作量安排交付。'
-        : 'Spot at-risk projects, move tasks on a Kanban board and check deadlines against team capacity.',
+        ? '按负责人和优先级筛选看板任务，拖动卡片更新进度，结合日历和团队工作量安排交付。'
+        : 'Filter tasks by owner and priority, move cards on a Kanban board and check deadlines against team capacity.',
       framework: 'React Router',
       version: 6,
+      components: ['CheckPicker', 'DatePicker', 'Progress'],
       screens: [
         { id: 'boards', label: zh ? '项目总览' : 'Projects' },
         { id: 'kanban', label: zh ? '任务看板' : 'Kanban' },
@@ -38,6 +40,7 @@ export function getTemplates(zh: boolean) {
         : 'Triage tickets by priority, assign a teammate, add private notes and send saved replies.',
       framework: 'Vite',
       version: 6,
+      components: ['SelectPicker', 'Avatar', 'SegmentedControl'],
       screens: [
         { id: 'inbox', label: zh ? '收件箱' : 'Inbox' },
         { id: 'notes', label: zh ? '内部备注' : 'Notes' },
@@ -49,10 +52,11 @@ export function getTemplates(zh: boolean) {
       id: 'storefront',
       title: zh ? '电商店铺' : 'Storefront',
       summary: zh
-        ? '浏览商品、切换配色，按库存调整购物车数量，模拟配送或到店自提。'
-        : 'Browse products, choose colors, check stock and try a demo checkout with delivery or pickup.',
+        ? '按类别和颜色筛选商品，查看库存和免邮进度，模拟配送或到店自提。'
+        : 'Filter by category and color, check stock and track free delivery or choose pickup at checkout.',
       framework: 'Vite',
       version: 6,
+      components: ['SelectPicker', 'Drawer', 'SegmentedControl'],
       screens: [
         { id: 'shop', label: zh ? '商品列表' : 'Shop' },
         { id: 'product', label: zh ? '商品详情' : 'Product' },
