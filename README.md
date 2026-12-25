@@ -72,7 +72,7 @@ More guides on how to get started are available [here](https://rsuitejs.com/guid
 It's the https://rsuitejs.com website for the latest version of React Suite. For older versions head over here:
 
 - [5.x documentation](https://v5.rsuitejs.com/)
-- [4.x documentation](https://v4.rsuitejs.com/)
+- [4.x documentation source (v4.11.1)](https://github.com/rsuite/rsuite/tree/v4.11.1/docs) (hosted documentation unavailable)
 - [3.x documentation](https://v3.rsuitejs.com/)
 
 The previous major version 5.x will no longer receive new features,
