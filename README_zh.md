@@ -70,7 +70,7 @@ function App() {
 https://rsuitejs.com 是 React Suite 的最新版本的网站。有关旧版本，请访问这里。
 
 - [5.x 版本文档](https://v5.rsuitejs.com/)
-- [4.x 版本文档](https://v4.rsuitejs.com/)
+- [4.x 文档源码（v4.11.1）](https://github.com/rsuite/rsuite/tree/v4.11.1/docs)（在线文档暂不可用）
 - [3.x 版本文档](https://v3.rsuitejs.com/)
 
 v5 将不再添加新特性，我们推荐你升级到最新的 v6 版本。v5 的功能修复仍会在一段时间内提供支持，安全修复也会支持，直到 v7 开始开发。
