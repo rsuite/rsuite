@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import intersection from 'lodash/intersection';
 import isUndefined from 'lodash/isUndefined';
 import { getNodeParentKeys } from '../utils/getNodeParentKeys';
 import { isSearching } from '../utils/isSearching';
@@ -12,12 +11,8 @@ import type { TreeNode, TreeNodeMap } from '@/internals/Tree/types';
 /**
  * Determines whether a node should be shown based on the expanded state of its parent nodes.
  */
-function shouldShowNodeByParentExpanded<T>(expandItemValues: T[] = [], parentKeys: T[] = []) {
-  const intersectionKeys = intersection(expandItemValues, parentKeys);
-  if (intersectionKeys.length === parentKeys.length) {
-    return true;
-  }
-  return false;
+function shouldShowNodeByParentExpanded<T>(expandedValues: Set<T>, parentKeys: T[]) {
+  return parentKeys.every(key => expandedValues.has(key));
 }
 
 function useVirtualizedTreeData(
@@ -38,19 +33,20 @@ function useVirtualizedTreeData(
   return useCallback((): TreeNode[] => {
     const { cascade, searchKeyword, expandItemValues, disabledItemValues = [] } = options;
     const searching = isSearching(searchKeyword);
+    const expandedValues = new Set(expandItemValues);
     const positions = getTreeNodePositions(data, childrenKey, searching);
 
     return UNSAFE_flattenTree(data, childrenKey, (node: any) => {
       let formatted = {};
       const curNode = nodes?.[node.refKey];
-      const parentKeys = getNodeParentKeys(nodes, curNode, valueKey);
+      const parentKeys = getNodeParentKeys<string | number>(nodes, curNode, valueKey);
       /**
        * When using virtualized,
        * if the parent node is collapsed, the child nodes should be hidden
        * avoid component height calculation errors
        */
       let visible = curNode?.parent
-        ? shouldShowNodeByParentExpanded(expandItemValues, parentKeys)
+        ? shouldShowNodeByParentExpanded(expandedValues, parentKeys)
         : true;
 
       // Controlled searches also respect collapsed ancestors.
