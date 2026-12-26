@@ -95,4 +95,19 @@ describe('constructFlatSchema', () => {
       );
     });
   });
+  it('sizes a positional array against every row of its homogeneous parent', async () => {
+    const required = StringType().isRequired();
+    const values = {
+      groups: [{ tags: ['', 'valid'] }, { tags: ['', 'valid', ''] }]
+    };
+    const model = SchemaModel(constructFlatSchema({ 'groups[0].tags[1]': required }, values));
+
+    expect(model.check(values).groups?.hasError).toBe(false);
+    expect((await model.checkAsync(values)).groups?.hasError).toBe(false);
+
+    // The registered nested rule still applies in every homogeneous parent row.
+    const invalid = { groups: [{ tags: ['', 'valid'] }, { tags: ['', '', ''] }] };
+    expect(model.check(invalid).groups?.hasError).toBe(true);
+    expect((await model.checkAsync(invalid)).groups?.hasError).toBe(true);
+  });
 });
