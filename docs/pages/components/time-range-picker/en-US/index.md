@@ -104,7 +104,7 @@ Tab moves between time columns. Use Up and Down to change the time, Home and End
 | onExiting       | () => void                                             | Callback fired as the overlay begins to transition out                              |             |
 | onOk            | (value: [Date, Date]) => void                          | Callback fired when clicked OK button                                               |             |
 | onOpen          | () => void                                             | Callback fired when open component                                                  |             |
-| onShortcutClick | [ShortcutClick](#code-ts-range-code)                       | Callback fired when shortcut clicked                                                |             |
+| onShortcutClick | `(range: DateOptionPreset<DateRange>, event: React.MouseEvent) => void`                       | Callback fired when shortcut clicked. See [ShortcutClick](#code-ts-range-code).                                                |             |
 | openOnInputClick | boolean `(true)`                                       | Set to false to edit the input and open the popup with a separate button            | ![][6.3.0]  |
 | open            | boolean                                                | whether open the component                                                          |             |
 | placeholder     | string                                                 | Setting placeholders                                                                |             |
