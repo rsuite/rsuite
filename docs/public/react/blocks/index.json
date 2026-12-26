@@ -1,0 +1,646 @@
+[
+  {
+    "id": "revenue",
+    "group": "analytics",
+    "title": "Revenue overview",
+    "zhTitle": "营收看板",
+    "description": "Compare revenue, orders and new customers.",
+    "zh": "对比营收、订单与上期趋势。",
+    "hint": [
+      "Switch the date window or select a metric to redraw the chart.",
+      "切换时间和指标，查看本期与上期曲线。"
+    ],
+    "components": ["Stat", "SelectPicker", "Tag", "Box", "Stack", "Text", "Heading", "Card"],
+    "keywords": ["dashboard", "line", "chart", "营收", "经营", "仪表盘", "折线图", "分析"],
+    "implementation": [
+      "Each Stat acts as a metric button. SelectPicker sets the time range for both series.",
+      "用 Stat 展示数值和趋势，点击切换指标。SelectPicker 同时调整本期和上期的时间范围。"
+    ]
+  },
+  {
+    "id": "wallet",
+    "group": "finance",
+    "title": "Card & transactions",
+    "zhTitle": "银行卡与交易",
+    "description": "Review account activity and freeze a card.",
+    "zh": "查看收支明细，冻结或恢复卡片。",
+    "hint": [
+      "Filter credits and debits. Freeze the sample card to see its locked state.",
+      "筛选收支，体验冻结和解冻示例卡片。"
+    ],
+    "components": [
+      "SegmentedControl",
+      "List",
+      "Toggle",
+      "Stat",
+      "Avatar",
+      "Tag",
+      "Box",
+      "Stack",
+      "Text",
+      "Heading",
+      "Card"
+    ],
+    "keywords": ["billing", "payment", "card", "finance", "财务", "支付", "账单", "流水"],
+    "implementation": [
+      "SegmentedControl filters the List of transactions. Toggle changes the card status independently.",
+      "SegmentedControl 筛选 List 中的交易记录，Toggle 独立控制卡片状态。"
+    ]
+  },
+  {
+    "id": "project-board",
+    "group": "work",
+    "title": "Project board",
+    "zhTitle": "项目看板",
+    "description": "Move tasks through a release sprint.",
+    "zh": "创建任务并推进迭代。",
+    "hint": [
+      "Add a task or use the arrows on each card to change its stage.",
+      "添加任务，使用卡片上的箭头改变状态。"
+    ],
+    "components": [
+      "Card",
+      "Progress",
+      "Badge",
+      "Modal",
+      "Avatar",
+      "Tag",
+      "Button",
+      "Box",
+      "Input",
+      "Stack",
+      "Heading",
+      "Text"
+    ],
+    "keywords": ["kanban", "todo", "项目管理", "任务", "看板", "协同"],
+    "implementation": [
+      "Moving a task Card updates the Badge on each column and the overall Progress bar.",
+      "任务 Card 跨列移动时，各列的 Badge 计数和整组任务的 Progress 进度同步更新。"
+    ]
+  },
+  {
+    "id": "cart",
+    "group": "commerce",
+    "title": "Shopping bag",
+    "zhTitle": "购物车",
+    "description": "Edit quantities, shipping and discounts.",
+    "zh": "调整数量、配送和折扣。",
+    "hint": [
+      "Try STUDIO10, choose a delivery speed and place a sample order.",
+      "输入 STUDIO10，选择配送方式并提交模拟订单。"
+    ],
+    "components": [
+      "NumberInput",
+      "RadioGroup",
+      "List",
+      "Tag",
+      "Button",
+      "Box",
+      "Heading",
+      "Input",
+      "Radio",
+      "Stack",
+      "Text",
+      "Card"
+    ],
+    "keywords": ["checkout", "basket", "store", "电商", "结算", "购物车", "优惠"],
+    "implementation": [
+      "Each List item has a NumberInput for quantity. RadioGroup sets the shipping fee before checkout.",
+      "在 List 每一行用 NumberInput 调整数量，再根据 RadioGroup 选中的配送方式计算运费。"
+    ]
+  },
+  {
+    "id": "traffic",
+    "group": "analytics",
+    "title": "Acquisition channels",
+    "zhTitle": "流量来源",
+    "description": "Compare visits and conversions across five channels.",
+    "zh": "分析五个渠道的访问量与转化。",
+    "hint": [
+      "Switch metrics, then select a channel to isolate its share.",
+      "切换指标，点击渠道聚焦其占比。"
+    ],
+    "components": ["SegmentedControl", "Button", "Box", "Stack", "Text", "Heading", "Card"],
+    "keywords": [
+      "pie",
+      "donut",
+      "analytics",
+      "chart",
+      "traffic",
+      "marketing",
+      "渠道",
+      "饼图",
+      "营销"
+    ],
+    "implementation": [
+      "SegmentedControl switches metrics. Each channel Button highlights the corresponding SVG arc.",
+      "用 SegmentedControl 切换指标，点击渠道 Button 可高亮对应的 SVG 圆弧。"
+    ]
+  },
+  {
+    "id": "schedule",
+    "group": "work",
+    "title": "Meeting planner",
+    "zhTitle": "日程安排",
+    "description": "Book open time slots across a working week.",
+    "zh": "选择空闲时间，预约团队会议。",
+    "hint": [
+      "Choose a weekday and a free half hour. Confirm or cancel your booking.",
+      "选择工作日和时段，确认预约或取消。"
+    ],
+    "components": [
+      "SegmentedControl",
+      "Button",
+      "Avatar",
+      "Tag",
+      "Box",
+      "Heading",
+      "Stack",
+      "Text",
+      "Card"
+    ],
+    "keywords": ["calendar", "meeting", "booking", "日历", "预约", "排期"],
+    "implementation": [
+      "Changing the day in SegmentedControl clears the selection. Busy times use disabled Buttons.",
+      "切换 SegmentedControl 中的日期时清空已选时段，已占用的时间用禁用态 Button 显示。"
+    ]
+  },
+  {
+    "id": "order-filters",
+    "group": "commerce",
+    "title": "Order management",
+    "zhTitle": "订单管理",
+    "description": "Filter recent orders and inspect payment status.",
+    "zh": "组合日期和付款状态，核对订单。",
+    "hint": [
+      "Filter orders by date and status, then open a row for details.",
+      "按日期和状态筛选，点击订单号查看详情。"
+    ],
+    "components": [
+      "Table",
+      "DateRangePicker",
+      "CheckPicker",
+      "Modal",
+      "Tag",
+      "Button",
+      "EmptyState",
+      "Heading",
+      "Stack",
+      "Text",
+      "Card",
+      "Box",
+      "useMediaQuery"
+    ],
+    "keywords": ["订单筛选", "filters", "orders", "table", "订单", "电商", "表格"],
+    "implementation": [
+      "DateRangePicker and CheckPicker filter the same Table data. The paid total follows the visible rows.",
+      "DateRangePicker 与 CheckPicker 共同筛选 Table 数据，实收金额只统计筛选结果中的已付款订单。"
+    ]
+  },
+  {
+    "id": "registration-form",
+    "group": "settings",
+    "title": "Account registration",
+    "zhTitle": "账号注册",
+    "description": "Validate a new account and handle duplicate emails.",
+    "zh": "校验注册信息并拦截重复邮箱。",
+    "hint": [
+      "Try taken@example.com, then submit a different address.",
+      "用 taken@example.com 测试占用提示，然后换一个邮箱。"
+    ],
+    "components": [
+      "Form",
+      "Schema",
+      "Message",
+      "Button",
+      "Box",
+      "Heading",
+      "Stack",
+      "Card",
+      "Text"
+    ],
+    "keywords": ["signup", "onboarding", "sign", "up", "注册表单", "登录", "异步", "校验"],
+    "implementation": [
+      "Form validates the fields with Schema before submitting. Message displays a simulated server error.",
+      "Form 在提交前用 Schema 校验字段，Message 展示模拟服务端返回的邮箱占用错误。"
+    ]
+  },
+  {
+    "id": "shipment",
+    "group": "commerce",
+    "title": "Shipment tracker",
+    "zhTitle": "物流跟踪",
+    "description": "Follow a parcel across a delivery route.",
+    "zh": "在路线图上追踪包裹进度。",
+    "hint": [
+      "Switch shipments and select a checkpoint to locate it on the route.",
+      "切换包裹，点击运输节点查看对应位置。"
+    ],
+    "components": [
+      "Timeline",
+      "SelectPicker",
+      "Tag",
+      "Button",
+      "Box",
+      "Stack",
+      "Text",
+      "Heading",
+      "Card"
+    ],
+    "keywords": ["物流", "快递", "地图", "tracking", "logistics", "map"],
+    "implementation": [
+      "SelectPicker chooses the parcel. Timeline and the route map share the selected stop.",
+      "SelectPicker 切换包裹，Timeline 与路线图共享当前选中的物流节点。"
+    ]
+  },
+  {
+    "id": "inbox",
+    "group": "work",
+    "title": "Support inbox",
+    "zhTitle": "客服收件箱",
+    "description": "Reply to customers and resolve tickets.",
+    "zh": "回复客户并处理工单。",
+    "hint": [
+      "Select a conversation, send a reply, then resolve or reopen the ticket.",
+      "选择会话，回复后关闭或重新打开工单。"
+    ],
+    "components": ["Avatar", "Input", "Tag", "Button", "Stack", "Text", "Heading", "Card", "Box"],
+    "keywords": ["chat", "customer", "service", "support", "inbox", "客服", "会话", "工单", "消息"],
+    "implementation": [
+      "Each conversation keeps its own Input draft. Resolving it replaces the reply controls with a Tag.",
+      "每个会话分别保存 Input 草稿，解决问题后用 Tag 标记状态并隐藏回复框。"
+    ]
+  },
+  {
+    "id": "files",
+    "group": "work",
+    "title": "Asset library",
+    "zhTitle": "素材管理",
+    "description": "Preview, filter and star creative assets.",
+    "zh": "预览设计素材并收藏常用资源。",
+    "hint": [
+      "Open a graphic to inspect it, then star it and filter by favorites.",
+      "打开素材查看大图，收藏后切换筛选。"
+    ],
+    "components": [
+      "SegmentedControl",
+      "IconButton",
+      "Modal",
+      "Button",
+      "Box",
+      "EmptyState",
+      "Stack",
+      "Heading",
+      "Card",
+      "Text"
+    ],
+    "keywords": ["files", "media", "assets", "gallery", "收藏", "资源", "素材", "文件"],
+    "implementation": [
+      "IconButton toggles each favorite. SegmentedControl filters the grid without changing the Modal preview target.",
+      "用 IconButton 切换收藏状态，SegmentedControl 筛选素材。Modal 按原始索引打开选中的作品。"
+    ]
+  },
+  {
+    "id": "member-editor",
+    "group": "team",
+    "title": "Member editor",
+    "zhTitle": "成员管理",
+    "description": "Manage a paginated directory without losing drafts.",
+    "zh": "搜索成员，编辑邮箱，保留分页和草稿。",
+    "hint": [
+      "Edit a row on page two. Toggle “Fail next save” before editing to test recovery.",
+      "在第二页开启失败模拟，修改邮箱并重试保存。"
+    ],
+    "components": [
+      "Table",
+      "Pagination",
+      "Modal",
+      "Toggle",
+      "Avatar",
+      "Tag",
+      "Button",
+      "Input",
+      "Stack",
+      "Text",
+      "Heading",
+      "Card",
+      "Box",
+      "EmptyState",
+      "useMediaQuery"
+    ],
+    "keywords": ["people", "member", "search", "编辑", "表格", "搜索", "分页", "弹窗"],
+    "implementation": [
+      "Pagination slices the filtered Table rows. Modal keeps the email draft available after a failed save.",
+      "先筛选再用 Pagination 分页展示 Table 数据，保存失败时 Modal 保留邮箱草稿。"
+    ]
+  },
+  {
+    "id": "retention",
+    "group": "analytics",
+    "title": "Retention cohorts",
+    "zhTitle": "留存分析",
+    "description": "Inspect weekly activity by signup cohort.",
+    "zh": "按注册周对比用户回访趋势。",
+    "hint": [
+      "Choose any cell to see the retained user count and rate.",
+      "点击色块查看对应周的留存人数和比例。"
+    ],
+    "components": ["Button", "Tag", "Stack", "Text", "Heading", "Card", "Box"],
+    "keywords": ["heatmap", "chart", "分析", "热力图", "用户增长"],
+    "implementation": [
+      "Each populated heatmap cell is a Button with an accessible week and rate. The Tag counts all registered users.",
+      "热力图用 Button 表示有数据的单元格，读屏时可获取周次和留存率。Tag 汇总注册人数。"
+    ]
+  },
+  {
+    "id": "plans",
+    "group": "finance",
+    "title": "Subscription plans",
+    "zhTitle": "订阅方案",
+    "description": "Compare plans and switch billing cycles.",
+    "zh": "对比订阅权益并切换付费周期。",
+    "hint": [
+      "Switch to annual billing and confirm a plan in the review dialog.",
+      "选择年付，在确认弹窗里核对账单。"
+    ],
+    "components": [
+      "Card",
+      "Toggle",
+      "Stat",
+      "Modal",
+      "Tag",
+      "Button",
+      "Box",
+      "Heading",
+      "Stack",
+      "Text"
+    ],
+    "keywords": ["saas", "pricing", "plans", "订阅", "计费", "价格", "定价"],
+    "implementation": [
+      "Toggle updates the monthly Stat on each plan Card. Modal confirms the cost for the billing period.",
+      "Toggle 更新每张套餐 Card 中的月均价格，Modal 按所选计费周期确认总额。"
+    ]
+  },
+  {
+    "id": "expenses",
+    "group": "finance",
+    "title": "Expense approvals",
+    "zhTitle": "报销审批",
+    "description": "Review receipts and approve or return each claim.",
+    "zh": "核对报销明细，审批或退回。",
+    "hint": [
+      "Review a claim, give a reason for a return, or undo a decision.",
+      "查看明细，填写退回原因或撤销决定。"
+    ],
+    "components": [
+      "Textarea",
+      "Button",
+      "Avatar",
+      "Tag",
+      "Box",
+      "Stack",
+      "Text",
+      "Heading",
+      "Card"
+    ],
+    "keywords": ["approval", "receipts", "review", "报销", "审核", "审批", "财务"],
+    "implementation": [
+      "Textarea keeps a separate note for each claim. The Return button stays disabled until a reason is entered.",
+      "Textarea 为每笔报销保留独立备注，填写原因后才能点击退回按钮。"
+    ]
+  },
+  {
+    "id": "hiring",
+    "group": "team",
+    "title": "Candidate scorecard",
+    "zhTitle": "候选人评估",
+    "description": "Record interview ratings and advance a candidate.",
+    "zh": "记录面试评分，推进招聘流程。",
+    "hint": [
+      "Select a candidate, rate each skill and submit your recommendation.",
+      "选择候选人，调整评分并提交面试结论。"
+    ],
+    "components": ["Rate", "Avatar", "Button", "Tag", "Box", "Heading", "Stack", "Text", "Card"],
+    "keywords": ["招聘", "面试", "HR", "评分", "recruiting", "people", "人事"],
+    "implementation": [
+      "Each Rate controls one interview criterion. The overall score follows the selected candidate.",
+      "每个 Rate 对应一个面试维度，平均分随当前候选人的评分变化。"
+    ]
+  },
+  {
+    "id": "uptime",
+    "group": "analytics",
+    "title": "Service health",
+    "zhTitle": "服务监控",
+    "description": "Inspect outages and subscribe to alerts.",
+    "zh": "检查服务中断并订阅告警。",
+    "hint": [
+      "Select a service to see its latest incident. Toggle notifications.",
+      "点击服务查看事故记录，切换通知。"
+    ],
+    "components": ["Toggle", "Button", "Tag", "Stack", "Heading", "Card", "Box", "Text"],
+    "keywords": ["dashboard", "status", "devops", "系统监控", "告警", "运维"],
+    "implementation": [
+      "Selecting a service Button updates its incident details. Toggle controls alerts separately.",
+      "用 Button 选择服务并查看事故记录，Toggle 单独控制告警开关。"
+    ]
+  },
+  {
+    "id": "onboarding",
+    "group": "settings",
+    "title": "Workspace setup",
+    "zhTitle": "创建工作区",
+    "description": "Configure a workspace with a step-by-step wizard.",
+    "zh": "分步设置工作区及成员邀请。",
+    "hint": [
+      "Name the workspace, add an optional teammate and review the settings.",
+      "命名工作区，可选填写邀请邮箱，确认后创建。"
+    ],
+    "components": [
+      "Steps",
+      "ColorPicker",
+      "SelectPicker",
+      "Avatar",
+      "Button",
+      "Box",
+      "Heading",
+      "Input",
+      "Message",
+      "Stack",
+      "Text",
+      "Card"
+    ],
+    "keywords": ["wizard", "stepper", "form", "表单", "向导", "步骤", "首次使用"],
+    "implementation": [
+      "Steps tracks setup progress. ColorPicker updates the workspace Avatar in the preview.",
+      "Steps 指示当前步骤，ColorPicker 选中的品牌色会即时应用到工作区 Avatar。"
+    ]
+  },
+  {
+    "id": "deals",
+    "group": "commerce",
+    "title": "Sales pipeline",
+    "zhTitle": "销售漏斗",
+    "description": "Move opportunities and project weighted revenue.",
+    "zh": "更新商机阶段和预期收入。",
+    "hint": [
+      "Change a deal stage to recalculate the forecast.",
+      "更改商机阶段，查看加权预期收入变化。"
+    ],
+    "components": [
+      "SelectPicker",
+      "Stat",
+      "List",
+      "Avatar",
+      "Tag",
+      "Stack",
+      "Text",
+      "Heading",
+      "Card",
+      "Box"
+    ],
+    "keywords": ["sales", "deals", "leads", "crm", "销售", "管道", "商机"],
+    "implementation": [
+      "Changing the stage through SelectPicker updates the probability and the weighted forecast in Stat.",
+      "在 List 中使用 SelectPicker 切换商机阶段，按成交概率重新计算 Stat 中的加权预测。"
+    ]
+  },
+  {
+    "id": "invoice",
+    "group": "finance",
+    "title": "Invoice editor",
+    "zhTitle": "发票编辑",
+    "description": "Adjust hours and calculate tax in a live invoice.",
+    "zh": "编辑工时并自动计算税费。",
+    "hint": [
+      "Change quantities, toggle tax, then download a CSV statement.",
+      "调整数量和税费，导出账单明细 CSV。"
+    ],
+    "components": [
+      "Table",
+      "NumberInput",
+      "Toggle",
+      "Button",
+      "Stack",
+      "Text",
+      "Heading",
+      "Card",
+      "Box",
+      "useMediaQuery"
+    ],
+    "keywords": ["billing", "invoice", "csv", "finance", "费用", "单据", "发票", "导出"],
+    "implementation": [
+      "NumberInput edits hours inside a Table cell. The totals and CSV use the same tax Toggle value.",
+      "在 Table 单元格中用 NumberInput 编辑工时，金额汇总和 CSV 导出共用 Toggle 的计税设置。"
+    ]
+  },
+  {
+    "id": "remote-select",
+    "group": "team",
+    "title": "Remote search",
+    "zhTitle": "远程搜索",
+    "description": "Find an assignee with cancellable queries and retry.",
+    "zh": "搜索负责人，取消旧请求并支持重试。",
+    "hint": [
+      "Search for “an” and assign Ana. Type “retry” to trigger a temporary error.",
+      "输入 an 选择 Ana，输入 retry 模拟一次失败。"
+    ],
+    "components": [
+      "useAsyncSearch",
+      "SelectPicker",
+      "Loader",
+      "Avatar",
+      "Tag",
+      "Button",
+      "Box",
+      "EmptyState",
+      "Heading",
+      "Input",
+      "Message",
+      "Stack",
+      "Text",
+      "Card"
+    ],
+    "keywords": ["assignee", "search", "负责人", "请求", "异步", "防抖"],
+    "implementation": [
+      "useAsyncSearch passes an abort signal to each search. Loader, Message and EmptyState distinguish loading, failure and no results.",
+      "useAsyncSearch 为查询提供取消信号，用 Loader、Message 和 EmptyState 分别展示加载、失败和无结果状态。"
+    ]
+  },
+  {
+    "id": "notifications",
+    "group": "settings",
+    "title": "Notification preferences",
+    "zhTitle": "消息偏好",
+    "description": "Control delivery by channel and event.",
+    "zh": "按渠道和事件配置通知。",
+    "hint": [
+      "Turn channels on or off and save. Discard restores the last saved state.",
+      "调整渠道后保存，放弃修改可恢复到上次保存的配置。"
+    ],
+    "components": [
+      "Table",
+      "Toggle",
+      "Avatar",
+      "Button",
+      "Stack",
+      "Text",
+      "Heading",
+      "Card",
+      "Box",
+      "useMediaQuery"
+    ],
+    "keywords": ["settings", "preferences", "消息", "通知", "配置", "设置"],
+    "implementation": [
+      "Each Table cell uses a Toggle for one event and channel. The draft is kept separate from the saved settings.",
+      "Table 中的每个 Toggle 对应一组事件和渠道，草稿与已保存设置分开存储。"
+    ]
+  },
+  {
+    "id": "tree-permissions",
+    "group": "team",
+    "title": "Tree permissions",
+    "zhTitle": "权限管理",
+    "description": "Grant access to eligible teams and inspect the scope.",
+    "zh": "按组织授权，排除禁用项。",
+    "hint": [
+      "Select a parent department and save to verify which leaf IDs are included.",
+      "勾选整个部门，保存后查看可授权的叶子节点 ID。"
+    ],
+    "components": [
+      "CheckTreePicker",
+      "List",
+      "Avatar",
+      "Tag",
+      "Button",
+      "Box",
+      "Heading",
+      "Stack",
+      "Text",
+      "Card"
+    ],
+    "keywords": ["权限管理", "授权", "RBAC", "access", "tree", "级联"],
+    "implementation": [
+      "CheckTreePicker reports cascaded selections. The preview List excludes locked teams before saving.",
+      "从 CheckTreePicker 获取级联选择的叶子节点，排除锁定小组后用 List 预览实际授权范围。"
+    ]
+  },
+  {
+    "id": "connections",
+    "group": "settings",
+    "title": "Integrations",
+    "zhTitle": "应用集成",
+    "description": "Browse connected apps and review access requests.",
+    "zh": "管理已连接的应用和访问范围。",
+    "hint": [
+      "Choose an app and inspect its requested access before confirming.",
+      "查看应用申请的访问范围，再确认连接或断开。"
+    ],
+    "components": ["Modal", "Avatar", "Button", "Tag", "Box", "Heading", "Stack", "Text", "Card"],
+    "keywords": ["integration", "app", "directory", "settings", "应用", "集成", "配置"],
+    "implementation": [
+      "Each app opens the same Modal with its own permissions. Only confirmation changes the connection status.",
+      "各应用共用一个 Modal，展示各自的权限范围，确认后才更新连接状态。"
+    ]
+  }
+]

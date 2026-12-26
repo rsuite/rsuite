@@ -69,11 +69,14 @@ class LLMSSimpleGenerator {
     // Getting Started
     urls.push({ section: 'Getting Started', name: 'Introduction', url: `${this.baseUrl}/guide/introduction` });
     urls.push({ section: 'Getting Started', name: 'Quick Start', url: `${this.baseUrl}/guide/usage` });
+    urls.push({ section: 'Getting Started', name: 'Design principles', url: `${this.baseUrl}/guide/design-principles` });
     urls.push({ section: 'Getting Started', name: 'Composition', url: `${this.baseUrl}/guide/composition` });
     urls.push({ section: 'Getting Started', name: 'Accessibility', url: `${this.baseUrl}/guide/accessibility` });
     urls.push({ section: 'Getting Started', name: 'Migration to v6', url: `${this.baseUrl}/guide/migration-v6` });
 
     // AI for Agents
+    urls.push({ section: 'AI for Agents', name: 'Connect AI', url: `${this.baseUrl}/guide/connect-ai` });
+    urls.push({ section: 'AI for Agents', name: 'DESIGN.md', url: `${this.baseUrl}/react/DESIGN.md` });
     urls.push({ section: 'AI for Agents', name: 'LLMs.txt', url: `${this.baseUrl}/guide/llms` });
     urls.push({ section: 'AI for Agents', name: 'MCP Server', url: `${this.baseUrl}/guide/mcp-server` });
     urls.push({ section: 'AI for Agents', name: 'Agent Skills', url: `${this.baseUrl}/guide/skills` });
@@ -139,6 +142,8 @@ class LLMSSimpleGenerator {
       readFileSync(path.join(__dirname, '../public/react/recipes/index.json'), 'utf8')
     );
     return [
+      { section: 'Resources', name: 'Blocks', url: `${this.baseUrl}/resources/blocks` },
+      { section: 'Resources', name: 'Theme builder', url: `${this.baseUrl}/resources/theme-builder` },
       { section: 'Resources', name: 'Templates', url: `${this.baseUrl}/resources/templates` },
       { section: 'Resources', name: 'Icons', url: `${this.baseUrl}/resources/icons` },
       { section: 'Resources', name: 'Design Resources', url: `${this.baseUrl}/resources/design` },

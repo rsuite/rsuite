@@ -2,6 +2,8 @@
 
 Explore 90 shades across nine color families. Select a swatch to check contrast and copy its CSS variable.
 
+[Open theme builder](/resources/theme-builder)
+
 <!--{include:<color-explorer>}-->
 
 ## Choosing a token

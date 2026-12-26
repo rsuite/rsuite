@@ -2,6 +2,8 @@
 
 选择品牌色，生成 10 档色阶，在 React Suite 组件上预览配色效果。
 
+[打开主题编辑器](/zh/resources/theme-builder)
+
 <!--{include:<palette-editor>}-->
 
 ## 使用调色板

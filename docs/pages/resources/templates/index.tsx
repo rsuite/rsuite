@@ -174,6 +174,9 @@ function TemplateGallery() {
           <LuTerminal aria-hidden />
           {zh ? '本地运行' : 'Run locally'}
         </a>
+        <Link href="/resources/blocks">
+          {zh ? '业务模块' : 'Blocks'} <LuArrowRight aria-hidden />
+        </Link>
         <Link href="/resources/examples">
           {zh ? '更多示例' : 'More examples'} <LuArrowRight aria-hidden />
         </Link>

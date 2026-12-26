@@ -1,5 +1,7 @@
 # 参与贡献到 RSUITE
 
+评审界面变更时请参考[组件设计检查清单](docs/component-design-checklist.md)。
+
 RSUITE 在提供给开发者服务的同时也希望能得到社区的帮助。本篇文章介绍您如何帮助 RSUITE 做的更好，贡献自己的一份力量。
 
 ## 开发

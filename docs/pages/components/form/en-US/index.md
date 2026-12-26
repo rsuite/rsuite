@@ -6,6 +6,8 @@ A set of components and models that process form data.
 
 <!--{include:<import-guide>}-->
 
+[Block · Account registration](/resources/blocks/?block=registration-form)
+
 - **Basic**:
   - `Form`: Used to define forms that support data validation.
   - `Form.Label`: Title corresponding to the form field.

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { LuArrowUpRight, LuCode2, LuLayoutGrid, LuPenTool } from 'react-icons/lu';
 import Link from '@/components/Link';
 import Page from '@/components/layout/Page';
+import BlocksArt from '@/components/resources/blocks/BlocksArt';
 import DesignArt from '@/components/resources/design/DesignArt';
 import CodeWindow from '@/components/resources/examples/CodeWindow';
 import { Charts } from '@/components/thumbnails/dataDisplay';
@@ -55,6 +56,12 @@ function Colors() {
 const palette = getPalette('#795BFF');
 
 const previews = {
+  blocks: {
+    group: 'code',
+    en: 'Explore 24 interactive examples and copy the TypeScript into your project.',
+    zh: '体验 24 个业务场景，复制 TypeScript 源码到项目中。',
+    Art: BlocksArt
+  },
   templates: {
     group: 'code',
     en: 'Explore admin, project, support and storefront templates in light and dark themes.',
@@ -84,6 +91,12 @@ const previews = {
     en: 'Browse 90 shades, check contrast and copy CSS variables.',
     zh: '浏览九组色阶，检查对比度并复制 CSS 变量。',
     Art: Colors
+  },
+  'theme-builder': {
+    group: 'design',
+    en: 'Preview colors and density on real forms and tables.',
+    zh: '在真实表单和表格上预览配色与信息密度。',
+    Art: () => <SwatchStack palette={getPalette('#12AB8B')} />
   },
   palette: {
     group: 'design',

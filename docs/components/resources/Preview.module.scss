@@ -1,0 +1,25 @@
+.gallery {
+  min-height: 450px;
+  padding: clamp(12px, 3vw, 32px);
+
+  @media (max-width: 316px) {
+    padding-inline: 0;
+  }
+  background: color-mix(in srgb, var(--rs-text-primary) 4%, var(--rs-body));
+}
+.preview {
+  &,
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
+  min-height: 480px;
+  background: color-mix(
+    in srgb,
+    var(--rs-primary-500) 2%,
+    color-mix(in srgb, var(--rs-text-primary) 3%, var(--rs-body))
+  );
+  color: var(--rs-text-primary);
+  padding: clamp(12px, 3.1vw, 28px);
+}

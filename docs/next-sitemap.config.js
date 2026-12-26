@@ -6,7 +6,7 @@ module.exports = {
   outDir: 'public',
 
   // Exclude internal pages and example pages
-  exclude: ['/404', '/500', '/_error', '/api/*', '*/examples/*', '*/_components/*'],
+  exclude: ['*/resources/preview*', '/404', '/500', '/_error', '/api/*', '*/examples/*', '*/_components/*'],
 
   // Transform function to customize each URL entry
   transform: async (config, path) => {

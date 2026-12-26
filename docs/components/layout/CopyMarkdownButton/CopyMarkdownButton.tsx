@@ -5,6 +5,7 @@ import { FaMarkdown, FaCheck } from 'react-icons/fa';
 import ArrowDownIcon from '@rsuite/icons/ArrowDown';
 import { SiOpenai, SiAnthropic } from 'react-icons/si';
 import { BsFiletypeTxt } from 'react-icons/bs';
+import components from '@/component.config.json';
 import copy from 'copy-to-clipboard';
 import { useApp } from '@/hooks/useApp';
 import styles from './CopyMarkdownButton.module.scss';
@@ -16,6 +17,7 @@ interface CopyMarkdownButtonProps {
 
 export default function CopyMarkdownButton({ category, pageName }: CopyMarkdownButtonProps) {
   const {
+    language,
     locales: { docs }
   } = useApp();
   const [status, setStatus] = React.useState<'copyPage' | 'copied' | 'copyError'>('copyPage');
@@ -41,6 +43,34 @@ export default function CopyMarkdownButton({ category, pageName }: CopyMarkdownB
     }
   };
 
+  const copyPrompt = () => {
+    const url = 'https://rsuitejs.com/' + category + '/' + pageName + '/';
+    const name =
+      components
+        .flatMap<{ id: string; name: string }>(group => group.children || [])
+        .find(item => item.id === pageName)?.name || pageName;
+    const task =
+      language === 'zh'
+        ? '使用 React 和 TypeScript 按官方文档实现 ' +
+          name +
+          ' 示例。使用当前版本支持的属性，提供可运行代码并验证键盘操作。'
+        : 'Build a runnable React and TypeScript example for ' +
+          name +
+          '. Use documented props for this version and verify keyboard interaction.';
+    setStatus(
+      copy(
+        [
+          task,
+          'rsuite@' + process.env.VERSION,
+          url,
+          'https://rsuitejs.com/page-md/' + category + '/' + pageName + '.md'
+        ].join('\\n')
+      )
+        ? 'copied'
+        : 'copyError'
+    );
+  };
+
   const renderMenu = ({ onClose, left, top, className }: any, ref: any) => {
     const handleSelect = () => {
       onClose?.();
@@ -56,6 +86,11 @@ export default function CopyMarkdownButton({ category, pageName }: CopyMarkdownB
     return (
       <Popover ref={ref} className={className} style={{ left, top }} full>
         <Menu onSelect={handleSelect}>
+          {category === 'components' && (
+            <Menu.Item eventKey="prompt" onClick={copyPrompt}>
+              {language === 'zh' ? '复制提示词' : 'Copy prompt'}
+            </Menu.Item>
+          )}
           <Menu.Item
             eventKey="view"
             icon={<FaMarkdown />}
@@ -85,6 +120,9 @@ export default function CopyMarkdownButton({ category, pageName }: CopyMarkdownB
             Open in Claude
           </Menu.Item>
           <Menu.Separator />
+          <Menu.Item eventKey="connect" as={Link} href="/guide/connect-ai">
+            {language === 'zh' ? '连接 AI' : 'Connect AI'}
+          </Menu.Item>
           <Menu.Item eventKey="mcp" icon={<SiOpenai />} as={Link} href={`/guide/mcp-server`}>
             Use MCP Server
           </Menu.Item>

@@ -152,6 +152,9 @@ class LLMSGenerator {
    * Process special directives like import-guide
    */
   async processSpecialDirective(directive, filePath) {
+    const tool = require('./tool-markdown')(directive);
+    if (tool) return tool;
+
     if (directive === 'import-guide') {
       return await this.generateImportGuide(filePath);
     }
@@ -306,6 +309,9 @@ class LLMSGenerator {
   extractSectionInfo(relativePath) {
     const parts = relativePath.split(path.sep);
 
+    if (parts[0] === 'resources') {
+      return { section: 'Resources', topic: parts[1], category: 'resource', isMainDoc: true };
+    }
     if (parts.includes('guide')) {
       const guideIndex = parts.indexOf('guide');
       const topic = parts[guideIndex + 1];
@@ -461,6 +467,10 @@ ${file.content}
 
     // Walk through all files
     const files = await this.walkDirectory(this.docsPath);
+    for (const id of ['blocks', 'theme-builder']) {
+      const relativePath = 'resources/' + id + '/en-US/index.md';
+      files.push({ fullPath: path.join(this.docsPath, relativePath), relativePath, name: 'index.md' });
+    }
     console.log(`📄 Found ${files.length} markdown files`);
 
     // Process all files

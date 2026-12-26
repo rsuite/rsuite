@@ -2,6 +2,8 @@
 
 浏览 9 个色系的 90 种颜色。选中色块，检查文字对比度，复制对应的 CSS 变量。
 
+[打开主题编辑器](/zh/resources/theme-builder)
+
 <!--{include:<color-explorer>}-->
 
 ## 选择变量

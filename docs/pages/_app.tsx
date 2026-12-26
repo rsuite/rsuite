@@ -130,4 +130,12 @@ function App({ Component, pageProps }: AppProps) {
   );
 }
 
-export default App;
+// Keep preview theme and direction changes out of the documentation site's storage.
+export default function DocsApp(props: AppProps) {
+  const { Component, pageProps, router } = props;
+  return router.pathname === '/resources/preview' ? (
+    <Component {...pageProps} />
+  ) : (
+    <App {...props} />
+  );
+}

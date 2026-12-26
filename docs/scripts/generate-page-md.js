@@ -152,6 +152,9 @@ class MarkdownGenerator {
    * Process special directives like import-guide
    */
   async processSpecialDirective(directive, page) {
+    const tool = require('./tool-markdown')(directive);
+    if (tool) return tool;
+
     if (directive === 'import-guide') {
       return await this.generateImportGuide(page.path);
     }

@@ -6,6 +6,8 @@ For a single data selection, support grouping.
 
 <!--{include:<import-guide>}-->
 
+[Block · Remote search](/resources/blocks/?block=remote-select)
+
 ## Examples
 
 ### Basic

@@ -6,6 +6,8 @@ DateRangePicker is used to quickly enter or pick a date and time range.
 
 <!--{include:<import-guide>}-->
 
+[Block · Order filters](/resources/blocks/?block=order-filters)
+
 ## Examples
 
 ### Basic

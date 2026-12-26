@@ -95,3 +95,15 @@ export function getPalette(primaryColor: string) {
 }
 
 export default getPalette;
+
+export function createScale(color: string) {
+  // A neutral has no hue. Adding saturation to it would turn the darker shades red.
+  const neutral = tinycolor(color).toHsv().s === 0;
+  return getPalette(color).map(item => {
+    const offset = Number(item.level) - 500;
+    const hex = neutral
+      ? tinycolor.mix(color, offset < 0 ? '#fff' : '#000', Math.abs(offset) / 5).toHexString()
+      : item.hex;
+    return { ...item, hex: hex.toUpperCase() };
+  });
+}

@@ -2,6 +2,8 @@
 
 Generate ten shades from a brand color and try them on React Suite components.
 
+[Open theme builder](/resources/theme-builder)
+
 <!--{include:<palette-editor>}-->
 
 ## Using your palette

@@ -1,0 +1,100 @@
+.example {
+  border: 1px solid var(--home-line);
+  border-radius: 12px;
+  background: var(--home-panel);
+  color: var(--home-title);
+  margin-block: 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  --inset: clamp(12px, 2vw, 22px);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px var(--inset);
+}
+.picker {
+  flex: 0 1 260px;
+  min-width: 0;
+}
+.comparison {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: end;
+  th,
+  td {
+    border-top: 1px solid var(--home-line);
+    padding: 10px var(--inset);
+    text-align: inherit;
+    vertical-align: middle;
+  }
+  th {
+    font-weight: 500;
+  }
+  th:first-child {
+    text-align: start;
+  }
+  thead {
+    color: var(--home-body);
+    font-size: 13px;
+  }
+  td:last-child {
+    width: 46%;
+  }
+}
+.metric {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+  font-weight: 600;
+  bdi {
+    min-width: 5ch;
+  }
+}
+.track {
+  flex: 1;
+  background: var(--home-selected);
+  border-radius: 3px;
+  span {
+    display: block;
+    height: 8px;
+    background: var(--home-accent);
+    border-radius: inherit;
+  }
+}
+.note {
+  padding: 12px var(--inset);
+  border-block-start: 1px solid var(--home-line);
+  background: var(--home-bg);
+  border-radius: 0 0 12px 12px;
+  color: var(--home-body);
+  strong {
+    color: var(--home-title);
+  }
+}
+@media (max-width: 600px) {
+  .comparison {
+    font-size: 13px;
+    td:last-child {
+      width: 34%;
+    }
+    th,
+    td {
+      padding-inline: 6px;
+    }
+    th:first-child {
+      padding-inline-start: var(--inset);
+    }
+    :is(th, td):last-child {
+      padding-inline-end: var(--inset);
+    }
+  }
+  .metric {
+    gap: 4px;
+  }
+}

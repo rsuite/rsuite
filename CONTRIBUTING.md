@@ -1,5 +1,7 @@
 # Contributing to RSUITE
 
+Use the [component design checklist](docs/component-design-checklist.md) when reviewing UI changes.
+
 Rsuite wants to get help from the community while providing a developer service.
 
 This article describes how you can help rsuite do a better job and contribute with your own strengths.

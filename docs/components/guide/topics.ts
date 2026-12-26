@@ -22,6 +22,11 @@ import { SiCreatereactapp, SiNextdotjs, SiTailwindcss } from 'react-icons/si';
 import { Vite } from '@/components/icons';
 
 export const topics = {
+  'connect-ai': {
+    Icon: LuPlug,
+    en: 'Set up your coding assistant and copy a test prompt.',
+    zh: '接入编程助手，复制提示词验证连接。'
+  },
   introduction: {
     Icon: LuBookOpen,
     en: 'Explore the library and its components.',
@@ -31,6 +36,11 @@ export const topics = {
     Icon: LuRocket,
     en: 'Install the package and render a button.',
     zh: '安装依赖，引入样式，渲染第一个按钮。'
+  },
+  'design-principles': {
+    Icon: LuRuler,
+    en: 'Explore seven design decisions in an access review.',
+    zh: '通过一次权限复核，理解数据展示、交互和组件设计。'
   },
   composition: {
     Icon: LuBoxes,

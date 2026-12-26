@@ -1,0 +1,9 @@
+{
+  "stdio": {
+    "command": "npx",
+    "args": ["-y", "@rsuite/mcp@latest"]
+  },
+  "codex": "codex mcp add rsuite -- ",
+  "claude": "claude mcp add --transport stdio rsuite -- ",
+  "rule": "Follow [DESIGN.md](./DESIGN.md) for React Suite interfaces. Verify APIs against the installed version."
+}

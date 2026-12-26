@@ -71,6 +71,10 @@ export default function usePages(): MenuItem[] {
               name: locales?.common?.usage
             },
             {
+              id: 'design-principles',
+              name: locales?.common?.designPrinciples
+            },
+            {
               id: 'composition',
               name: locales?.common?.composition
             },
@@ -97,6 +101,10 @@ export default function usePages(): MenuItem[] {
           id: 'ai-for-agents',
           name: locales?.common?.aiForAgents,
           children: [
+            {
+              id: 'connect-ai',
+              name: locales?.common?.connectAI
+            },
             {
               id: 'llms',
               name: locales?.common?.llms,
@@ -219,6 +227,11 @@ export default function usePages(): MenuItem[] {
           name: locales?.common?.templates
         },
         {
+          id: 'blocks',
+          name: locales?.common?.blocks,
+          keywords: ['blocks', 'recipes', '业务示例']
+        },
+        {
           id: charts.id,
           name: locales.common.charts,
           url: charts.url,
@@ -236,6 +249,11 @@ export default function usePages(): MenuItem[] {
         {
           id: 'colors',
           name: locales?.common?.colors
+        },
+        {
+          id: 'theme-builder',
+          name: locales?.common?.themeBuilder,
+          keywords: ['theme builder', 'density', '主题', '密度']
         },
         {
           id: 'palette',

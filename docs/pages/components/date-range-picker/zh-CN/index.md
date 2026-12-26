@@ -6,6 +6,8 @@ DateRangePicker 用于快速输入或选择一个日期和时间范围。
 
 <!--{include:<import-guide>}-->
 
+[业务模块 · 订单筛选](/zh/resources/blocks/?block=order-filters)
+
 ## 演示
 
 ### 默认

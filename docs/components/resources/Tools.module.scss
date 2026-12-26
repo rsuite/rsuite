@@ -1,0 +1,163 @@
+@use './palette/controls';
+
+.tool {
+  --edge: 1px solid var(--home-line);
+  color: var(--home-title);
+  margin: 24px 0 48px;
+  min-width: 0;
+  container-type: inline-size;
+  & button,
+  & select,
+  & input {
+    font: inherit;
+    color: inherit;
+  }
+  & button,
+  & select {
+    cursor: pointer;
+  }
+  & button:focus-visible,
+  & a:focus-visible,
+  & select:focus-visible,
+  & input:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+  }
+  & h2,
+  & h3 {
+    margin: 0;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  & h2 {
+    font-size: 24px;
+  }
+  & h3 {
+    font-size: 19px;
+  }
+  & p {
+    margin: 8px 0 14px;
+    color: var(--home-body);
+    line-height: 1.6;
+  }
+  & a {
+    color: var(--home-accent);
+  }
+  & select,
+  & input[type='search'],
+  & input[type='text'] {
+    background: var(--home-panel);
+    border: var(--edge);
+    border-radius: 9px;
+    padding: 7px 10px;
+    max-width: 100%;
+  }
+  & input[type='search'] {
+    width: min(100%, 300px);
+  }
+}
+.row,
+.bar,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bar {
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.chips {
+  gap: 6px;
+  span,
+  a {
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 12px;
+    background: var(--docs-canvas);
+    font-family: var(--rs-font-family-monospace);
+  }
+}
+.segments {
+  @include controls.segments;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.action,
+.primary {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  background: var(--home-panel);
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: var(--edge);
+  line-height: 1.4;
+  &:hover {
+    background: var(--docs-canvas);
+    border-color: var(--home-body);
+  }
+}
+.tool .primary {
+  color: var(--home-panel);
+  background: var(--home-title);
+  border-color: var(--home-title);
+  &:hover {
+    opacity: 0.85;
+  }
+}
+.preview {
+  border: var(--edge);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--docs-canvas);
+}
+.source {
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--docs-canvas);
+  border: var(--edge);
+  margin: 14px 0;
+  pre code {
+    white-space: pre;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+  }
+  pre {
+    font-size: 13px;
+    line-height: 1.65;
+    overflow: auto;
+    max-height: 550px;
+    padding: 18px;
+    margin: 0;
+    border: 0;
+    color: var(--home-title);
+    background: transparent;
+  }
+}
+@container (max-width:540px) {
+  .segments button {
+    padding: 0 8px;
+  }
+  .tool .bar {
+    gap: 12px;
+  }
+}
+.sample {
+  margin: 16px 0;
+  summary {
+    color: var(--home-accent);
+    cursor: pointer;
+  }
+}
+.source :global(.shiki) span {
+  color: var(--shiki-light);
+}
+:global(.rs-theme-dark) .source :global(.shiki) span {
+  color: var(--shiki-dark);
+}

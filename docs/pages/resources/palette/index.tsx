@@ -7,25 +7,13 @@ import DefaultPage from '@/components/layout/Page';
 import AdminFrame from '@/components/resources/palette/AdminFrame/AdminFrame';
 import SwatchStack from '@/components/resources/palette/SwatchStack';
 import { useApp } from '@/hooks/useApp';
-import { getPalette } from '@/utils/palette';
+import { createScale, getPalette } from '@/utils/palette';
 import styles from './index.module.scss';
 
 const presets = ['#3498FF', '#795BFF', '#E34C8B', '#F26542', '#F0AD26', '#12AB8B'];
 const formats = ['CSS', 'SCSS', 'JSON'] as const;
 type Format = (typeof formats)[number];
 type Palette = ReturnType<typeof getPalette>;
-
-function createScale(color: string) {
-  // A neutral has no hue. Adding saturation to it would turn the darker shades red.
-  const neutral = tinycolor(color).toHsv().s === 0;
-  return getPalette(color).map(item => {
-    const offset = Number(item.level) - 500;
-    const hex = neutral
-      ? tinycolor.mix(color, offset < 0 ? '#fff' : '#000', Math.abs(offset) / 5).toHexString()
-      : item.hex;
-    return { ...item, hex: hex.toUpperCase() };
-  });
-}
 
 function exportScale(palette: Palette, format: Format) {
   if (format === 'JSON') {
