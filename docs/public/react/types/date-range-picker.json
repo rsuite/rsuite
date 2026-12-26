@@ -199,9 +199,9 @@
         "description": "Callback fired when date is selected"
       },
       "onShortcutClick": {
-        "type": "(shortcut: Range, event) => void",
+        "type": "`(range: DateOptionPreset<DateRange>, event: React.MouseEvent) => void`",
         "isRequired": false,
-        "description": "Callback fired when shortcut clicked"
+        "description": "Callback fired when shortcut clicked. See [ShortcutClick](#code-ts-range-code)."
       },
       "openOnInputClick": {
         "type": "boolean",
