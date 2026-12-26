@@ -15,6 +15,8 @@ export const patternMap = {
   a: 'meridiem'
 };
 
+const formatTokenRegExp = /([y|d|M|H|h|m|s|a])+/gi;
+
 export class DateField extends Object {
   format: string;
   patternArray: { pattern: string; key: string }[] = [];
@@ -29,7 +31,7 @@ export class DateField extends Object {
     super();
     this.format = format;
 
-    const formatArray = format.match(new RegExp('([y|d|M|H|h|m|s|a])+', 'ig')) || [];
+    const formatArray = format.match(formatTokenRegExp) || [];
 
     this.patternArray = formatArray.map((pattern: string) => {
       return {
@@ -100,39 +102,39 @@ export const useDateField = (format: string, localize: Locale['localize'], date?
 
   const toDateString = (type?: string, value?: number | null) => {
     const fields = typeof type === 'string' ? { ...dateField, [type]: value } : dateField;
-    let str = format;
+    const hour = fields.hour;
 
-    dateField.patternArray.forEach(item => {
-      const { key, pattern } = item;
-      const hour = fields.hour;
-
+    // Replace all tokens in a single pass, so that letters in an inserted
+    // month name (e.g. the "d" in "diciembre") are not treated as tokens.
+    return format.replace(formatTokenRegExp, pattern => {
+      const key = patternMap[pattern[0]];
       let value = fields[key];
 
-      if (value !== null) {
-        if (pattern === 'MMM' && typeof value === 'number') {
-          value = localize?.month((value - 1) as Month, { width: 'abbreviated' });
-        } else if (pattern === 'MMMM' && typeof value === 'number') {
-          value = localize?.month((value - 1) as Month, { width: 'wide' });
-        } else if (pattern === 'aa') {
-          if (typeof hour === 'number') {
-            value = hour >= 12 ? 'PM' : 'AM';
-          } else {
-            value = 'aa';
-          }
-        } else if (pattern === 'hh' && typeof value === 'number') {
-          value = value === 0 ? 12 : value > 12 ? value - 12 : value;
-        }
-        if (typeof value === 'number') {
-          value = padNumber(value, pattern.length);
-        }
-
-        if (typeof value !== 'undefined') {
-          str = str.replace(pattern, value);
-        }
+      // `aa` has no field of its own; it is derived from the hour below.
+      if (value === null) {
+        return pattern;
       }
-    });
 
-    return str;
+      if (pattern === 'MMM' && typeof value === 'number') {
+        value = localize?.month((value - 1) as Month, { width: 'abbreviated' });
+      } else if (pattern === 'MMMM' && typeof value === 'number') {
+        value = localize?.month((value - 1) as Month, { width: 'wide' });
+      } else if (pattern === 'aa') {
+        if (typeof hour === 'number') {
+          value = hour >= 12 ? 'PM' : 'AM';
+        } else {
+          value = 'aa';
+        }
+      } else if (pattern === 'hh' && typeof value === 'number') {
+        value = value === 0 ? 12 : value > 12 ? value - 12 : value;
+      }
+
+      if (typeof value === 'number') {
+        value = padNumber(value, pattern.length);
+      }
+
+      return typeof value !== 'undefined' ? String(value) : pattern;
+    });
   };
 
   // Check if the field value is valid.
