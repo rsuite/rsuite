@@ -34,8 +34,12 @@
   grid-template-columns: minmax(0, 1fr);
   @media (min-width: 941px) {
     &[data-expanded='true'] {
-      grid-template-columns: clamp(218px, 15vw, 248px) minmax(0, 1fr);
+      --rail-width: clamp(218px, 15vw, 248px);
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
       gap: clamp(28px, 4vw, 58px);
+      &:lang(zh)[data-section='components'] {
+        --rail-width: 256px;
+      }
     }
   }
 }

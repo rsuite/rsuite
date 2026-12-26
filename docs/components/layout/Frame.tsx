@@ -39,7 +39,7 @@ export default function Frame({ submenu = true, hidePageNav, designHash, childre
   return (
     <div className={styles.docs}>
       <MainNav routerId={pathname} designHash={designHash?.[theme]} />
-      <div className={styles.layout} data-expanded={!mobile && expanded}>
+      <div className={styles.layout} data-expanded={!mobile && expanded} data-section={section.id}>
         {mobile ? (
           <dialog
             ref={dialog}

@@ -60,8 +60,10 @@ export default function SideNavbar({ section, onClose }: SideNavbarProps) {
         aria-current={pathname === href ? 'page' : undefined}
         onClick={onClose}
       >
-        <span>{item.name}</span>
-        {language === 'zh' && item.title && <small>{item.title}</small>}
+        <span className={styles.label}>
+          {item.name}
+          {language === 'zh' && item.title && <small>{item.title}</small>}
+        </span>
         {tag && <em>{tag}</em>}
         {item.icon === 'MdOutlineIntegrationInstructions' && <MdOutlineIntegrationInstructions />}
         {item.target === '_blank' && <LuArrowUpRight />}

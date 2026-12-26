@@ -522,6 +522,36 @@ for (const engine of [chromium, firefox, webkit]) {
       await open('/zh/guide/connect-ai/');
       assert.equal(await p.locator('a[download="DESIGN.md"]').count(), 1);
     });
+    await t.test('bilingual component names and badges fit the sidebar and drawer', async () => {
+      await p.setViewportSize({ width: 941, height: 850 });
+      await open('/zh/components/overview/');
+      const nav = p.locator('#docs-sidebar nav');
+      const checkLabels = async () => {
+        await nav.getByText('分段器', { exact: true }).waitFor();
+        await p.evaluate(() => document.fonts.ready);
+        const broken = await nav.locator('a').evaluateAll(links =>
+          links
+            .filter(link => {
+              const range = document.createRange();
+              range.selectNodeContents(link);
+              const lineHeight = parseFloat(getComputedStyle(link).lineHeight);
+              return (
+                link.scrollWidth > link.clientWidth + 1 ||
+                range.getBoundingClientRect().height > lineHeight * 1.5
+              );
+            })
+            .map(link => link.innerText)
+        );
+        assert.deepEqual(broken, []);
+        await fits();
+      };
+      await checkLabels();
+      await p.setViewportSize({ width: 320, height: 700 });
+      await p.locator('dialog#docs-sidebar').waitFor({ state: 'attached' });
+      await p.locator('button[aria-controls="docs-sidebar"]').click();
+      await checkLabels();
+      await p.keyboard.press('Escape');
+    });
     await t.test('localization, responsive layout and keyboard access', async () => {
       await p.evaluate(() => {
         localStorage.setItem('direction', 'rtl');
