@@ -151,6 +151,21 @@ export function componentDefaults(c: ThemeConfig): CustomProviderProps['componen
   };
 }
 
+const foreground = (color: string) => tinycolor.mostReadable(color, ['#000', '#fff']).toHexString();
+
+// Preserve the chosen color for fills. Text on a tinted surface needs
+// more contrast than a line drawn directly on the card.
+function readableColor(color: string, dark: boolean, minRatio: number, tint?: string) {
+  const paper = dark ? '#1a1d24' : '#fff';
+  const surface = tint ? tinycolor.mix(paper, tint, 14) : paper;
+  const ink = dark ? '#fff' : '#111113';
+  for (let amount = 0; amount < 100; amount += 5) {
+    const candidate = tinycolor.mix(color, ink, amount);
+    if (tinycolor.readability(candidate, surface) >= minRatio) return candidate.toHexString();
+  }
+  return ink;
+}
+
 export function variables(c: ThemeConfig) {
   const vars: Record<string, string> = {
     '--rs-radius-md': c.radius + 'px',
@@ -158,6 +173,7 @@ export function variables(c: ThemeConfig) {
     '--rs-radius-lg': Math.round((c.radius * 4) / 3) + 'px',
     '--rs-font-size-sm': c.fontSize + 'px',
     '--rs-font-size-base': 'var(--rs-font-size-sm)',
+    '--app-block-radius': c.radius * 1.5 + 'px',
     '--app-content-gap': densities[c.density].gap + 'px',
     '--rs-shadow-md': shadows[c.shadow]
   };
@@ -167,6 +183,15 @@ export function variables(c: ThemeConfig) {
   const scale = createScale(c.colors.brand);
   for (const step of scale) vars[step.cssName] = step.hex;
   const dark = c.mode === 'dark';
+  // The first series is the brand itself. Space the other hues around it
+  // so a change of brand cannot make two adjacent slices indistinguishable.
+  const { h, s } = tinycolor(c.colors.brand).toHsl();
+  [120, 240, 60, 180, 300].forEach((offset, i) => {
+    const hue = (s < 0.1 ? 210 : h) + offset;
+    const color = tinycolor({ h: hue % 360, s: 0.56, l: dark ? 0.62 : 0.46 }).toHexString();
+    vars['--app-series-' + (i + 2)] = color;
+    vars['--app-on-series-' + (i + 2)] = foreground(color);
+  });
   for (const [role, color] of Object.entries(c.colors)) {
     if (role === 'brand') continue;
     const prefix = '--rs-message-' + role + '-';
@@ -176,6 +201,7 @@ export function variables(c: ThemeConfig) {
     const icon =
       tinycolor.readability(color, bg) >= 3 ? color : tinycolor.mix(color, text, 55).toHexString();
     vars['--rs-state-' + role] = color;
+    vars['--app-on-' + role] = foreground(color);
     vars[prefix + 'bg'] = bg;
     vars[prefix + 'text'] = text;
     vars[prefix + 'header'] = text;
@@ -186,9 +212,21 @@ export function variables(c: ThemeConfig) {
   vars['--rs-btn-primary-bg'] = 'var(--rs-primary-500)';
   vars['--rs-btn-primary-hover-bg'] = dark ? 'var(--rs-primary-400)' : 'var(--rs-primary-600)';
   vars['--rs-btn-primary-active-bg'] = dark ? 'var(--rs-primary-300)' : 'var(--rs-primary-700)';
-  vars['--rs-btn-primary-text-fallback'] = tinycolor
-    .mostReadable(c.colors.brand, ['#000', '#fff'])
-    .toHexString();
+  const onAccent = foreground(c.colors.brand);
+  vars['--app-on-accent'] = onAccent;
+  const { brand, success, warning, error } = c.colors;
+  const accentLine = readableColor(brand, dark, 3);
+  vars['--app-accent-line'] = accentLine;
+  vars['--app-accent-ink'] = readableColor(brand, dark, 4.5, accentLine);
+  vars['--app-success-line'] = readableColor(success, dark, 3);
+  vars['--app-success-ink'] = readableColor(success, dark, 4.5, success);
+  vars['--app-warning-line'] = readableColor(warning, dark, 3);
+  vars['--rs-text-error'] = readableColor(error, dark, 4.5, error);
+  vars['--rs-btn-link-text'] = 'var(--app-accent-ink)';
+  if (tinycolor.readability(accentLine, '#fff') < 3) {
+    vars['--rs-toggle-checked-thumb'] = '#000';
+  }
+  vars['--rs-btn-primary-text-fallback'] = onAccent;
   return vars;
 }
 export function themeCSS(c: ThemeConfig) {
@@ -206,7 +244,7 @@ export function themeCSS(c: ThemeConfig) {
     'px;\n}\n';
   return scope + ' {\n' + declarations + '\n}\n\nbody { font-weight: ' + c.weight + '; }\n' + table;
 }
-export function themeFiles(c: ThemeConfig) {
+export function themeFiles(c: ThemeConfig, zh = false) {
   const css = themeCSS(c);
   const props = JSON.stringify(componentDefaults(c), null, 2);
   return {
@@ -224,13 +262,13 @@ export function themeFiles(c: ThemeConfig) {
 
 import * as React from 'react';
 import { CustomProvider } from 'rsuite';
-import 'rsuite/dist/rsuite.css';
+${zh ? "import zhCN from 'rsuite/locales/zh_CN';\n" : ''}import 'rsuite/dist/rsuite.css';
 import './theme.css';
 
 const components = ${props} as const;
 
 export default function AppTheme({ children }: { children: React.ReactNode }) {
-  return <CustomProvider theme="${c.mode}" components={components}>{children}</CustomProvider>;
+  return <CustomProvider theme="${c.mode}"${zh ? ' locale={zhCN}' : ''} components={components}>{children}</CustomProvider>;
 }
 `
   };

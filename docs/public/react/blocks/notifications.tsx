@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Avatar, Button, Stack, Table, Text, Toggle, useMediaQuery } from 'rsuite';
 import { LuBell, LuAtSign, LuCheck, LuCalendar, LuRadio } from 'react-icons/lu';
-import { type BlockProps, language, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, category, BlockHeader, Block } from './kit';
 
 export default function Notifications({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -39,7 +39,7 @@ export default function Notifications({ zh }: BlockProps = {}) {
           <Avatar
             size={36}
             rounded="lg"
-            style={{ background: 'var(--wash)', color: 'var(--rs-text-primary)' }}
+            style={{ background: 'var(--tint)', color: 'var(--accent-ink)' }}
           >
             <LuBell />
           </Avatar>
@@ -57,7 +57,7 @@ export default function Notifications({ zh }: BlockProps = {}) {
                 </Text>
               ) : (
                 <Stack spacing={10}>
-                  <Avatar size="sm" color={tones[id]}>
+                  <Avatar size="sm" {...category(id)}>
                     <Icon />
                   </Avatar>
                   {name}

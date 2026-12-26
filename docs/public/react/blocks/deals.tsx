@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { Avatar, List, SelectPicker, Stack, Stat, Tag, Text } from 'rsuite';
-import { type BlockProps, language, money, initials, tones, BlockHeader, Block } from './kit';
+import {
+  type BlockProps,
+  language,
+  money,
+  initials,
+  tones,
+  category,
+  BlockHeader,
+  Block
+} from './kit';
 
 export default function Deals({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -13,6 +22,7 @@ export default function Deals({ zh }: BlockProps = {}) {
     t('Negotiation', '洽谈'),
     t('Won', '成交')
   ];
+  const stagesPalette = [tones.accent, category(2), category(3), tones.success];
   const odds = [0.2, 0.5, 0.8, 1];
   const totals = labels.map((_, i) =>
     amounts.reduce((n, a, j) => n + (stages[j] === i ? a : 0), 0)
@@ -44,14 +54,17 @@ export default function Deals({ zh }: BlockProps = {}) {
         {totals.map(
           (n, i) =>
             n > 0 && (
-              <div key={i} style={{ flex: n, height: 22, background: tones[i], borderRadius: 6 }} />
+              <div
+                key={i}
+                style={{ flex: n, height: 22, background: stagesPalette[i].color, borderRadius: 6 }}
+              />
             )
         )}
       </Stack>
       <Stack className="rb-stages" wrap align="center" justify="space-between" spacing={10}>
         {labels.map((l, i) => (
           <Stack direction="column" align="stretch" minw={0} style={{ gap: 4 }} key={i}>
-            <Tag size="sm" rounded="full" color={tones[i % tones.length]}>
+            <Tag size="sm" rounded="full" {...stagesPalette[i]}>
               {l}
             </Tag>
             <b>{money(totals[i])}</b>
@@ -63,7 +76,7 @@ export default function Deals({ zh }: BlockProps = {}) {
           {names.map((n, i) => (
             <List.Item key={n}>
               <Stack className="rb-deal" spacing={12} align="center">
-                <Avatar aria-hidden circle size={36} color={tones[i % tones.length]}>
+                <Avatar aria-hidden circle size={36} {...category(i)}>
                   {initials(n)}
                 </Avatar>
                 <Stack.Item grow={1} minw={0}>

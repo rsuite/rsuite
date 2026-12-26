@@ -12,6 +12,7 @@ import { AppContainer } from '@/components/layout/AppContainer';
 import { getMessages } from '../locales';
 import {
   DirectionType,
+  isMode,
   getDefaultTheme,
   readTheme,
   ThemeType,
@@ -43,6 +44,8 @@ function App({ Component, pageProps }: AppProps) {
   const [themeName, setThemeName] = useState<CustomProviderProps['theme']>(defaultThemeName);
   const [direction, setDirection] = useState(defaultDirection);
   const router = useRouter();
+  const example = typeof router.query.demo === 'string';
+  const activeTheme = example && isMode(router.query.mode) ? router.query.mode : themeName;
   const [styleLoaded, setStyleLoaded] = useState(false);
 
   const handleStyleHeadLoaded = useCallback(() => {
@@ -58,7 +61,7 @@ function App({ Component, pageProps }: AppProps) {
   );
 
   React.useEffect(() => {
-    if (!canUseDOM) {
+    if (!canUseDOM || example) {
       return;
     }
     const media = matchMedia('(prefers-color-scheme: dark)');
@@ -79,7 +82,7 @@ function App({ Component, pageProps }: AppProps) {
     return () => {
       media?.removeEventListener?.('change', handlePrefersColorSchemeChange);
     };
-  }, [themeName, direction, onChangeTheme]);
+  }, [themeName, direction, onChangeTheme, example]);
 
   const loadStylesheetForDirection = useCallback(
     async (direction: DirectionType) => {
@@ -98,15 +101,16 @@ function App({ Component, pageProps }: AppProps) {
   const locales = getMessages(router.locale);
 
   React.useEffect(() => {
-    loadStylesheetForDirection(direction);
-  }, [direction]);
+    if (example) document.documentElement.dir = direction;
+    else loadStylesheetForDirection(direction);
+  }, [direction, example]);
 
   return (
     <React.StrictMode>
       <CustomProvider
         locale={router.locale === 'zh' ? zhCN : enUS}
         rtl={direction === 'rtl'}
-        theme={themeName}
+        theme={activeTheme}
       >
         <AppContainer>
           <AppProvider
@@ -114,7 +118,7 @@ function App({ Component, pageProps }: AppProps) {
               locales,
               language: router.locale,
               localePath: router.locale === 'zh' ? '/zh-CN' : '/en-US',
-              theme: [themeName, direction],
+              theme: [activeTheme, direction],
               onChangeDirection,
               onChangeTheme,
               styleLoaded
@@ -124,7 +128,7 @@ function App({ Component, pageProps }: AppProps) {
             <Component {...pageProps} />
           </AppProvider>
         </AppContainer>
-        <TypedPrompt />
+        {!example && <TypedPrompt />}
       </CustomProvider>
     </React.StrictMode>
   );

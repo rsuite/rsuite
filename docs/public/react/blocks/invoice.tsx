@@ -116,7 +116,7 @@ export default function Invoice({ zh }: BlockProps = {}) {
         spacing={10}
         rounded="lg"
         p={16}
-        bg="var(--wash)"
+        bg="var(--tint)"
         role="status"
       >
         <strong>{t('Amount due', '应付合计')}</strong>

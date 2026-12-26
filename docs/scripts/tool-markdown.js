@@ -1,3 +1,4 @@
+const { relatedBlocks } = require('../components/resources/blocks/related');
 const setup = require('../utils/agent-setup.json');
 const stdio = [setup.stdio.command, ...setup.stdio.args].join(' ');
 const blocks = require('../public/react/blocks/index.json');
@@ -25,7 +26,9 @@ module.exports = function toolMarkdown(name) {
             title +
             '](https://rsuitejs.com/resources/blocks/?block=' +
             id +
-            ') · [TSX](https://rsuitejs.com/react/blocks/' +
+            ') · [Registry](https://rsuitejs.com/r/' +
+            id +
+            '.json) · [TSX](https://rsuitejs.com/react/blocks/' +
             id +
             '.tsx) · [Shared UI](https://rsuitejs.com/react/blocks/kit.tsx) — ' +
             description +
@@ -45,6 +48,13 @@ module.exports = function toolMarkdown(name) {
     case 'ai-rules':
       return setup.rule;
     case 'theme-builder':
-      return 'Open https://rsuitejs.com/resources/theme-builder/ to configure a theme. Save theme.css alongside theme.tsx and wrap your application in AppTheme. Import theme.json to resume editing.';
+      return 'Open https://rsuitejs.com/resources/theme-builder/ to configure a theme. Save theme.css alongside theme.tsx and wrap your application in AppTheme. Import theme.json to resume editing. Choose Blocks to preview and download a themed example.';
   }
+};
+
+module.exports.practiceMarkdown = function practiceMarkdown(page) {
+  const links = relatedBlocks(page).map(
+    b => '- [' + b.title + '](https://rsuitejs.com/resources/blocks/?block=' + b.id + ')'
+  );
+  return links.length ? '\n\n## In practice\n\n' + links.join('\n') + '\n' : '';
 };

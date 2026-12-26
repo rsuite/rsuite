@@ -6,8 +6,6 @@ CheckTreePicker are supported in multiple selectors for multiple selection of co
 
 <!--{include:<import-guide>}-->
 
-[Block · Tree permissions](/resources/blocks/?block=tree-permissions)
-
 ## Examples
 
 ### Basic

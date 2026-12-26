@@ -6,8 +6,6 @@
 
 <!--{include:<import-guide>}-->
 
-[业务模块 · 远程搜索](/zh/resources/blocks/?block=remote-select)
-
 ## 演示
 
 ### 默认

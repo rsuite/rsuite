@@ -6,8 +6,6 @@
 
 <!--{include:<import-guide>}-->
 
-[业务模块 · 权限管理](/zh/resources/blocks/?block=tree-permissions)
-
 ## 演示
 
 ### 默认

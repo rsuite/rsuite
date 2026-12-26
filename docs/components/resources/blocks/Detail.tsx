@@ -1,10 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
-import kebabCase from 'lodash/kebabCase';
+import { componentPath } from './related';
+import Bundle from './Bundle';
+import Install from './Install';
+import { isMode } from '@/utils/themeHelpers';
+import PreviewTools, { PreviewSize } from '../PreviewTools';
+import { linkedTheme, themeHash, savedTheme } from '../theme/shared';
+import type { ThemeConfig } from '../theme/model';
 import {
   LuArrowLeft,
   LuArrowUpRight,
-  LuRefreshCw,
+  LuPalette,
   LuDownload,
   LuCode2,
   LuMonitor
@@ -26,15 +32,51 @@ export default function Detail({ block: b, code, select }: Props) {
   const zh = language === 'zh',
     l = zh ? 1 : 0;
   const router = useRouter();
-  const [mode, setMode] = useState<Mode>(theme[0] as Mode);
-  const [width, setWidth] = useState(0);
+  const initialMode = router.query.mode;
+  const [mode, setMode] = useState<Mode>(isMode(initialMode) ? initialMode : (theme[0] as Mode));
+  const initialWidth = Number(router.query.width);
+  const [width, setWidth] = useState(
+    Number.isInteger(initialWidth) && initialWidth >= 320 && initialWidth <= 1280 ? initialWidth : 0
+  );
+  const [custom, setCustom] = useState<ThemeConfig>();
+  const [config, apply] = useState<ThemeConfig>();
+  const [invalid, markInvalid] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
   const [revision, reset] = useState(0);
   const [source, setSource] = useState('');
   const [error, fail] = useState(false);
   const [attempt, retry] = useState(0);
-  const [link, setLink] = useState('');
+  const [origin, setOrigin] = useState('');
+  const prefix = zh ? '/zh' : '';
+  const hash = themeHash(config);
+  const viewMode = config?.mode || mode;
+  const link =
+    origin +
+    prefix +
+    '/resources/blocks/?block=' +
+    b.id +
+    '&mode=' +
+    viewMode +
+    (width ? '&width=' + width : '') +
+    hash;
+  const previewUrl =
+    prefix + '/resources/preview/?block=' + b.id + '&mode=' + viewMode + '&dir=' + theme[1] + hash;
+  const builderUrl =
+    prefix + '/resources/theme-builder/?block=' + b.id + themeHash(config || custom);
   useEffect(() => {
-    setLink(location.origin + location.pathname + '?block=' + b.id);
+    setOrigin(location.origin);
+    setCustom(savedTheme());
+    try {
+      const linked = linkedTheme();
+      if (linked) {
+        apply(linked);
+        setCustom(linked);
+      }
+    } catch {
+      markInvalid(true);
+    }
+  }, []);
+  useEffect(() => {
     const controller = new AbortController();
     fail(false);
     readBlock(b.id, controller.signal)
@@ -48,7 +90,16 @@ export default function Detail({ block: b, code, select }: Props) {
   }, [b.id, attempt, language]);
   function change(view: boolean) {
     router.replace(
-      { pathname: router.pathname, query: { block: b.id, ...(view ? { view: 'code' } : {}) } },
+      {
+        pathname: router.pathname,
+        query: {
+          block: b.id,
+          ...(view ? { view: 'code' } : {}),
+          mode: viewMode,
+          ...(width ? { width } : {})
+        },
+        hash
+      },
       undefined,
       { shallow: true, scroll: false }
     );
@@ -95,7 +146,12 @@ export default function Detail({ block: b, code, select }: Props) {
         <h1>{name}</h1>
         <p>{desc}</p>
       </div>
-      <div className={g.stage}>
+      {invalid && (
+        <p role="alert">
+          {zh ? '主题链接无效，已使用默认主题。' : 'Invalid theme link. Using the default theme.'}
+        </p>
+      )}
+      <div ref={stage} className={g.stage}>
         <div className={g.controls}>
           <div className={s.segments}>
             <button aria-pressed={!code} onClick={() => change(false)}>
@@ -128,38 +184,32 @@ export default function Detail({ block: b, code, select }: Props) {
               </div>
             )
           ) : (
-            <div className={s.row}>
-              <select
-                aria-label={zh ? '设备' : 'Device'}
-                value={width}
-                onChange={e => setWidth(+e.target.value)}
-              >
-                <option value={0}>{zh ? '桌面' : 'Desktop'}</option>
-                <option value={768}>{zh ? '平板' : 'Tablet'}</option>
-                <option value={375}>{zh ? '手机' : 'Mobile'}</option>
-              </select>
-              <select
-                aria-label={zh ? '预览主题' : 'Preview theme'}
-                value={mode}
-                onChange={e => setMode(e.target.value as Mode)}
-              >
-                <option value="light">{zh ? '浅色' : 'Light'}</option>
-                <option value="dark">{zh ? '深色' : 'Dark'}</option>
-                <option value="high-contrast">{zh ? '高对比度' : 'High contrast'}</option>
-              </select>
-              <button
-                className={s.action}
-                onClick={() => reset(revision + 1)}
-                aria-label={zh ? '重置示例' : 'Reset example'}
-                title={zh ? '重置示例' : 'Reset example'}
-              >
-                <LuRefreshCw />
-              </button>
-            </div>
+            <PreviewTools
+              target={stage}
+              mode={viewMode}
+              width={width}
+              setWidth={setWidth}
+              setMode={value => {
+                apply(undefined);
+                setMode(value);
+              }}
+              custom={custom && { active: !!config, choose: () => apply(custom) }}
+              href={previewUrl}
+              onReset={() => reset(r => r + 1)}
+            />
           )}
         </div>
         <div hidden={code} className={g.viewport}>
-          <PreviewFrame key={revision} scene={b.id} mode={mode} title={name} width={width} />
+          <PreviewSize width={width} setWidth={setWidth}>
+            <PreviewFrame
+              key={revision}
+              scene={b.id}
+              mode={viewMode}
+              title={name}
+              width={width}
+              config={config}
+            />
+          </PreviewSize>
         </div>
         {code && (
           <div className={s.source} dir="ltr">
@@ -182,6 +232,22 @@ export default function Detail({ block: b, code, select }: Props) {
             : b.hint[l]}
         </div>
       </div>
+      <div className={g.themeBar}>
+        <a href={builderUrl}>
+          <LuPalette />
+          {zh ? '定制主题' : 'Customize theme'} <LuArrowUpRight />
+        </a>
+        {config && (
+          <>
+            <span>
+              <i style={{ background: config.colors.brand }} />
+              {config.colors.brand}
+            </span>
+            <Bundle id={b.id} zh={zh} config={config} />
+          </>
+        )}
+      </div>
+      <Install id={b.id} zh={zh} origin={origin} />
       <div className={g.lower}>
         <div>
           <h3>{zh ? '接入项目' : 'Use in your app'}</h3>
@@ -220,14 +286,7 @@ export default function Detail({ block: b, code, select }: Props) {
           <p>{b.implementation[l]}</p>
           <div className={s.chips}>
             {b.components.map(c => (
-              <Link
-                key={c}
-                href={
-                  '/components/' +
-                  (c === 'Schema' ? 'form' : c === 'RadioGroup' ? 'radio' : kebabCase(c)) +
-                  '/'
-                }
-              >
+              <Link key={c} href={'/components/' + componentPath(c) + '/'}>
                 {c}
               </Link>
             ))}

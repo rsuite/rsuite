@@ -1,5 +1,6 @@
 // Start the built docs with npm --prefix docs run start, then set DOCS_URL if needed.
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -179,6 +180,147 @@ for (const engine of [chromium, firefox, webkit]) {
         await fits();
       }
     });
+    await t.test(
+      'component examples link to matching blocks and isolate preview settings',
+      async () => {
+        await open('/components/table/');
+        const related = p.getByRole('region', { name: 'In practice' });
+        const tables = blocks.filter(b => b.components.includes('Table'));
+        assert.equal(
+          await related.locator('a[href*="?block="]').count(),
+          Math.min(4, tables.length)
+        );
+        await related.getByRole('link', { name: /Explore blocks/ }).click();
+        await p.locator('input[type="search"]').waitFor();
+        await p.waitForFunction(
+          () => document.querySelector('article input[type=search]')?.value === 'Table'
+        );
+        assert.equal(await p.locator('article article').count(), tables.length);
+
+        await open('/components/timeline/');
+        const demo = p.locator('.rcv-container').first();
+        await demo.getByLabel('Preview theme').selectOption('dark');
+        await demo.getByLabel('Device').selectOption('375');
+        const frame = demo.frameLocator('iframe');
+        await frame.locator('body.rs-theme-dark .rs-timeline').waitFor();
+        assert.equal(await frame.locator('body').evaluate(() => innerWidth), 375);
+        await demo.getByRole('slider').press('End');
+        assert.equal(await frame.locator('body').evaluate(() => innerWidth), 1280);
+        await fits();
+        assert.equal(await p.locator('body.rs-theme-dark').count(), 0);
+        const link = await demo.getByRole('link', { name: 'Open in new tab' }).getAttribute('href');
+        if (engine === chromium) {
+          await demo.getByRole('switch').first().click();
+          await demo.locator('.cm-content').click();
+          await p.keyboard.press('ControlOrMeta+a');
+          await p.keyboard.insertText(
+            "const App = () => <b>Live edit</b>; ReactDOM.render(<App />, document.getElementById('root'));"
+          );
+          await frame.getByText('Live edit').waitFor();
+        }
+        await button(demo, 'Reset example').click();
+        await frame.locator('body.rs-theme-dark .rs-timeline').waitFor();
+        await p.goto(link, { waitUntil: 'domcontentloaded' });
+        await p.locator('body.rs-theme-dark main.rcv-standalone .rs-timeline').waitFor();
+        assert.equal(await p.evaluate(() => localStorage.getItem('theme')), 'light');
+      }
+    );
+    if (engine === chromium) {
+      await t.test('fullscreen previews keep portalled dialogs visible', async () => {
+        await open('/components/modal/');
+        const demo = p.locator('.rcv-container').first();
+        await button(demo, 'Fullscreen preview').click();
+        const frame = demo.frameLocator('iframe');
+        await button(frame, 'Open').click();
+        await frame.getByRole('dialog').waitFor();
+        await button(frame, 'Cancel').click();
+        await button(demo, 'Exit fullscreen').click();
+        await button(demo, 'Fullscreen preview').waitFor();
+      });
+      await t.test(
+        'registry uses the same portable source as the individual downloads',
+        async () => {
+          const index = await (await p.request.get('/r/registry.json')).json();
+          assert.deepEqual(
+            index.items.map(x => x.name),
+            blocks.map(x => x.id)
+          );
+          for (const { id } of blocks) {
+            const item = await (await p.request.get('/r/' + id + '.json')).json();
+            assert.equal(item.type, 'registry:block');
+            assert.ok(item.dependencies.some(d => d.startsWith('rsuite@')));
+            assert.equal(item.files.length, 1);
+            assert.equal(
+              item.files[0].content.replace(
+                "\n\nimport 'rsuite/dist/rsuite-no-reset.min.css';",
+                ''
+              ),
+              sources[id + '.tsx']
+            );
+          }
+        }
+      );
+      await t.test(
+        'theme builder shares a block, exports it and preserves its theme in code view',
+        async () => {
+          await open('/resources/theme-builder/?block=shipment');
+          const picker = p.getByLabel('Choose block');
+          await picker.waitFor();
+          assert.equal(await picker.locator('option').count(), blocks.length);
+          await picker.selectOption('invoice');
+          await preview(p).locator('.rb .rs-table').first().waitFor();
+          const scenes = p.getByRole('group', { name: 'Preview scene' });
+          await button(scenes, 'Tables').click();
+          await button(scenes, 'Blocks').click();
+          assert.equal(await picker.inputValue(), 'invoice');
+          await picker.selectOption('shipment');
+          await preview(p).locator('.rb .rs-tag').waitFor();
+          await button(p, '#D03F87').click();
+          await p
+            .frame({ url: /\/resources\/preview\// })
+            .waitForFunction(
+              () =>
+                getComputedStyle(document.querySelector('.rb .rs-tag')).backgroundColor ===
+                'rgb(208, 63, 135)'
+            );
+          await button(p, 'Iris').click();
+          await p.getByRole('link', { name: 'Use in block' }).click();
+          await preview(p).locator('.rb .rs-timeline').waitFor();
+          assert.equal(
+            await preview(p)
+              .locator('.rb .rs-tag')
+              .evaluate(el => getComputedStyle(el).backgroundColor),
+            'rgb(121, 81, 223)'
+          );
+          assert.ok(p.url().includes('block=shipment#theme='));
+          const mode = p.getByLabel('Preview theme');
+          assert.equal(await mode.inputValue(), 'custom');
+          await button(p, 'Code').click();
+          await button(p, 'Copy TSX').waitFor();
+          await button(p, 'Preview').click();
+          assert.equal(await mode.inputValue(), 'custom');
+          const pending = p.waitForEvent('download');
+          await button(p, 'Block + theme ZIP').click();
+          const archive = await pending;
+          const { unzipSync, strFromU8 } = createRequire(
+            new URL('../../docs/package.json', import.meta.url)
+          )('fflate');
+          const files = unzipSync(readFileSync(await archive.path()));
+          assert.equal(strFromU8(files['shipment.tsx']), sources['shipment.tsx']);
+          const theme = JSON.parse(strFromU8(files['theme.json']));
+          assert.equal(theme.colors.brand, '#7951DF');
+          assert.ok(strFromU8(files['theme.css']).includes(theme.colors.brand));
+          assert.match(strFromU8(files['Example.tsx']), /import Block from '.\/shipment'/);
+          await button(p, 'pnpm').click();
+          await p
+            .getByText('pnpm dlx shadcn@latest add ' + new URL('/r/shipment.json', baseURL).href)
+            .waitFor();
+          await open('/resources/blocks/?block=invoice');
+          await p.getByLabel('Preview theme').selectOption('custom');
+          await button(p, 'Block + theme ZIP').waitFor();
+        }
+      );
+    }
     await t.test('theme round trip, density, dark and high contrast', async () => {
       await open('/resources/theme-builder/');
       const brand = p.getByLabel('Brand HEX');

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+const { practiceMarkdown } = require('./tool-markdown');
 const fs = require('fs');
 const path = require('path');
 const { promisify } = require('util');
@@ -333,6 +334,7 @@ class LLMSGenerator {
         topic: component ? component.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'Unknown',
         language: 'en-US',
         category: 'component',
+        component,
         isMainDoc,
         isFragment,
         fragmentName: isFragment ? path.basename(relativePath, '.md') : null
@@ -369,7 +371,10 @@ class LLMSGenerator {
         content = await this.resolveIncludes(content, file.fullPath);
       }
 
-      const cleaned = this.cleanMarkdownContent(content, file.fullPath);
+      let cleaned = this.cleanMarkdownContent(content, file.fullPath);
+      if (sectionInfo.isMainDoc && sectionInfo.component) {
+        cleaned += practiceMarkdown(sectionInfo.component);
+      }
 
       if (cleaned.length === 0) return null;
 

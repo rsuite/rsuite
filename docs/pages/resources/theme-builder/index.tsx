@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Drawer } from 'rsuite';
 import {
   LuSettings2,
+  LuLayoutGrid,
+  LuArrowUpRight,
   LuRotateCcw,
   LuDownload,
   LuUpload,
@@ -23,13 +25,15 @@ import Frame from '@/components/layout/Frame';
 import Head from '@/components/layout/Head';
 import Link from '@/components/Link';
 import { useApp } from '@/hooks/useApp';
+import { blocks, groups } from '@/components/resources/blocks/catalog';
+import Bundle from '@/components/resources/blocks/Bundle';
+import { rememberTheme, themeHash } from '@/components/resources/theme/shared';
 import Controls from '@/components/resources/theme/Controls';
 import Presets from '@/components/resources/theme/Presets';
 import Export from '@/components/resources/theme/Export';
 import {
   defaults,
   parseTheme,
-  encodeTheme,
   decodeTheme,
   type ThemeConfig
 } from '@/components/resources/theme/model';
@@ -65,7 +69,11 @@ export default function BuilderPage() {
     config: ThemeConfig;
     future: ThemeConfig[];
   }>({ past: [], config: defaults, future: [] });
-  const [scene, select] = useState<ThemeScene>('dashboard');
+  const [scene, select] = useState<ThemeScene | 'blocks'>('dashboard');
+  const [block, chooseBlock] = useState(
+    () => blocks.find(b => b.id === 'order-filters') || blocks[0]
+  );
+  const showBlock = scene === 'blocks';
   const [phone, resize] = useState(false);
   const [ratios, setRatios] = useState<number[]>([]);
   const [open, toggle] = useState(false);
@@ -90,6 +98,12 @@ export default function BuilderPage() {
   }
   useEffect(() => {
     setOrigin(location.origin + location.pathname);
+    const initial = new URLSearchParams(location.search).get('block');
+    const linkedBlock = blocks.find(b => b.id === initial);
+    if (linkedBlock) {
+      chooseBlock(linkedBlock);
+      select('blocks');
+    }
     function restore() {
       if (!location.hash.startsWith('#theme=')) return;
       try {
@@ -212,7 +226,7 @@ export default function BuilderPage() {
             <CopyButton
               className={s.action}
               label={zh ? '复制分享链接' : 'Copy share link'}
-              value={origin + '#theme=' + encodeTheme(config)}
+              value={origin + (showBlock ? '?block=' + block.id : '') + themeHash(config)}
             >
               {zh ? '分享' : 'Share'}
             </CopyButton>
@@ -251,6 +265,10 @@ export default function BuilderPage() {
                     </button>
                   );
                 })}
+                <button aria-pressed={showBlock} onClick={() => select('blocks')}>
+                  <LuLayoutGrid />
+                  {zh ? '业务模块' : 'Blocks'}
+                </button>
               </div>
               <button className={s.action + ' ' + b.settings} onClick={() => toggle(true)}>
                 <LuSettings2 />
@@ -282,13 +300,45 @@ export default function BuilderPage() {
                 </label>
               </div>
             </div>
+            {showBlock && (
+              <div className={b.blockBar}>
+                <select
+                  aria-label={zh ? '选择业务模块' : 'Choose block'}
+                  value={block.id}
+                  onChange={e => chooseBlock(blocks.find(b => b.id === e.target.value))}
+                >
+                  {Object.entries(groups)
+                    .filter(([id]) => id !== 'all')
+                    .map(([id, label]) => (
+                      <optgroup key={id} label={label[l]}>
+                        {blocks
+                          .filter(item => item.group === id)
+                          .map(item => (
+                            <option key={item.id} value={item.id}>
+                              {item.title[l]}
+                            </option>
+                          ))}
+                      </optgroup>
+                    ))}
+                </select>
+                <Bundle config={config} id={block.id} zh={zh} />
+                <a
+                  href={
+                    (zh ? '/zh' : '') + '/resources/blocks/?block=' + block.id + themeHash(config)
+                  }
+                  onClick={() => rememberTheme(config)}
+                >
+                  {zh ? '应用到模块' : 'Use in block'} <LuArrowUpRight />
+                </a>
+              </div>
+            )}
             <div className={b.canvas} data-phone={phone}>
               <PreviewFrame
                 title={zh ? '主题预览' : 'Theme preview'}
                 width={phone ? 375 : undefined}
                 config={config}
                 mode={config.mode}
-                scene={scene}
+                scene={showBlock ? block.id : scene}
                 onContrast={setRatios}
               />
             </div>

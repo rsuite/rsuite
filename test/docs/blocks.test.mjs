@@ -228,6 +228,100 @@ test('business workflows in the gallery', async t => {
   }
 });
 
+test('every block updates its tags, controls and illustrations when switching presets', async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const p = await browser.newPage({
+    baseURL,
+    viewport: { width: 1440, height: 950 },
+    reducedMotion: 'reduce'
+  });
+  await p.route('**/*', r => (r.request().url().startsWith(baseURL) ? r.continue() : r.abort()));
+  await p.goto('/resources/theme-builder/?block=shipment', { waitUntil: 'domcontentloaded' });
+  const picker = p.getByLabel('Choose block');
+  const block = p.frameLocator('article iframe').locator('.rb');
+  await picker.waitFor();
+  await block.waitFor();
+  const preview = p.frame({ url: /\/resources\/preview\// });
+  await preview.addStyleTag({ content: '* { transition: none !important }' });
+
+  // Verify the colors painted by the block after each live preset change.
+  const tag = ['.rs-tag'];
+  const checks = {
+    revenue: [tag, ['svg[role="img"] circle', 'fill']],
+    wallet: [tag, ['.rb-bank', 'backgroundImage']],
+    'project-board': [tag, ['.rs-badge']],
+    cart: [tag],
+    traffic: [['circle', 'stroke']],
+    schedule: [tag],
+    'order-filters': [tag],
+    'registration-form': [['.rb-brand', 'backgroundImage']],
+    shipment: [tag, ['polyline:last-of-type', 'stroke']],
+    inbox: [tag, ['.rb-answer']],
+    files: [['[aria-pressed="true"] svg', 'fill']],
+    'member-editor': [tag],
+    retention: [tag, ['.rb-cohort button']],
+    plans: [tag, ['.rb-plan:nth-child(2)', 'borderTopColor']],
+    expenses: [tag],
+    hiring: [tag, ['.rs-rate', 'color']],
+    uptime: [tag, ['.rs-stack > span[aria-hidden="true"]']],
+    onboarding: [['.rs-avatar']],
+    deals: [tag],
+    invoice: [['.rs-toggle-track']],
+    'remote-select': [tag],
+    notifications: [['.rs-avatar svg', 'color'], ['.rs-toggle-track']],
+    'tree-permissions': [tag],
+    connections: [tag]
+  };
+  for (const { id } of catalog) {
+    assert.ok(checks[id], 'Missing theme check for ' + id);
+    const [old] = await block.elementHandles();
+    await picker.selectOption(id);
+    await old.waitForElementState('hidden');
+    await block.waitFor();
+    const sample = async name => {
+      await p.getByRole('button', { name, exact: true }).click();
+      const brand = await p.getByLabel('Brand HEX').inputValue();
+      await preview.waitForFunction(
+        hex => getComputedStyle(document.body).getPropertyValue('--rs-primary-500').trim() === hex,
+        brand
+      );
+      return block.evaluate(
+        (root, { id, probes }) =>
+          probes.map(([selector, property = 'backgroundColor']) => {
+            const element = root.querySelector(selector);
+            if (!element) throw Error(`Missing ${selector} in ${id}`);
+            return getComputedStyle(element)[property];
+          }),
+        { id, probes: checks[id] }
+      );
+    };
+    const iris = await sample('Iris');
+    const grove = await sample('Grove');
+    checks[id].forEach(([selector], i) => assert.notEqual(iris[i], grove[i], id + ' ' + selector));
+  }
+
+  // Changing only the success color must leave pending and refunded orders alone.
+  await picker.selectOption('order-filters');
+  const tags = block.locator('.rs-tag');
+  await tags.filter({ hasText: 'Refunded' }).first().waitFor();
+  const payments = () =>
+    tags.evaluateAll(nodes =>
+      Object.fromEntries(
+        nodes.map(node => [node.textContent, getComputedStyle(node).backgroundColor])
+      )
+    );
+  const before = await payments();
+  const success = p.getByLabel('Success HEX');
+  await success.fill('#123456');
+  await success.press('Enter');
+  await preview.waitForFunction(
+    () =>
+      getComputedStyle(document.body).getPropertyValue('--rs-state-success').trim() === '#123456'
+  );
+  assert.deepEqual(await payments(), { ...before, Paid: 'rgb(18, 52, 86)' });
+});
+
 for (const engine of [chromium, firefox, webkit]) {
   test(engine.name() + ' narrow block previews keep content and table columns in view', async t => {
     const browser = await engine.launch();

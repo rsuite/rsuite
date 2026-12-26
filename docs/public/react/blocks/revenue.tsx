@@ -53,8 +53,12 @@ export default function Revenue({ zh }: BlockProps = {}) {
     <Block
       css={`
         .rb-kpi[aria-pressed='true'] {
-          background: color-mix(in srgb, var(--accent) 8%, var(--paper));
-          border-color: var(--accent);
+          background: var(--tint);
+          border-color: var(--accent-line);
+        }
+        .rb-kpi .rs-stat-trend {
+          background: color-mix(in srgb, var(--rs-state-success) 12%, var(--paper));
+          color: var(--success-ink);
         }
         .rb-kpi .rs-stat-value {
           font-size: clamp(19px, 3.4cqi, 34px);
@@ -126,8 +130,8 @@ export default function Revenue({ zh }: BlockProps = {}) {
         >
           <defs>
             <linearGradient id={uid} x2="0" y2="1">
-              <stop stopColor="#7374ff" stopOpacity=".35" />
-              <stop offset="1" stopColor="#7374ff" stopOpacity=".01" />
+              <stop stopColor="var(--accent-line)" stopOpacity=".35" />
+              <stop offset="1" stopColor="var(--accent-line)" stopOpacity=".01" />
             </linearGradient>
           </defs>
           {[16, 64, 112, 160, 208].map(y => (
@@ -141,21 +145,31 @@ export default function Revenue({ zh }: BlockProps = {}) {
           <path d={current + ' L720 210H0Z'} fill={'url(#' + uid + ')'} />
           <path
             d={path(previous)}
-            stroke="#aab3c9"
+            stroke="color-mix(in srgb, var(--muted) 65%, var(--paper))"
             strokeWidth="2"
             strokeDasharray="6 4"
             fill="none"
           />
-          <path d={current} fill="none" stroke="#6865ed" strokeWidth="3.5" strokeLinejoin="round" />
+          <path
+            d={current}
+            fill="none"
+            stroke="var(--accent-line)"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
           {point !== null && (
-            <path d={'M' + series[index][0] + ' 0v210'} stroke="#939bb5" strokeDasharray="3 3" />
+            <path
+              d={'M' + series[index][0] + ' 0v210'}
+              stroke="var(--muted)"
+              strokeDasharray="3 3"
+            />
           )}
           <circle
             cx={series[index][0]}
             cy={series[index][1]}
             r={6}
-            fill="#6865ed"
-            stroke="white"
+            fill="var(--accent-line)"
+            stroke="var(--paper)"
             strokeWidth="2"
           />
         </svg>
@@ -212,7 +226,7 @@ export default function Revenue({ zh }: BlockProps = {}) {
         </Stack>
       </div>
       <Stack wrap align="center" spacing={10} style={{ justifyContent: 'center' }}>
-        <Tag size="sm" rounded="full" color={tones[0]}>
+        <Tag size="sm" rounded="full" {...tones.accent}>
           {t('This period', '本期')}
         </Tag>
         <Text as="span" muted size={13}>

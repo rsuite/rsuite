@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Avatar, Box, Button, Heading, SegmentedControl, Stack, Tag, Text } from 'rsuite';
-import { type BlockProps, language, initials, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, initials, tones, category, BlockHeader, Block } from './kit';
 
 export default function Schedule({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -23,7 +23,7 @@ export default function Schedule({ zh }: BlockProps = {}) {
         title={t('September 2026', '2026 年 9 月')}
         sub={t('Design studio · UTC+8', '设计工作室 · UTC+8')}
       >
-        <Tag size="sm" rounded="full" color={tones[5]}>
+        <Tag size="sm" rounded="full" {...tones.accent}>
           30 {t('minutes', '分钟')}
         </Tag>
       </BlockHeader>
@@ -67,7 +67,9 @@ export default function Schedule({ zh }: BlockProps = {}) {
                 bg="var(--wash)"
                 key={i}
                 style={{
-                  borderInlineStart: '4px solid ' + tones[i % 6],
+                  borderInlineStart:
+                    '4px solid ' +
+                    (busy(i) ? category(i === day ? 1 : 2).color : tones.accent.color),
                   borderRadius: 8,
                   padding: 12
                 }}
@@ -85,7 +87,7 @@ export default function Schedule({ zh }: BlockProps = {}) {
                   </Text>
                 </div>
                 {busy(i) ? (
-                  <Avatar aria-hidden circle size={36} color={tones[i % tones.length]}>
+                  <Avatar aria-hidden circle size={36} {...category(1)}>
                     {initials('Eva Ruiz')}
                   </Avatar>
                 ) : (

@@ -45,6 +45,10 @@ export default function Blocks() {
     if (current) window.scrollTo(0, 0);
     else if (scroll.current) window.scrollTo(0, scroll.current);
   }, [current]);
+  useEffect(() => {
+    const name = router.query.component;
+    if (typeof name === 'string' && blocks.some(b => b.components.includes(name))) search(name);
+  }, [router.query.component]);
   function toggle(id: string) {
     const values = saved.includes(id) ? saved.filter(v => v !== id) : [...saved, id];
     store(values);

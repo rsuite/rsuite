@@ -8,7 +8,7 @@ import {
   LuCreditCard,
   LuActivity
 } from 'react-icons/lu';
-import { type BlockProps, language, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, tones, category, BlockHeader, Block } from './kit';
 
 export default function Connections({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -32,7 +32,7 @@ export default function Connections({ zh }: BlockProps = {}) {
         title={t('Connected apps', '应用集成')}
         sub={t('Review data shared with your tools.', '查看与其他工具共享的数据。')}
       >
-        <Tag size="sm" rounded="full" color={tones[1]}>
+        <Tag size="sm" rounded="full" {...tones.accent}>
           {linked.length + t(' connected', ' 已连接')}
         </Tag>
       </BlockHeader>
@@ -48,7 +48,7 @@ export default function Connections({ zh }: BlockProps = {}) {
               bd="var(--edge)"
               key={name}
             >
-              <Avatar size={36} rounded="lg" color={tones[i]}>
+              <Avatar size={36} rounded="lg" {...category(i)}>
                 <Icon />
               </Avatar>
               <Stack.Item grow={1} minw={0}>

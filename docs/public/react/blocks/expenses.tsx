@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import { Avatar, Box, Button, Stack, Tag, Text, Textarea } from 'rsuite';
 import { LuReceipt, LuCheck } from 'react-icons/lu';
-import { type BlockProps, language, money, initials, tones, BlockHeader, Block } from './kit';
+import {
+  type BlockProps,
+  language,
+  money,
+  initials,
+  tones,
+  category,
+  BlockHeader,
+  Block
+} from './kit';
 
 export default function Expenses({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -23,6 +32,7 @@ export default function Expenses({ zh }: BlockProps = {}) {
   function patch(changes: Partial<typeof item>) {
     update(claims.map((c, i) => (idx === i ? { ...c, ...changes } : c)));
   }
+  const statusColors = [tones.warning, tones.success, tones.error];
   const status = [t('Pending', '待审批'), t('Approved', '已通过'), t('Returned', '已退回')];
   return (
     <Block>
@@ -44,14 +54,15 @@ export default function Expenses({ zh }: BlockProps = {}) {
               className="rb-choice"
               style={{
                 padding: 14,
-                border: '1px solid ' + (i === idx ? 'var(--accent)' : 'var(--rs-border-primary)'),
+                border:
+                  '1px solid ' + (i === idx ? 'var(--accent-line)' : 'var(--rs-border-primary)'),
                 borderRadius: 12,
-                background: i === idx ? 'var(--wash)' : ''
+                background: i === idx ? 'var(--tint)' : ''
               }}
               aria-pressed={i === idx}
               onClick={() => pick(i)}
             >
-              <Avatar aria-hidden circle size={36} color={tones[i % tones.length]}>
+              <Avatar aria-hidden circle size={36} {...category(i)}>
                 {initials(c.who)}
               </Avatar>
               <Stack.Item grow={1} minw={0}>
@@ -63,7 +74,7 @@ export default function Expenses({ zh }: BlockProps = {}) {
               <div style={{ textAlign: 'end' }}>
                 <b>{money(c.amount)}</b>
                 <div>
-                  <Tag size="sm" rounded="full" color={tones[[2, 1, 3][c.state]]}>
+                  <Tag size="sm" rounded="full" {...statusColors[c.state]}>
                     {status[c.state]}
                   </Tag>
                 </div>

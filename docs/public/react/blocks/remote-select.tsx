@@ -15,7 +15,7 @@ import {
   useAsyncSearch
 } from 'rsuite';
 import { LuCheck, LuPlus, LuUser, LuCalendar } from 'react-icons/lu';
-import { type BlockProps, language, initials, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, initials, tones, category, BlockHeader, Block } from './kit';
 
 export default function RemoteSelect({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -95,12 +95,12 @@ export default function RemoteSelect({ zh }: BlockProps = {}) {
                 style={{
                   padding: 7,
                   borderRadius: 10,
-                  background: owner === m.id ? 'var(--wash)' : ''
+                  background: owner === m.id ? 'var(--tint)' : ''
                 }}
                 aria-pressed={owner === m.id}
                 onClick={() => assign(m.id)}
               >
-                <Avatar aria-hidden circle size={36} color={tones[m.id % tones.length]}>
+                <Avatar aria-hidden circle size={36} {...category(m.id)}>
                   {initials(m.name)}
                 </Avatar>
                 <Stack.Item as="b" grow={1} minw={0}>
@@ -126,7 +126,7 @@ export default function RemoteSelect({ zh }: BlockProps = {}) {
           bg="var(--wash)"
         >
           <Stack wrap align="center" justify="space-between" spacing={10}>
-            <Tag size="sm" rounded="full" color={tones[2]}>
+            <Tag size="sm" rounded="full" {...tones.accent}>
               {t('In progress', '进行中')}
             </Tag>
             ATL-184
@@ -137,7 +137,7 @@ export default function RemoteSelect({ zh }: BlockProps = {}) {
           </Text>
           {owner !== null ? (
             <Stack wrap align="center" spacing={10} role="status">
-              <Avatar aria-hidden circle size={36} color={tones[owner % tones.length]}>
+              <Avatar aria-hidden circle size={36} {...category(owner)}>
                 {initials(team[owner].name)}
               </Avatar>
               <strong>{team[owner].name}</strong> ID {owner}

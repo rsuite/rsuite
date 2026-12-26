@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Avatar, Button, Input, Stack, Tag, Text } from 'rsuite';
 import { LuCheckCheck, LuSend } from 'react-icons/lu';
-import { type BlockProps, language, initials, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, initials, tones, category, BlockHeader, Block } from './kit';
 
 export default function Inbox({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -59,7 +59,7 @@ export default function Inbox({ zh }: BlockProps = {}) {
         }
         .rb-contact[aria-pressed='true'] {
           background: var(--paper);
-          box-shadow: 0 1px 5px #1112;
+          box-shadow: inset 0 0 0 1px var(--accent-line);
         }
         .rb-bubble {
           padding: 12px 15px;
@@ -70,8 +70,8 @@ export default function Inbox({ zh }: BlockProps = {}) {
         }
         .rb-answer {
           align-self: end;
-          color: white;
-          background: #4b56d2;
+          color: var(--app-on-accent, #000);
+          background: var(--accent);
           border-radius: 14px 14px 3px 14px;
         }
         @container (max-width:580px) {
@@ -97,7 +97,7 @@ export default function Inbox({ zh }: BlockProps = {}) {
       `}
     >
       <BlockHeader title={t('Customer support', '客户支持')}>
-        <Tag size="sm" rounded="full" color={tones[1]}>
+        <Tag size="sm" rounded="full" {...tones.accent}>
           {threads.filter(i => !i.closed).length + t(' open', ' 待处理')}
         </Tag>
       </BlockHeader>
@@ -112,7 +112,7 @@ export default function Inbox({ zh }: BlockProps = {}) {
               aria-pressed={active === i}
               onClick={() => pick(i)}
             >
-              <Avatar aria-hidden circle size={36} color={tones[i % tones.length]}>
+              <Avatar aria-hidden circle size={36} {...category(i)}>
                 {initials(c.who)}
               </Avatar>
               <span>
@@ -162,7 +162,7 @@ export default function Inbox({ zh }: BlockProps = {}) {
             ))}
           </Stack>
           {chat.closed ? (
-            <Tag size="sm" rounded="full" color={tones[1]}>
+            <Tag size="sm" rounded="full" {...tones.success}>
               {t('Resolved', '已解决')}
             </Tag>
           ) : (

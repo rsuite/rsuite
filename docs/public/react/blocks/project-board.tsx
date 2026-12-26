@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Avatar, Badge, Box, Button, Card, Input, Modal, Progress, Stack, Tag } from 'rsuite';
 import { LuPlus, LuArrowLeft, LuArrowRight } from 'react-icons/lu';
-import { type BlockProps, language, initials, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, initials, tones, category, BlockHeader, Block } from './kit';
 
 export default function ProjectBoard({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -25,6 +25,9 @@ export default function ProjectBoard({ zh }: BlockProps = {}) {
   ]);
   const [draft, edit] = useState<string | null>(null);
   const stages = [t('To do', '待处理'), t('In progress', '进行中'), t('Done', '已完成')];
+  const tags = Array.from(new Set(tasks.map(task => task.tag)));
+  const owners = Array.from(new Set(tasks.map(task => task.name)));
+  const stageColors = [tones.info, tones.accent, tones.success];
   const completed = tasks.filter(x => x.stage === 2).length;
   const move = (i: number, stage: number) =>
     update(rows => rows.map((task, j) => (j === i ? { ...task, stage } : task)));
@@ -59,13 +62,10 @@ export default function ProjectBoard({ zh }: BlockProps = {}) {
             key={k}
           >
             <Stack wrap align="center" justify="space-between" spacing={10}>
-              <Tag size="sm" rounded="full" color={tones[[5, 4, 1][k]]}>
+              <Tag size="sm" rounded="full" {...stageColors[k]}>
                 {stage}
               </Tag>
-              <Badge
-                color={tones[[5, 4, 1][k]]}
-                content={tasks.filter(x => x.stage === k).length}
-              />
+              <Badge {...stageColors[k]} content={tasks.filter(x => x.stage === k).length} />
             </Stack>
             {tasks.map(
               (task, i) =>
@@ -73,7 +73,7 @@ export default function ProjectBoard({ zh }: BlockProps = {}) {
                   <Card key={i} bordered p={13} gap={12} rounded="lg">
                     <Stack wrap align="center" justify="space-between" spacing={10}>
                       <small style={{ color: 'var(--muted)' }}>DS-{182 + i}</small>
-                      <Tag size="sm" rounded="full" color={tones[i % tones.length]}>
+                      <Tag size="sm" rounded="full" {...category(tags.indexOf(task.tag))}>
                         {task.tag}
                       </Tag>
                     </Stack>
@@ -86,7 +86,12 @@ export default function ProjectBoard({ zh }: BlockProps = {}) {
                         title={task.name}
                         aria-label={task.name}
                       >
-                        <Avatar aria-hidden circle size={26} color={tones[i % tones.length]}>
+                        <Avatar
+                          aria-hidden
+                          circle
+                          size={26}
+                          {...category(owners.indexOf(task.name))}
+                        >
                           {initials(task.name)}
                         </Avatar>
                       </Stack.Item>

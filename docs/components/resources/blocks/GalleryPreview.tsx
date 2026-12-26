@@ -31,11 +31,15 @@ export type BlockId = keyof typeof previews;
 export function isBlock(id: unknown): id is BlockId {
   return typeof id === 'string' && Object.hasOwn(previews, id);
 }
-export default function GalleryPreview({ id, zh }: BlockProps & { id: BlockId }) {
+export default function GalleryPreview({
+  id,
+  zh,
+  brandColor
+}: BlockProps & { id: BlockId; brandColor?: string }) {
   const Preview = previews[id];
   return (
     <Suspense fallback={<span role="status">{zh ? '加载中…' : 'Loading…'}</span>}>
-      <Preview zh={zh} />
+      <Preview zh={zh} brandColor={brandColor} />
     </Suspense>
   );
 }

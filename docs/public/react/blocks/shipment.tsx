@@ -28,16 +28,17 @@ export default function Shipment({ zh }: BlockProps = {}) {
           --park: #bfdfbd;
           --river: #baddee;
           --street: white;
-          --path: #4f63db;
+          --path: var(--accent-line);
         }
-        .rs-theme-dark .rb-route {
+        .rs-theme-dark .rb-route,
+        .rs-theme-high-contrast .rb-route {
           --land: #202b3b;
           --park: #24433f;
           --river: #1b4c6a;
           --street: #354358;
-          --path: #899aff;
         }
         .rb .rb-tracking {
+          --rs-timeline-indicator-active-bg: var(--accent-line);
           --rs-time-line-dot-side-length: 12px;
           --rs-time-line-dot-center-gap: 12px;
         }
@@ -46,7 +47,7 @@ export default function Shipment({ zh }: BlockProps = {}) {
           box-shadow: 0 0 0 4px var(--paper);
         }
         .rb-tracking .rs-timeline-item-active .rs-timeline-item-dot {
-          box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, var(--paper));
+          box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-line) 18%, var(--paper));
         }
       `}
     >
@@ -104,7 +105,13 @@ export default function Shipment({ zh }: BlockProps = {}) {
             />
             {points.map(([x, y], i) => (
               <g key={i}>
-                <circle cx={x} cy={y} r={i === index ? 22 : 0} fill="#5664ff40" />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={i === index ? 22 : 0}
+                  fill="var(--path)"
+                  fillOpacity={0.25}
+                />
                 <circle
                   cx={x}
                   cy={y}
@@ -135,7 +142,7 @@ export default function Shipment({ zh }: BlockProps = {}) {
           </Stack>
         </div>
         <Stack direction="column" align="stretch" minw={0} spacing={12}>
-          <Tag size="sm" rounded="full" color={tones[1]}>
+          <Tag size="sm" rounded="full" {...tones.accent}>
             {stops[end]}
           </Tag>
           <Timeline className="rb-tracking" isItemActive={i => i === end}>
@@ -147,8 +154,8 @@ export default function Shipment({ zh }: BlockProps = {}) {
                   style={
                     index === i
                       ? {
-                          background: 'color-mix(in srgb, var(--accent) 12%, var(--paper))',
-                          color: 'var(--rs-text-link)'
+                          background: 'var(--tint)',
+                          color: 'var(--accent-ink)'
                         }
                       : undefined
                   }
@@ -158,7 +165,11 @@ export default function Shipment({ zh }: BlockProps = {}) {
                   justify="space-between"
                 >
                   {i === end ? <strong>{stop}</strong> : stop}
-                  <Text as="span" muted>
+                  <Text
+                    as="span"
+                    muted={i !== index}
+                    style={{ color: i === index ? 'inherit' : undefined }}
+                  >
                     {i <= end ? times[i] : '—'}
                   </Text>
                 </Button>

@@ -16,8 +16,12 @@ export default function Plans({ zh }: BlockProps = {}) {
     <Block
       css={`
         .rb-plan:nth-child(2) {
-          border: 2px solid #7861f5;
-          background: linear-gradient(165deg, #8774ff24, transparent 75%);
+          border: 2px solid var(--accent-line);
+          background: linear-gradient(
+            165deg,
+            color-mix(in srgb, var(--accent-line) 14%, var(--paper)),
+            var(--paper) 75%
+          );
         }
       `}
     >
@@ -28,7 +32,7 @@ export default function Plans({ zh }: BlockProps = {}) {
         <Stack as="label" wrap spacing={10}>
           <Toggle aria-label={t('Annual billing', '年付')} checked={annual} onChange={set} />
           {t('Annual', '年付')}{' '}
-          <Tag size="sm" rounded="full" color={tones[5]}>
+          <Tag size="sm" rounded="full" {...tones.accent}>
             −20%
           </Tag>
         </Stack>
@@ -39,7 +43,7 @@ export default function Plans({ zh }: BlockProps = {}) {
             <Stack wrap align="center" justify="space-between" spacing={10}>
               <Heading level={3}>{name}</Heading>
               {i === 1 && (
-                <Tag size="sm" rounded="full" color={tones[5]}>
+                <Tag size="sm" rounded="full" {...tones.accent}>
                   {t('Popular', '热门')}
                 </Tag>
               )}
@@ -60,7 +64,7 @@ export default function Plans({ zh }: BlockProps = {}) {
                 ][i]
               ].map(v => (
                 <Stack wrap align="center" spacing={10} key={v}>
-                  <LuCheck color="#18a473" />
+                  <LuCheck color="var(--success-line)" />
                   {v}
                 </Stack>
               ))}

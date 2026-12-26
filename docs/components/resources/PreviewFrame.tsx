@@ -49,7 +49,6 @@ export default function PreviewFrame({
       style={{
         display: 'block',
         width: width || '100%',
-        maxWidth: '100%',
         margin: 'auto',
         border: 0,
         height

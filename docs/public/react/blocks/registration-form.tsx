@@ -21,7 +21,12 @@ export default function RegistrationForm({ zh }: BlockProps = {}) {
     <Block
       css={`
         .rb-brand {
-          background: radial-gradient(ellipse at 75% 15%, #4d72ff, transparent 70%), #162b69;
+          background: radial-gradient(
+              ellipse at 75% 15%,
+              color-mix(in srgb, var(--accent) 65%, black),
+              transparent 70%
+            ),
+            color-mix(in srgb, var(--accent) 32%, black);
           color: white;
           isolation: isolate;
           position: relative;
@@ -34,7 +39,7 @@ export default function RegistrationForm({ zh }: BlockProps = {}) {
           content: '';
           position: absolute;
           inset: 20% -100% -80% -80%;
-          background: repeating-radial-gradient(ellipse at center, #fff0 0 8px, #ffffff59 9px 10px);
+          background: repeating-radial-gradient(ellipse at center, #fff0 0 8px, #ffffff30 9px 10px);
           transform: rotate(-28deg);
           z-index: -1;
         }
@@ -74,7 +79,7 @@ export default function RegistrationForm({ zh }: BlockProps = {}) {
         <Stack direction="column" align="stretch" minw={0} spacing={12} className="rb-join">
           {name ? (
             <>
-              <LuCheck size={36} />
+              <LuCheck size={36} color="var(--success-line)" />
               <Heading level={2} role="status">
                 {t('Welcome, ', '欢迎，')}
                 {name}

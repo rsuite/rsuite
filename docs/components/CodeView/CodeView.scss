@@ -205,3 +205,44 @@ button[data-type='copy'] {
     10px -10px,
     0px 10px;
 }
+
+.rcv-container {
+  container-type: inline-size;
+  &:fullscreen {
+    overflow: auto;
+    background: var(--docs-canvas);
+    border-radius: 0;
+    margin: 0;
+    iframe {
+      min-height: calc(100dvh - 96px);
+    }
+    .rcv-toolbar {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+    }
+  }
+  .rcv-toolbar [role='group'] {
+    margin-inline-start: 6px;
+    border-inline-start: 1px solid var(--home-line);
+    padding-inline-start: 6px;
+    @container (max-width: 600px) {
+      margin: 0;
+      padding: 4px 0 0;
+      border: 0;
+      border-top: 1px solid var(--home-line);
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+}
+main.rcv-standalone {
+  border: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--rs-body);
+  color: var(--rs-text-primary);
+  .rcv-render {
+    display: flow-root;
+  }
+}

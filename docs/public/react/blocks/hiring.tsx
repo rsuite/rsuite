@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Avatar, Box, Button, Heading, Rate, Stack, Tag, Text } from 'rsuite';
 import { LuChevronRight } from 'react-icons/lu';
-import { type BlockProps, language, initials, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, initials, tones, category, BlockHeader, Block } from './kit';
 
 export default function Hiring({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -34,13 +34,13 @@ export default function Hiring({ zh }: BlockProps = {}) {
                 padding: 15,
                 borderRadius: 12,
                 border: 'var(--edge)',
-                background: i === idx ? 'var(--wash)' : ''
+                background: i === idx ? 'var(--tint)' : ''
               }}
               aria-pressed={idx === i}
               key={v.name}
               onClick={() => select(i)}
             >
-              <Avatar aria-hidden circle size={36} color={tones[(i + 2) % tones.length]}>
+              <Avatar aria-hidden circle size={36} {...category(i + 2)}>
                 {initials(v.name)}
               </Avatar>
               <Stack.Item grow={1} minw={0}>
@@ -64,7 +64,7 @@ export default function Hiring({ zh }: BlockProps = {}) {
         >
           <Stack wrap align="center" justify="space-between" spacing={10}>
             <Heading level={3}>{c.name}</Heading>
-            <Tag size="sm" rounded="full" color={tones[2]}>
+            <Tag size="sm" rounded="full" {...tones.accent}>
               {(c.scores.reduce((s, v) => s + v, 0) / 3).toFixed(1)} / 5
             </Tag>
           </Stack>
@@ -74,7 +74,7 @@ export default function Hiring({ zh }: BlockProps = {}) {
               <Rate
                 aria-label={name}
                 size="sm"
-                color="yellow"
+                color="var(--accent-line)"
                 value={c.scores[i]}
                 onChange={v =>
                   patch({ scores: c.scores.map((s, j) => (j === i ? v : s)), status: '' })

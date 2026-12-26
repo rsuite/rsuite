@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Avatar, Box, Button, CheckTreePicker, Heading, List, Stack, Tag, Text } from 'rsuite';
 import { LuShieldCheck, LuUsers, LuCheck } from 'react-icons/lu';
-import { type BlockProps, language, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, tones, category, BlockHeader, Block } from './kit';
 
 export default function TreePermissions({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -36,7 +36,7 @@ export default function TreePermissions({ zh }: BlockProps = {}) {
         title={t('Report access', '报表访问')}
         sub={t('Quarterly revenue · View only', '季度营收报表 · 只读')}
       >
-        <Tag size="sm" rounded="full" color={tones[5]}>
+        <Tag size="sm" rounded="full" {...tones.accent}>
           {t('Restricted', '受限')}
         </Tag>
       </BlockHeader>
@@ -50,7 +50,11 @@ export default function TreePermissions({ zh }: BlockProps = {}) {
           p={16}
           bg="var(--wash)"
         >
-          <Avatar size={36} rounded="lg" style={{ background: 'var(--wash)', color: tones[0] }}>
+          <Avatar
+            size={36}
+            rounded="lg"
+            style={{ background: 'var(--tint)', color: 'var(--accent-ink)' }}
+          >
             <LuShieldCheck />
           </Avatar>
           <Heading level={3}>{t('Choose departments', '选择部门')}</Heading>
@@ -84,17 +88,13 @@ export default function TreePermissions({ zh }: BlockProps = {}) {
             {granted.map((g, i) => (
               <List.Item key={g.value}>
                 <Stack spacing={12} align="center">
-                  <Avatar
-                    size={36}
-                    rounded="lg"
-                    style={{ background: 'var(--wash)', color: tones[i] }}
-                  >
+                  <Avatar size={36} rounded="lg" {...category(i)}>
                     <LuUsers />
                   </Avatar>
                   <Stack.Item as="b" grow={1} minw={0}>
                     {g.label}
                   </Stack.Item>
-                  <LuCheck color="#16a487" />
+                  <LuCheck color="var(--success-line)" />
                 </Stack>
               </List.Item>
             ))}

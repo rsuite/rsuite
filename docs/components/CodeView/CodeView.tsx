@@ -12,6 +12,11 @@ import toggleClass from 'dom-lib/toggleClass';
 import GithubIcon from '@rsuite/icons/legacy/Github';
 import Icon from '@rsuite/icons/Icon';
 import stackBlitzSDK, { Project } from '@stackblitz/sdk';
+import PreviewTools, { PreviewSize } from '../resources/PreviewTools';
+import type { Mode } from '../resources/PreviewFrame';
+import { ExampleFrame, useExampleEditor } from './ExampleFrame';
+import { LuLink } from 'react-icons/lu';
+import CopyButton from '../resources/CopyButton';
 import Paragraph from './Paragraph';
 import HTMLRenderer from './HTMLRenderer';
 import CopyCodeButton from './CopyCodeButton';
@@ -28,6 +33,9 @@ export interface CustomCodeViewProps {
   dependencies?: any;
   source?: { default: string };
   path?: string;
+  example?: string;
+  standalone?: boolean;
+  part?: number;
   sandboxFiles?: { name: string; content: string; import?: boolean }[];
   sandboxDependencies?: any;
 }
@@ -66,11 +74,26 @@ const LiveExample = (props: LiveExampleProps) => {
     source,
     height = 100,
     path,
+    example,
+    standalone,
+    part,
     sandboxFiles,
     sandboxDependencies,
     ...rest
   } = props;
-  const { locales, theme } = useApp();
+  const { locales, theme, language } = useApp();
+  const zh = language === 'zh';
+  const [override, setMode] = useState<Mode>();
+  const mode = override || (theme[0] as Mode);
+  const [width, setWidth] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [revision, reset] = useState(0);
+  const href =
+    example &&
+    location.origin +
+      location.pathname +
+      '?' +
+      new URLSearchParams({ demo: example, part: String(part), mode });
   const [showEditor, setShowEditor] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
 
@@ -85,6 +108,7 @@ const LiveExample = (props: LiveExampleProps) => {
     transformOptions: { transforms: ['jsx', 'typescript'] },
     afterCompile: stripImports
   });
+  useExampleEditor(standalone, updateCode);
   const code = useMemo(() => {
     const imports = [
       "import React from 'react';",
@@ -243,21 +267,39 @@ const LiveExample = (props: LiveExampleProps) => {
     [code, tools, withWhisper, locales, showEditor]
   );
 
+  const preview = (
+    <div key={revision} className="rcv-render">
+      {error ? (
+        <pre className="rcv-render-error" role="alert">
+          {error.message}
+        </pre>
+      ) : (
+        <ExampleErrorBoundary>{element}</ExampleErrorBoundary>
+      )}
+    </div>
+  );
+  if (standalone) return preview;
+
   return (
     <div
       ref={viewRef}
       style={{ minHeight: height }}
       className={classNames('rcv-container', rest.className, { 'rs-show-editor': showEditor })}
     >
-      <div className="rcv-render">
-        {error ? (
-          <pre className="rcv-render-error" role="alert">
-            {error.message}
-          </pre>
+      <PreviewSize width={width} setWidth={setWidth}>
+        {/* Portals must stay inside the fullscreen element, including dialogs and picker menus. */}
+        {example && (fullscreen || width || mode !== theme[0]) ? (
+          <ExampleFrame
+            key={revision}
+            title={(zh ? '示例预览 ' : 'Example preview ') + example}
+            src={href}
+            width={width}
+            code={sourceCode}
+          />
         ) : (
-          <ExampleErrorBoundary>{element}</ExampleErrorBoundary>
+          preview
         )}
-      </div>
+      </PreviewSize>
       <div className="rcv-toolbar">
         {renderToolbar(
           <button
@@ -270,6 +312,25 @@ const LiveExample = (props: LiveExampleProps) => {
           >
             <CodeIcon className="rs-icon" />
           </button>
+        )}
+        {example && (
+          <PreviewTools
+            target={viewRef}
+            onFullscreenChange={setFullscreen}
+            mode={mode}
+            setMode={setMode}
+            width={width}
+            setWidth={setWidth}
+            href={href}
+            onReset={() => {
+              updateCode(source);
+              reset(v => v + 1);
+            }}
+          >
+            <CopyButton iconOnly label={zh ? '复制示例链接' : 'Copy example link'} value={href}>
+              <LuLink />
+            </CopyButton>
+          </PreviewTools>
         )}
       </div>
       {showEditor && (
@@ -290,18 +351,33 @@ const LiveExample = (props: LiveExampleProps) => {
   );
 };
 
-const CodeView = ({ source, height = 100, ...props }: CustomCodeViewProps) => {
+const CodeView = ({ source, height = 100, standalone, part, ...props }: CustomCodeViewProps) => {
   const { styleLoaded } = useApp();
 
   if (!canUseDOM || !source || !styleLoaded) {
     return <Placeholder.Graph height={height} />;
   }
 
+  const fragments = parseHTML(source.default);
+  if (standalone) {
+    const selected =
+      fragments?.[part]?.type === 'code'
+        ? fragments[part]
+        : fragments?.find(f => f.type === 'code');
+    if (selected?.type !== 'code') return null;
+    return <LiveExample source={selected.content} standalone {...props} />;
+  }
   return (
     <>
-      {parseHTML(source.default)?.map(fragment =>
+      {fragments?.map((fragment, index) =>
         fragment.type === 'code' ? (
-          <LiveExample key={fragment.key} source={fragment.content} height={height} {...props} />
+          <LiveExample
+            key={fragment.key}
+            part={index}
+            source={fragment.content}
+            height={height}
+            {...props}
+          />
         ) : (
           <HTMLRenderer key={fragment.key}>{fragment.content}</HTMLRenderer>
         )

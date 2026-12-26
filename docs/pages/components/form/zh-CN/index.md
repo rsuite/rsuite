@@ -6,8 +6,6 @@
 
 <!--{include:<import-guide>}-->
 
-[业务模块 · 注册表单](/zh/resources/blocks/?block=registration-form)
-
 - **基础组件**:
   - `Form` 用于定义支持数据校验的表单。
   - `Form.Label` 表单字段对应的标题。

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Box, Button, SegmentedControl, Stack, Text } from 'rsuite';
-import { type BlockProps, language, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, category, BlockHeader, Block } from './kit';
 
 export default function Traffic({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -13,6 +13,7 @@ export default function Traffic({ zh }: BlockProps = {}) {
     t('Referrals', '外部推荐'),
     t('Email', '邮件推广')
   ];
+  const channelColor = (i: number) => (i === 0 ? 'var(--accent-line)' : category(i).color);
   const data = orders ? [468, 356, 182, 156, 78] : [18420, 8200, 6040, 4450, 3190];
   const sum = data.reduce((a, b) => a + b, 0);
   const value = selected < 0 ? sum : data[selected];
@@ -41,7 +42,7 @@ export default function Traffic({ zh }: BlockProps = {}) {
                   cy="60"
                   r="49"
                   fill="none"
-                  stroke={tones[i]}
+                  stroke={channelColor(i)}
                   opacity={selected < 0 || selected === i ? 1 : 0.2}
                   strokeWidth="15"
                   pathLength="100"
@@ -81,12 +82,14 @@ export default function Traffic({ zh }: BlockProps = {}) {
                 gap: 10,
                 padding: '15px 8px',
                 borderBottom: 'var(--edge)',
-                background: i === selected ? 'var(--wash)' : ''
+                background: i === selected ? 'var(--tint)' : ''
               }}
               aria-pressed={i === selected}
               onClick={() => pick(i === selected ? -1 : i)}
             >
-              <span style={{ background: tones[i], borderRadius: 4, width: 11, height: 11 }} />
+              <span
+                style={{ background: channelColor(i), borderRadius: 4, width: 11, height: 11 }}
+              />
               <Stack.Item as="span" grow={1} minw={0}>
                 {c}
               </Stack.Item>

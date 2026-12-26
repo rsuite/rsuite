@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 import React, { useEffect } from 'react';
+import InPractice from '@/components/resources/blocks/InPractice';
 import Head from './Head';
 import Frame from './Frame';
 import components from '@/component.config.json';
@@ -41,7 +42,7 @@ export interface PageContentProps extends CustomCodeViewProps {
 }
 
 const PageContent = (props: PageContentProps) => {
-  const { pathname } = useRouter();
+  const { pathname, query } = useRouter();
   const {
     category = pathname.split('/')[1],
     dependencies,
@@ -79,23 +80,44 @@ const PageContent = (props: PageContentProps) => {
   const designHash = component?.designHash;
   const fragments = context.split(/<!--{(\S+)}-->/);
 
+  const includes = fragments.map(item => item.match(/^include:`([^`]+)`(?:\|(\d+)\|)?/));
+  const firstDemo = includes.findIndex(Boolean);
+  const practice = component && <InPractice page={id} />;
+
+  const standalone =
+    typeof query.demo === 'string' && includes.find(match => match?.[1] === query.demo);
   useEffect(() => {
+    if (standalone) return;
     scrollIntoView();
     installCarbon();
 
     installBadges({ minVersion: component?.minVersion, componentName: component?.name });
-  }, []);
+  }, [standalone]);
+
+  if (standalone) {
+    return (
+      <main className="rcv-container rcv-standalone">
+        {pageHead}
+        <CustomCodeView
+          standalone
+          part={Number(query.part || 0)}
+          source={require(`../../pages${pathname}/fragments/${standalone[1]}`)}
+          dependencies={dependencies}
+        />
+      </main>
+    );
+  }
 
   return (
     <Frame submenu={props.submenu} designHash={designHash} hidePageNav={hidePageNav}>
       {pageHead}
 
       {fragments.map((item, index) => {
-        const result = item.match(/include:`(\S+)`(\|(\d+)\|)?/);
+        const result = includes[index];
 
         // Import sample code
         const fileName = result?.[1];
-        const height = result?.[3];
+        const height = result?.[2];
 
         if (fileName) {
           const path =
@@ -103,15 +125,18 @@ const PageContent = (props: PageContentProps) => {
             `${pathname}/fragments/${fileName}`;
 
           return (
-            <CustomCodeView
-              key={index}
-              sandboxFiles={sandboxFiles}
-              sandboxDependencies={sandboxDependencies}
-              height={height ? parseInt(height) : undefined}
-              source={require(`../../pages${pathname}/fragments/${fileName}`)}
-              dependencies={dependencies}
-              path={path}
-            />
+            <React.Fragment key={index}>
+              <CustomCodeView
+                sandboxFiles={sandboxFiles}
+                sandboxDependencies={sandboxDependencies}
+                height={height ? parseInt(height) : undefined}
+                source={require(`../../pages${pathname}/fragments/${fileName}`)}
+                dependencies={dependencies}
+                path={path}
+                example={fileName}
+              />
+              {index === firstDemo && practice}
+            </React.Fragment>
           );
         }
 
@@ -140,6 +165,7 @@ const PageContent = (props: PageContentProps) => {
         return <HTMLRenderer key={index}>{item}</HTMLRenderer>;
       })}
 
+      {firstDemo === -1 && practice}
       {children}
     </Frame>
   );

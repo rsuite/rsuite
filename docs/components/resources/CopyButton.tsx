@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { LuCheck, LuCopy } from 'react-icons/lu';
+import { LuCheck, LuCopy, LuAlertCircle } from 'react-icons/lu';
 import { useApp } from '@/hooks/useApp';
 
 interface Props {
@@ -8,9 +8,10 @@ interface Props {
   label: string;
   children: ReactNode;
   className?: string;
+  iconOnly?: boolean;
 }
 
-export default function CopyButton({ value, label, children, className }: Props) {
+export default function CopyButton({ value, label, children, className, iconOnly }: Props) {
   const {
     locales: { docs }
   } = useApp();
@@ -26,7 +27,7 @@ export default function CopyButton({ value, label, children, className }: Props)
       type="button"
       className={className}
       aria-label={label}
-      title={label}
+      title={message || label}
       onClick={async () => {
         clearTimeout(timer.current);
         try {
@@ -38,8 +39,27 @@ export default function CopyButton({ value, label, children, className }: Props)
         timer.current = setTimeout(() => setMessage(''), 1600);
       }}
     >
-      <span aria-live="polite">{message || children}</span>
-      {message === docs.copied ? <LuCheck aria-hidden /> : <LuCopy aria-hidden />}
+      {iconOnly ? (
+        <>
+          <span className="rs-visually-hidden" aria-live="polite">
+            {message}
+          </span>
+          {message ? (
+            message === docs.copied ? (
+              <LuCheck aria-hidden />
+            ) : (
+              <LuAlertCircle aria-hidden />
+            )
+          ) : (
+            children
+          )}
+        </>
+      ) : (
+        <>
+          <span aria-live="polite">{message || children}</span>
+          {message === docs.copied ? <LuCheck aria-hidden /> : <LuCopy aria-hidden />}
+        </>
+      )}
     </button>
   );
 }

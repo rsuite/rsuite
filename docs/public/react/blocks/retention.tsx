@@ -37,7 +37,7 @@ export default function Retention({ zh }: BlockProps = {}) {
         title={t('Weekly retention', '每周留存')}
         sub={t('Cohorts by signup date', '按注册日期分组')}
       >
-        <Tag size="sm" rounded="full" color={tones[1]}>
+        <Tag size="sm" rounded="full" {...tones.accent}>
           {sizes.reduce((x, y) => x + y, 0)} {t('users', '用户')}
         </Tag>
       </BlockHeader>
@@ -79,9 +79,12 @@ export default function Retention({ zh }: BlockProps = {}) {
                     onClick={() => set([i, j])}
                     style={{
                       height: 41,
-                      background: 'hsl(245 78% ' + (98 - rate(i, j) * 0.41) + '%)',
-                      color: rate(i, j) > 80 ? 'white' : '#181633',
-                      boxShadow: i === a && j === b ? 'inset 0 0 0 3px #f59e0b' : ''
+                      background:
+                        j === 0
+                          ? 'var(--accent)'
+                          : `color-mix(in srgb, var(--accent-ink) ${rate(i, j) * 0.46}%, var(--paper))`,
+                      color: j === 0 ? 'var(--app-on-accent, #000)' : 'var(--rs-text-heading)',
+                      boxShadow: i === a && j === b ? 'inset 0 0 0 2px currentColor' : ''
                     }}
                   >
                     {rate(i, j)}%

@@ -335,3 +335,96 @@
     margin-top: 9px;
   }
 }
+.stage:fullscreen {
+  background: var(--home-panel);
+  overflow: auto;
+  border-radius: 0;
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--home-panel);
+  }
+}
+.themeBar,
+.themeBar a,
+.themeBar span,
+.install > div,
+.install strong,
+.install button,
+.install [role='group'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.themeBar {
+  margin-block: 14px 25px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  a {
+    margin-inline-end: auto;
+  }
+  span {
+    font-family: var(--font-family-mono);
+    color: var(--home-body);
+  }
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+}
+.install {
+  padding: 18px;
+  border: var(--edge);
+  border-radius: 14px;
+  font-size: 14px;
+  strong {
+    font-weight: 600;
+  }
+  > div {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  [role='group'] {
+    gap: 2px;
+  }
+  button {
+    border-radius: 6px;
+    background: none;
+    color: var(--home-body);
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  button[aria-pressed='true'],
+  button:hover {
+    color: var(--home-title);
+    background: var(--home-selected);
+  }
+  small {
+    font-size: 13px;
+    color: var(--home-body);
+  }
+  small a {
+    white-space: nowrap;
+  }
+  .command {
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin: 12px 0;
+    background: var(--docs-canvas);
+    border: var(--edge);
+    flex-wrap: nowrap;
+    button {
+      flex: none;
+    }
+    code {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      color: var(--home-title);
+      background: none;
+      padding: 0;
+    }
+  }
+}

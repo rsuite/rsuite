@@ -45,8 +45,9 @@ export default function OrderFilters({ zh }: BlockProps = {}) {
   const current = orders.find(r => r.id === opened);
   const dateLabel = (d: Date) =>
     d.toLocaleDateString(zh ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric' });
+  const paymentColors = [tones.success, tones.warning, tones.info];
   const payment = (state: number) => (
-    <Tag size="sm" rounded="full" color={tones[[1, 2, 5][state]]}>
+    <Tag size="sm" rounded="full" {...paymentColors[state]}>
       {states[state]}
     </Tag>
   );

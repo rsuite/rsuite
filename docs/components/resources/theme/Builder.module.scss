@@ -362,6 +362,9 @@
   }
 }
 .canvas {
+  iframe {
+    max-width: 100%;
+  }
   background: var(--docs-canvas);
   &[data-phone='true'] {
     background-image: radial-gradient(var(--home-line) 0.9px, transparent 0.9px);
@@ -627,5 +630,38 @@ button.done {
   }
   .presets span {
     padding: 5px;
+  }
+}
+.blockBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-bottom: var(--edge);
+  background: var(--docs-canvas);
+  flex-wrap: wrap;
+  select {
+    margin-inline-end: auto;
+    field-sizing: content;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+@container preview (max-width: 460px) {
+  .toolbar .tabs {
+    flex-wrap: wrap;
+    gap: 2px;
+    justify-content: flex-start;
+  }
+  .toolbar .tabs button {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  .blockBar select {
+    width: 100%;
   }
 }

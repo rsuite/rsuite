@@ -13,7 +13,7 @@ import {
   Toggle,
   useMediaQuery
 } from 'rsuite';
-import { type BlockProps, language, initials, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, initials, category, BlockHeader, Block } from './kit';
 
 export default function MemberEditor({ zh }: BlockProps = {}) {
   const t = language(zh);
@@ -49,7 +49,7 @@ export default function MemberEditor({ zh }: BlockProps = {}) {
     (p.name + ' ' + p.email).toLowerCase().includes(query.trim().toLowerCase())
   );
   const role = (id: number) => (
-    <Tag size="sm" rounded="full" color={tones[id % 3]}>
+    <Tag size="sm" rounded="full" {...category(id % 3)}>
       {[t('Owner', '所有者'), t('Editor', '编辑'), t('Viewer', '访客')][id % 3]}
     </Tag>
   );
@@ -108,7 +108,7 @@ export default function MemberEditor({ zh }: BlockProps = {}) {
             {(p: (typeof people)[number]) => (
               <Stack spacing={10} style={{ flexWrap: 'nowrap' }}>
                 {!compact && (
-                  <Avatar aria-hidden circle size={36} color={tones[p.id % tones.length]}>
+                  <Avatar aria-hidden circle size={36} {...category(p.id)}>
                     {initials(p.name)}
                   </Avatar>
                 )}

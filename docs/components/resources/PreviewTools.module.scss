@@ -1,0 +1,109 @@
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--home-body);
+  font-size: 13px;
+  label,
+  button,
+  a {
+    margin: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    color: inherit;
+    border-radius: 7px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    &:hover,
+    &:focus-within {
+      background: var(--home-selected);
+      color: var(--home-title);
+    }
+  }
+  button,
+  a {
+    width: 32px;
+    padding: 0;
+  }
+  svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  label > svg {
+    pointer-events: none;
+    position: absolute;
+    inset-inline-start: 8px;
+    z-index: 1;
+  }
+  label select {
+    border: 1px solid var(--home-line);
+    border-radius: 7px;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0 6px;
+    padding-inline-start: 30px;
+    height: 100%;
+    max-width: 155px;
+    field-sizing: content;
+    option {
+      background: var(--home-panel);
+      color: var(--home-title);
+    }
+  }
+  :is(a, button, select):focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 1px;
+  }
+}
+.surface {
+  min-width: 0;
+}
+.scroll {
+  overflow-x: auto;
+}
+.surface[data-sized='true'] {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    var(--home-line) 8px,
+    transparent 9px
+  );
+}
+.resize {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 7px 12px;
+  margin: 0;
+  background: var(--home-panel);
+  font: 12px var(--font-family-mono);
+  color: var(--home-body);
+  border-top: 1px solid var(--home-line);
+  input {
+    width: min(52%, 310px);
+    accent-color: var(--home-accent);
+    cursor: ew-resize;
+  }
+}
+@container (max-width: 600px) {
+  .tools label select {
+    width: 32px;
+    opacity: 0;
+    padding: 0;
+  }
+  .tools label:focus-within {
+    outline: 2px solid var(--home-accent);
+  }
+  .tools label {
+    border: 1px solid var(--home-line);
+  }
+}

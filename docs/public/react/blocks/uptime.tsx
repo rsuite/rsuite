@@ -48,7 +48,9 @@ export default function Uptime({ zh }: BlockProps = {}) {
                   flex: 1,
                   height: 26,
                   borderRadius: 3,
-                  background: down[i].includes(j) ? '#f59945' : '#1ab58a',
+                  background: down[i].includes(j)
+                    ? 'var(--app-warning-line, var(--rs-state-warning))'
+                    : 'var(--success-line)',
                   opacity: i === idx ? 1 : 0.67
                 }}
               />
@@ -74,7 +76,7 @@ export default function Uptime({ zh }: BlockProps = {}) {
             t('Queue buildup · Resolved in 42 min', '任务堆积 · 42 分钟后恢复')
           ][idx]
         }
-        <Tag size="sm" rounded="full" color={tones[1]}>
+        <Tag size="sm" rounded="full" {...tones.success}>
           {t('Operational', '运行正常')}
         </Tag>
       </Stack>

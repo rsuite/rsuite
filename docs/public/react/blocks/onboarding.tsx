@@ -13,19 +13,39 @@ import {
   Text
 } from 'rsuite';
 import { LuArrowRight } from 'react-icons/lu';
-import { type BlockProps, language, tones, BlockHeader, Block } from './kit';
+import { type BlockProps, language, BlockHeader, Block } from './kit';
 
-export default function Onboarding({ zh }: BlockProps = {}) {
+export default function Onboarding({
+  zh,
+  brandColor = '#3498FF'
+}: BlockProps & { brandColor?: string } = {}) {
   const t = language(zh);
   const [step, go] = useState(0);
   const [name, type] = useState('Studio North');
   const [size, choose] = useState('2–10');
   const [email, invite] = useState('');
-  const [color, brand] = useState(tones[0]);
+  const [customColor, setCustomColor] = useState<string>();
+  const color = customColor || brandColor;
+  // Choose black or white from the live picker's color, including RGB and HSL values.
+  const channel = 'clamp(0, sign(0.1833 - r * 0.2126 - g * 0.7152 - b * 0.0722), 1)';
   const invalid = email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   return (
     <Block
       css={`
+        .rb-setup {
+          --rs-steps-state-process: var(--accent);
+        }
+        .rb-workspace {
+          color: var(--app-on-accent, #000);
+        }
+        @supports (color: color(from red srgb-linear calc(sign(r)) g b)) {
+          .rb .rb-workspace {
+            color: color(from var(--rs-avatar-color) srgb-linear ${channel} ${channel} ${channel});
+          }
+        }
+        .rb-setup [data-status='process'] .rs-steps-item-icon-wrapper {
+          color: var(--app-on-accent, #000);
+        }
         @container (max-width: 416px) {
           .rb .rb-setup {
             --rs-spacing: 2px;
@@ -67,8 +87,8 @@ export default function Onboarding({ zh }: BlockProps = {}) {
                 disableAlpha
                 cleanable={false}
                 value={color}
-                presets={tones}
-                onChange={v => brand(v || tones[0])}
+                presets={[brandColor, '#139984', '#ed8f38', '#ca5ea2', '#258bdd', '#8461cc']}
+                onChange={v => setCustomColor(v || undefined)}
               />
             </>
           ) : step === 1 ? (
@@ -119,7 +139,7 @@ export default function Onboarding({ zh }: BlockProps = {}) {
             textAlign: 'center'
           }}
         >
-          <Avatar color={color} size="xl" rounded="lg">
+          <Avatar className="rb-workspace" color={color} size="xl" rounded="lg">
             {name.trim()[0]?.toUpperCase() || '?'}
           </Avatar>
           <Heading level={2}>{name}</Heading>

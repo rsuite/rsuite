@@ -32,9 +32,18 @@ export default function Wallet({ zh }: BlockProps = {}) {
           border-radius: 17px;
           padding: 21px;
           color: white;
-          background: radial-gradient(ellipse at right top, #b587f7, transparent 60%),
-            linear-gradient(135deg, #161643, #4a35b4 63%, #8d75fe);
-          box-shadow: 0 12px 24px #5140bd27;
+          background: radial-gradient(
+              ellipse at right top,
+              color-mix(in srgb, var(--accent) 78%, black),
+              transparent 60%
+            ),
+            linear-gradient(
+              135deg,
+              color-mix(in srgb, var(--accent) 28%, black),
+              color-mix(in srgb, var(--accent) 43%, black) 63%,
+              color-mix(in srgb, var(--accent) 34%, black)
+            );
+          box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 16%, transparent);
         }
         .rb-bank:before {
           content: '';
@@ -46,7 +55,7 @@ export default function Wallet({ zh }: BlockProps = {}) {
           background: repeating-radial-gradient(
             ellipse at center,
             transparent 0 7px,
-            #fff3 8px 9px
+            #ffffff24 8px 9px
           );
         }
         .rb .rb-bank b {
@@ -59,7 +68,7 @@ export default function Wallet({ zh }: BlockProps = {}) {
       `}
     >
       <BlockHeader title={t('Business account', '企业账户')}>
-        <Tag size="sm" rounded="full" color={tones[frozen ? 2 : 1]}>
+        <Tag size="sm" rounded="full" {...(frozen ? tones.warning : tones.success)}>
           {frozen ? t('Card frozen', '已冻结') : t('Active', '使用中')}
         </Tag>
       </BlockHeader>
@@ -110,14 +119,17 @@ export default function Wallet({ zh }: BlockProps = {}) {
           />
           <List>
             {entries.map(
-              ([name, amount, time], i) =>
+              ([name, amount, time]) =>
                 (!filter || (filter === 1) === amount > 0) && (
                   <List.Item key={name}>
                     <Stack spacing={12} align="center">
                       <Avatar
                         size={36}
                         rounded="lg"
-                        style={{ background: 'var(--wash)', color: tones[i] }}
+                        style={{
+                          background: 'var(--wash)',
+                          color: amount > 0 ? 'var(--success-ink)' : 'var(--accent-ink)'
+                        }}
                       >
                         {amount > 0 ? <LuArrowDownLeft /> : <LuArrowUpRight />}
                       </Avatar>
@@ -127,7 +139,7 @@ export default function Wallet({ zh }: BlockProps = {}) {
                           {time}
                         </Text>
                       </Stack.Item>
-                      <b style={{ color: amount > 0 ? '#15966e' : '' }} dir="ltr">
+                      <b style={{ color: amount > 0 ? 'var(--success-ink)' : '' }} dir="ltr">
                         {amount > 0 ? '+' : ''}
                         {money(amount)}
                       </b>

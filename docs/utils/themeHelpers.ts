@@ -7,6 +7,10 @@ import { CustomProviderProps } from 'rsuite';
  */
 export type ThemeType = CustomProviderProps['theme'];
 
+export function isMode(value: unknown): value is ThemeType {
+  return value === 'light' || value === 'dark' || value === 'high-contrast';
+}
+
 /**
  * Type representing the text direction options.
  * - 'ltr': Left-to-right text direction
@@ -41,7 +45,6 @@ export const DIRECTION_KEY = 'direction';
 
 /** Default text direction for the application */
 export const DIRECTION_DEFAULT = 'ltr';
-
 
 /**
  * Reads the current theme from localStorage or returns the default theme

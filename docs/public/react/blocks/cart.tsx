@@ -34,7 +34,7 @@ export default function Cart({ zh }: BlockProps = {}) {
   return (
     <Block>
       <BlockHeader title={t('Shopping bag', '购物车')}>
-        <Tag size="sm" rounded="full" color={tones[0]}>
+        <Tag size="sm" rounded="full" {...tones.accent}>
           {qty.reduce((a, b) => a + b, 0) + t(' items', ' 件商品')}
         </Tag>
       </BlockHeader>
@@ -49,7 +49,7 @@ export default function Cart({ zh }: BlockProps = {}) {
           bg="var(--wash)"
           role="status"
         >
-          <LuCheck size={40} color="#139984" />
+          <LuCheck size={40} color="var(--success-line)" />
           <Heading level={3}>{t('Order confirmed', '订单已确认')} · #1092</Heading>
           {money(total)}
           <Button onClick={() => order(false)}>{t('Return to bag', '返回购物车')}</Button>

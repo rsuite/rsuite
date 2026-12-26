@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+const { practiceMarkdown } = require('./tool-markdown');
 const fs = require('fs');
 const path = require('path');
 const { promisify } = require('util');
@@ -331,6 +332,7 @@ Source: https://rsuitejs.com${page.urlPrefix}/${page.name}
       // Clean the content
       content = this.cleanMarkdownContent(content);
 
+      if (page.category === 'components') content += practiceMarkdown(page.name);
       // Add header
       const header = this.generateHeader(page);
       const finalContent = header + content;

@@ -71,7 +71,9 @@ export default function Files({ zh }: BlockProps = {}) {
                   <b>{name}.svg</b>
                   <IconButton
                     size="sm"
-                    icon={<LuStar size={17} fill={stars.includes(i) ? '#f8b62c' : 'none'} />}
+                    icon={
+                      <LuStar size={17} fill={stars.includes(i) ? 'var(--accent-line)' : 'none'} />
+                    }
                     appearance="subtle"
                     aria-label={t('Star ', '收藏 ') + name}
                     aria-pressed={stars.includes(i)}
