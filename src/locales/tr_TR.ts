@@ -55,7 +55,7 @@ export default {
     loading: 'Yükleniyor...',
     emptyMessage: 'Veri bulunamadı',
     remove: 'Kaldır',
-    clear: 'Temizlemek'
+    clear: 'Temizle'
   },
   Plaintext: {
     unfilled: 'Doldurulmadı',
