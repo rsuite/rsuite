@@ -1,6 +1,9 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
 import TimePicker from '../TimePicker';
+import CustomProvider from '../../CustomProvider';
+import arEG from '../../locales/ar_EG';
+import { mockClipboardEvent } from '@test/mocks/data-mock';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { format } from 'date-fns';
@@ -130,6 +133,22 @@ describe('TimePicker', () => {
         expect.objectContaining({ type: 'click', nativeEvent: event })
       );
     });
+  });
+
+  it('Should accept pasted 24-hour times with the ar_EG locale', () => {
+    const onChange = vi.fn();
+
+    render(
+      <CustomProvider locale={arEG}>
+        <TimePicker onChange={onChange} />
+      </CustomProvider>
+    );
+
+    const input = screen.getByRole('textbox');
+    for (const time of ['13:45', '00:00', '23:59']) {
+      fireEvent(input, mockClipboardEvent(time));
+      expect(format(onChange.mock.lastCall?.[0], 'HH:mm')).toBe(time);
+    }
   });
 
   it('Should render custom locale', () => {
