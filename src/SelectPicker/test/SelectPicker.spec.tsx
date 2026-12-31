@@ -239,6 +239,17 @@ describe('SelectPicker', () => {
     expect(screen.getByRole('button', { name: /clear/i })).to.exist;
   });
 
+  it.each(['C++', '[', '(', '.'])('highlights the literal search term %s', query => {
+    const label = 'C++ [Starter] (v1.2)';
+    render(<SelectPicker defaultOpen data={[{ label, value: 1 }]} />);
+
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: query } });
+
+    const option = screen.getByRole('option');
+    expect(option).toHaveTextContent(label);
+    expect(Array.from(option.querySelectorAll('mark'), mark => mark.textContent)).toEqual([query]);
+  });
+
   it('Should call `onSearch` callback with correct search keyword', () => {
     const onSearch = vi.fn();
     render(<SelectPicker defaultOpen onSearch={onSearch} data={data} />);
