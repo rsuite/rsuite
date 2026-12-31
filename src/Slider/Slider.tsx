@@ -7,7 +7,7 @@ import Plaintext from '@/internals/Plaintext';
 import Box, { BoxProps } from '@/internals/Box';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
 import { forwardRef } from '@/internals/utils';
-import { addStep, checkValue } from './utils';
+import { checkValue } from './utils';
 import type { FormControlBaseProps, Size } from '@/internals/types';
 
 export interface LocaleType {
@@ -146,13 +146,14 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
 
   const classes = merge(className, withPrefix());
 
-  const { barRef, count, max, getValueByPosition } = useSlider({
-    min,
-    max: maxProp,
-    step,
-    vertical,
-    rtl
-  });
+  const { barRef, count, max, nativeStep, getValueByInput, getValueByPosition, getValueByStep } =
+    useSlider({
+      min,
+      max: maxProp,
+      step,
+      vertical,
+      rtl
+    });
 
   /**
    * Returns a valid value that does not exceed the specified range of values.
@@ -206,7 +207,7 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
       return;
     }
 
-    const nextValue = getValidValue(event.currentTarget.valueAsNumber) as number;
+    const nextValue = getValueByInput(event.currentTarget.valueAsNumber);
     setValue(nextValue);
     onChange?.(nextValue, event);
   });
@@ -229,12 +230,12 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
         break;
       case increaseKey:
       case 'ArrowUp':
-        nextValue = Math.min(max, addStep(value, step));
+        nextValue = getValueByStep(value, 1);
         break;
 
       case decreaseKey:
       case 'ArrowDown':
-        nextValue = Math.max(min, addStep(value, -step));
+        nextValue = getValueByStep(value, -1);
         break;
       default:
         return;
@@ -299,7 +300,7 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
         readOnly={readOnly}
         min={min}
         max={max}
-        step={step}
+        step={nativeStep}
         onInputChange={handleInputChange}
         vertical={vertical}
         tooltip={tooltip}

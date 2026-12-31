@@ -13,7 +13,7 @@ export interface HandleProps
   readOnly?: boolean;
   min?: number;
   max?: number;
-  step?: number;
+  step?: number | 'any';
   onInputChange?: React.ChangeEventHandler<HTMLInputElement>;
   vertical?: boolean;
   tooltip?: boolean;

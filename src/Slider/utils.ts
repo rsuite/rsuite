@@ -25,11 +25,16 @@ export function addStep(value: number, step: number, count = 1) {
 }
 
 export function getStepRange(min: number, max: number, step: number) {
-  // A whole step can divide just below an integer (0.3 / 0.1). Check the
-  // nearest step in value space so a genuinely partial step still rounds down.
-  const count = Math.round((max - min) / step);
+  const steps = (max - min) / step;
+  const count = Math.round(steps);
   if (!Number.isFinite(count) || count <= 0) {
     return { count: 0, max: min };
+  }
+
+  // Compare in step units so a large min cannot hide a partial tiny step.
+  // Reconstructing an integral endpoint can round to either side of max.
+  if (Math.abs(steps - count) <= Number.EPSILON * count) {
+    return { count, max };
   }
 
   const last = addStep(min, step, count);

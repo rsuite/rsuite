@@ -8,7 +8,7 @@ import Plaintext from '@/internals/Plaintext';
 import Box from '@/internals/Box';
 import { forwardRef } from '@/internals/utils';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
-import { addStep, checkValue } from '../Slider/utils';
+import { checkValue } from '../Slider/utils';
 import type { SliderProps } from '../Slider';
 
 export type Range = [number, number];
@@ -74,13 +74,14 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
   const { rtl } = useCustom('RangeSlider');
   const classes = merge(className, withPrefix());
 
-  const { barRef, count, max, getValueByPosition } = useSlider({
-    min,
-    max: maxProp,
-    step,
-    vertical,
-    rtl
-  });
+  const { barRef, count, max, nativeStep, getValueByInput, getValueByPosition, getValueByStep } =
+    useSlider({
+      min,
+      max: maxProp,
+      step,
+      vertical,
+      rtl
+    });
 
   /**
    * Returns a valid value that does not exceed the specified range of values.
@@ -207,12 +208,12 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
         break;
       case increaseKey:
       case 'ArrowUp':
-        nextValue[valueIndex] = Math.min(max, addStep(value[valueIndex], step));
+        nextValue[valueIndex] = getValueByStep(value[valueIndex], 1);
         break;
 
       case decreaseKey:
       case 'ArrowDown':
-        nextValue[valueIndex] = Math.max(min, addStep(value[valueIndex], -step));
+        nextValue[valueIndex] = getValueByStep(value[valueIndex], -1);
         break;
       default:
         return;
@@ -237,7 +238,7 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
 
       const nextValue: Range = [...value];
       const valueIndex = key === 'start' ? 0 : 1;
-      nextValue[valueIndex] = checkValue(event.currentTarget.valueAsNumber, min, max);
+      nextValue[valueIndex] = getValueByInput(event.currentTarget.valueAsNumber);
       nextValue.sort((a, b) => a - b);
 
       if (setRangeValue(nextValue, valueIndex)) {
@@ -298,7 +299,7 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
     readOnly,
     min,
     max,
-    step,
+    step: nativeStep,
     vertical,
     tooltip,
     className: handleClassName,
