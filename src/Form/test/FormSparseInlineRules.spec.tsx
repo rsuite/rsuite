@@ -67,3 +67,27 @@ describe.each(['check', 'checkAsync'] as const)('Form.%s with positional inline 
     }
   });
 });
+
+it('checks individual fields in a large array with positional rules', async () => {
+  const ref = React.createRef<FormInstance>();
+  const rule = StringType().isRequired('Required value');
+  const rows = Array(150_000).fill({ value: '' });
+  rows[0] = { value: 'valid' };
+
+  render(
+    <Form ref={ref} nestedField checkTrigger="none" formValue={{ rows }}>
+      <Form.Control name="rows[0].value" rule={rule} />
+      <Form.Control name="rows[1].value" rule={rule} />
+    </Form>
+  );
+
+  await act(async () => {
+    const form = ref.current!;
+    expect(form.checkForField('rows[0].value')).toBe(true);
+    expect(form.checkForField('rows[149999].value')).toBe(true);
+    expect(await form.checkForFieldAsync('rows[1].value')).toMatchObject({
+      hasError: true,
+      errorMessage: 'Required value'
+    });
+  });
+});

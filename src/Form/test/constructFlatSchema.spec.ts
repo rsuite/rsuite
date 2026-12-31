@@ -110,4 +110,20 @@ describe('constructFlatSchema', () => {
     expect(model.check(invalid).groups?.hasError).toBe(true);
     expect((await model.checkAsync(invalid)).groups?.hasError).toBe(true);
   });
+
+  it('keeps positional rules at high indices during sync and async validation', async () => {
+    const index = 150_000;
+    const items: string[] = [];
+    items[0] = '';
+    items[index] = '';
+    const values = { items };
+    const model = SchemaModel(
+      constructFlatSchema({ [`items[${index}]`]: StringType().isRequired('Required') }, values)
+    );
+
+    for (const result of [model.check(values), await model.checkAsync(values)]) {
+      expect(result.items?.array?.[0]?.hasError).toBe(false);
+      expect(result.items?.array?.[index]?.errorMessage).toBe('Required');
+    }
+  });
 });

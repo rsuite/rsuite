@@ -23,27 +23,36 @@ export function constructFlatSchema(schema, formValue?: unknown) {
       if (Array.isArray(currentShape)) {
         const arrays = fieldValues.filter(Array.isArray);
         const homogeneous = currentShape.length === 1;
-        // A single rule at index 0 stays homogeneous. Positional rules need an
-        // accepting type for holes and for data rows beyond the last rule.
-        const length = homogeneous
-          ? 1
-          : arrays.reduce((size, array) => Math.max(size, array.length), currentShape.length);
-        result[key] = ArrayType().of(
-          ...Array.from({ length }, (_, index) => {
-            const rule = currentShape[index];
-            if (!rule) {
-              return MixedType();
-            }
-            return rule.primitiveType
-              ? rule.schema
-              : convertShapeToSchema(
-                  rule,
-                  {},
-                  homogeneous ? arrays.flat() : arrays.map(array => array[index]),
-                  true
-                );
-          })
-        );
+        const getRule = (rule, index: number) =>
+          rule.primitiveType
+            ? rule.schema
+            : convertShapeToSchema(
+                rule,
+                {},
+                homogeneous ? arrays.flat() : arrays.map(array => array[index]),
+                true
+              );
+
+        if (homogeneous) {
+          result[key] = ArrayType().of(getRule(currentShape[0], 0));
+          return;
+        }
+
+        // schema-typed uses this same tuple for field lookup and both validators.
+        // Populate it in place to avoid passing one argument per row to of().
+        const arrayType = ArrayType().of();
+        const rules = arrayType.arrayTypeSchemaSpec;
+        if (Array.isArray(rules)) {
+          rules.length = arrays.reduce(
+            (size, array) => Math.max(size, array.length),
+            currentShape.length
+          );
+          rules.fill(MixedType());
+          currentShape.forEach((rule, index) => {
+            rules[index] = getRule(rule, index);
+          });
+        }
+        result[key] = arrayType;
       } else {
         if (currentShape.primitiveType) {
           result[key] = currentShape.schema;
