@@ -17,13 +17,13 @@ function useSearch<T>(props: SearchPanelProps<T>) {
   const { labelKey, childrenKey, parentMap, flattenedData, parentSelectable, onSearch } = props;
 
   const someKeyword = (item: Option<T>, keyword?: string) => {
-    if (item[labelKey].match(new RegExp(getSafeRegExpString(keyword || searchKeyword), 'i'))) {
+    if (item[labelKey].match(new RegExp(getSafeRegExpString(keyword ?? searchKeyword), 'i'))) {
       return true;
     }
 
     const parent = parentMap.get(item);
 
-    if (parent && someKeyword(parent)) {
+    if (parent && someKeyword(parent, keyword)) {
       return true;
     }
 

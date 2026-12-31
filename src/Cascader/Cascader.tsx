@@ -206,34 +206,11 @@ const Cascader = forwardRef<'div', CascaderProps>(
       [flattenedData, setActiveItem, valueKey]
     );
 
-    // Used to hover the focuse item  when trigger `onKeydown`
-    const {
-      focusItemValue,
-      setFocusItemValue,
-      setLayer,
-      onKeyDown: onFocusItem
-    } = useFocusItemValue(value, {
-      rtl,
-      data: flattenedData,
-      valueKey,
-      defaultLayer: pathTowardsSelectedItem?.length ? pathTowardsSelectedItem.length - 1 : 0,
-      target: () => overlay.current,
-      getParent: item => parentMap.get(item),
-      callback: onFocusItemCallback
-    });
-
     const onSearchCallback = (value: string, items: Option<T>[], event: React.SyntheticEvent) => {
       onSearch?.(value, event);
 
-      if (!value || items.length === 0) {
-        setFocusItemValue(undefined);
-        return;
-      }
-
-      if (items.length > 0) {
-        setFocusItemValue(items[0][valueKey]);
-        setLayer(0);
-      }
+      setFocusItemValue(value ? items[0]?.[valueKey] : undefined);
+      if (value) setLayer(0);
     };
 
     const { items, searchKeyword, setSearchKeyword, handleSearch } = useSearch({
@@ -243,6 +220,24 @@ const Cascader = forwardRef<'div', CascaderProps>(
       flattenedData,
       parentSelectable,
       onSearch: onSearchCallback
+    });
+
+    // Used to hover the focuse item  when trigger `onKeydown`
+    const {
+      focusItemValue,
+      setFocusItemValue,
+      setLayer,
+      onKeyDown: onFocusItem
+    } = useFocusItemValue(value, {
+      rtl,
+      data: flattenedData,
+      reconcileFocus: !!searchKeyword && !disabled && !rest.readOnly && !rest.loading,
+      focusFirst: !!searchKeyword,
+      valueKey,
+      defaultLayer: pathTowardsSelectedItem?.length ? pathTowardsSelectedItem.length - 1 : 0,
+      target: () => overlay.current,
+      getParent: item => parentMap.get(item),
+      callback: onFocusItemCallback
     });
 
     const [prevValue, setPrevValue] = useState(value);

@@ -601,6 +601,48 @@ describe('Cascader', () => {
     );
   });
 
+  describe('keyboard selection in nested search results', () => {
+    const data = [
+      { value: 'north', label: 'North', children: [{ label: 'Albany', value: 'a' }] },
+      { value: 'south', label: 'South', children: [{ label: 'Rome', value: 'r' }] }
+    ];
+
+    it.each(['Rome', 'South'])('selects the first visible match for %s', query => {
+      const onChange = vi.fn();
+      render(<Cascader data={data} onChange={onChange} open />);
+      const input = screen.getByRole('searchbox');
+      fireEvent.change(input, { target: { value: query } });
+
+      expect(input).toHaveAttribute('aria-activedescendant', screen.getByRole('treeitem').id);
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(onChange).toHaveBeenCalledExactlyOnceWith('r', expect.anything());
+    });
+
+    it.each(['missing', 'Rome'])('does not select a hidden or disabled result for %s', query => {
+      const onChange = vi.fn();
+      render(<Cascader data={data} disabledItemValues={['south']} onChange={onChange} open />);
+      const input = screen.getByRole('searchbox');
+      fireEvent.change(input, { target: { value: query } });
+
+      expect(input).not.toHaveAttribute('aria-activedescendant');
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('moves search focus to the next eligible result when a parent becomes disabled', () => {
+      const onChange = vi.fn();
+      const { rerender } = render(<Cascader data={data} onChange={onChange} open />);
+      const input = screen.getByRole('searchbox');
+      fireEvent.change(input, { target: { value: 'o' } });
+
+      rerender(<Cascader data={data} disabledItemValues={['north']} onChange={onChange} open />);
+      const rome = screen.getByRole('treeitem', { name: 'Rome' });
+      expect(input).toHaveAttribute('aria-activedescendant', rome.id);
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(onChange).toHaveBeenCalledExactlyOnceWith('r', expect.anything());
+    });
+  });
+
   it('Should keep keyboard focus on a visible search result when the value changes externally', async () => {
     const onChange = vi.fn();
     const onSelect = vi.fn();
