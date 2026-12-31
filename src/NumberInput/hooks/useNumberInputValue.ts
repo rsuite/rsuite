@@ -1,5 +1,6 @@
 import { useMemo, useCallback } from 'react';
 import isNil from 'lodash/isNil';
+import { toDecimalString } from '../utils/number';
 
 export interface UseNumberInputValueParams {
   value?: number | string | null;
@@ -13,10 +14,8 @@ export function useNumberInputValue(params: UseNumberInputValueParams): string |
 
   const replaceDecimalSeparator = useCallback(
     (val: number | string) => {
-      if (decimalSeparator && val != null) {
-        return val.toString().replace('.', decimalSeparator);
-      }
-      return val;
+      const text = typeof val === 'number' ? toDecimalString(val) : String(val);
+      return decimalSeparator ? text.replace('.', decimalSeparator) : text;
     },
     [decimalSeparator]
   );

@@ -1,4 +1,18 @@
 import isNil from 'lodash/isNil';
+import { getDecimals } from '../../Slider/utils';
+
+// The most digits that `toFixed` accepts
+const MAX_DECIMALS = 100;
+
+/**
+ * Write small numbers as `0.0000001` instead of `1e-7`, because the input does not accept exponents.
+ */
+export function toDecimalString(value: number): string {
+  const text = value.toString();
+  const length = getDecimals(value);
+  return text.includes('e-') && length <= MAX_DECIMALS ? value.toFixed(length) : text;
+}
+
 /**
  * Clamp a value within min/max and handle NaN as empty string.
  */
@@ -14,23 +28,11 @@ export function clampValue(value: number | string, min?: number, max?: number): 
   if (typeof min !== 'undefined' && result < min) {
     result = min;
   }
-  return result.toString();
-}
-
-function isNumber(value: string | number) {
-  return /(^-?|^\+?|^\d?)\d*\.\d+$/.test(value + '');
-}
-
-function getDecimalLength(value: number): number {
-  if (isNumber(value)) {
-    return value.toString().split('.')[1].length;
-  }
-  return 0;
+  return toDecimalString(result);
 }
 
 export function decimals(...values: number[]): number {
-  const lengths = values.map(getDecimalLength);
-  return Math.max(...lengths);
+  return Math.min(MAX_DECIMALS, Math.max(...values.map(getDecimals)));
 }
 
 export function restoreDecimalSeparator(value: string, decimalSeparator?: string): string {
