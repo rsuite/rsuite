@@ -46,7 +46,9 @@ import SummarySubpath, {
 } from 'rsuite/FormErrorSummary';
 import ClipboardSubpath, { useClipboard as NamedClipboardSubpath } from 'rsuite/useClipboard';
 import DialogSubpath from 'rsuite/useDialog';
-import SelectPickerSubpath from 'rsuite/SelectPicker';
+import SelectPickerSubpath, {
+  type SelectPickerProps as SubpathSelectPickerProps
+} from 'rsuite/SelectPicker';
 import DatePickerSubpath from 'rsuite/DatePicker';
 import TimePickerSubpath, { TimePickerProps } from 'rsuite/TimePicker';
 import TimeRangePickerSubpath, { TimeRangePickerProps } from 'rsuite/TimeRangePicker';
@@ -158,20 +160,42 @@ void [
   invalidRangePresetFunction
 ];
 
+export function mutableSelectPickerOptions(
+  props: SelectPickerProps<number>,
+  data: SelectPickerProps<number>['data'],
+  subpath: SubpathSelectPickerProps<number>,
+  derived: React.ComponentProps<typeof SelectPicker>
+) {
+  const item = { value: 1, label: 'One' };
+  props.data.push(item);
+  props.data.splice(0, 1);
+  props.data.sort();
+  const editable: Array<(typeof data)[number]> = props.data;
+  data.push(item);
+  subpath.data.push(item);
+  derived.data.push(item);
+  // @ts-expect-error Mutable options still require numeric values.
+  data.push({ value: 'one' });
+
+  return <SelectPicker data={editable} />;
+}
+
 export function readonlySelectPickerOptions() {
   const options = [
     { value: 'north', label: 'North' },
     { value: 'south', label: 'South' }
   ] as const;
-  const props: SelectPickerProps<'north' | 'south'> = { data: options };
+  const props: SelectPickerProps<'north' | 'south', typeof options> = { data: options };
   const frozenOptions = Object.freeze([{ id: 0, name: 'Zero' }]);
   type Data = SelectPickerProps<number>['data'];
   const mutableOptions: Data = [{ label: 'Existing mutable option', value: 1 }];
   mutableOptions.push({ label: 'Second option', value: 2 });
   const editable: Array<Data[number]> = mutableOptions;
-  const readonlyOptions: Data = Object.freeze(editable.slice());
-  // @ts-expect-error A frozen options array cannot be mutated.
-  readonlyOptions.push({ label: 'Third option', value: 3 });
+  const readonlyOptions = Object.freeze(editable.slice());
+  const frozenProps: SelectPickerProps<number, typeof readonlyOptions> = { data: readonlyOptions };
+  // @ts-expect-error A frozen options array cannot be exposed as mutable.
+  const invalid: Data = frozenProps.data;
+  void invalid;
 
   return (
     <>
@@ -187,7 +211,7 @@ export function readonlySelectPickerOptions() {
       <SelectPickerSubpath {...props} defaultValue="north" />
       <SelectPicker<number> data={frozenOptions} labelKey="name" valueKey="id" defaultValue={0} />
       <SelectPicker data={mutableOptions} value={1} />
-      <SelectPickerSubpath data={readonlyOptions} value={2} />
+      <SelectPickerSubpath {...frozenProps} value={2} />
     </>
   );
 }

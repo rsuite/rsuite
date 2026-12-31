@@ -73,19 +73,18 @@ export interface SelectProps<T> extends ListboxProps, PopupProps, DeprecatedMenu
   onClean?: (event: React.SyntheticEvent) => void;
 }
 
-// Mutable arrays also satisfy readonly arrays. Exclude push from the readonly
-// branch so TypeScript can narrow a data variable initialized with a mutable array.
-type SelectPickerData<T> = Option<T>[] | (readonly Option<T>[] & { push?: never });
-
-export interface SelectPickerProps<T = any>
+export interface SelectPickerProps<T = any, D extends readonly Option<T>[] = Option<T>[]>
   extends Omit<
       FormControlPickerProps<T, PickerLocale, Option<T>>,
       'data' | 'value' | 'defaultValue' | 'onChange'
     >,
     SelectProps<T>,
     Pick<PickerToggleProps, 'caretAs' | 'label' | 'loading'> {
-  /** The options to display. Accepts mutable and readonly arrays. */
-  data: SelectPickerData<T>;
+  /**
+   * Options are mutable by default. For typed readonly props, pass the array
+   * type as the second argument, e.g. `SelectPickerProps<number, typeof options>`.
+   */
+  data: D;
 
   /** Initial value */
   defaultValue?: T;
@@ -99,7 +98,11 @@ export interface SelectPickerProps<T = any>
 
 const emptyArray = [];
 
+type SelectPickerInputProps<T> = SelectPickerProps<T, readonly Option<T>[]>;
+
 export interface SelectPickerComponent {
+  <T>(props: SelectPickerInputProps<T>): React.ReactElement | null;
+  // React.ComponentProps infers the last overload. Preserve the mutable data type.
   <T>(props: SelectPickerProps<T>): React.ReactElement | null;
   displayName?: string;
 }
@@ -108,8 +111,8 @@ export interface SelectPickerComponent {
  * The `SelectPicker` component is used to select an item from a list of data.
  * @see https://rsuitejs.com/components/select-picker/
  */
-const SelectPicker = forwardRef<'div', SelectPickerProps>(
-  <T extends number | string>(props: SelectPickerProps<T>, ref) => {
+const SelectPicker = forwardRef<'div', SelectPickerInputProps<number | string>>(
+  <T extends number | string>(props: SelectPickerInputProps<T>, ref) => {
     const { propsWithDefaults } = useCustom('SelectPicker', props);
     const {
       appearance = 'default',

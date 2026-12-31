@@ -12,6 +12,17 @@ For a single data selection, support grouping.
 
 <!--{include:`basic.md`}-->
 
+### Readonly options in TypeScript
+
+You can pass a readonly array directly to `<SelectPicker data={options} />`. The `data` field of `SelectPickerProps<T>` defaults to a mutable array. When typing a props object with readonly options, pass `typeof options` as the second type argument.
+
+```ts
+import type { SelectPickerProps } from 'rsuite';
+
+const options = [{ value: 1, label: 'One' }] as const;
+const props: SelectPickerProps<number, typeof options> = { data: options };
+```
+
 ### Submit to an external form
 
 The `form` prop references a form by ID, even when the picker is outside it. Only the selected value is submitted. Disabled fields are omitted, and read-only fields keep their value.

@@ -12,6 +12,17 @@
 
 <!--{include:`basic.md`}-->
 
+### 在 TypeScript 中使用只读数组
+
+只读数组可以直接传给 `<SelectPicker data={options} />`。`SelectPickerProps<T>` 的 `data` 默认为可写数组。为包含只读数组的 props 对象声明类型时，将 `typeof options` 作为第二个类型参数传入。
+
+```ts
+import type { SelectPickerProps } from 'rsuite';
+
+const options = [{ value: 1, label: 'One' }] as const;
+const props: SelectPickerProps<number, typeof options> = { data: options };
+```
+
 ### 提交到外部表单
 
 通过 `form` 指向表单 ID，即使选择器在表单外也能一起提交。表单只提交选中的值，不提交搜索文本。禁用的字段会被忽略，只读字段会保留值。
