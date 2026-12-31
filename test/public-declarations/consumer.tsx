@@ -165,7 +165,13 @@ export function readonlySelectPickerOptions() {
   ] as const;
   const props: SelectPickerProps<'north' | 'south'> = { data: options };
   const frozenOptions = Object.freeze([{ id: 0, name: 'Zero' }]);
-  const mutableOptions = [{ label: 'Existing mutable option', value: 1 }];
+  type Data = SelectPickerProps<number>['data'];
+  const mutableOptions: Data = [{ label: 'Existing mutable option', value: 1 }];
+  mutableOptions.push({ label: 'Second option', value: 2 });
+  const editable: Array<Data[number]> = mutableOptions;
+  const readonlyOptions: Data = Object.freeze(editable.slice());
+  // @ts-expect-error A frozen options array cannot be mutated.
+  readonlyOptions.push({ label: 'Third option', value: 3 });
 
   return (
     <>
@@ -181,6 +187,7 @@ export function readonlySelectPickerOptions() {
       <SelectPickerSubpath {...props} defaultValue="north" />
       <SelectPicker<number> data={frozenOptions} labelKey="name" valueKey="id" defaultValue={0} />
       <SelectPicker data={mutableOptions} value={1} />
+      <SelectPickerSubpath data={readonlyOptions} value={2} />
     </>
   );
 }

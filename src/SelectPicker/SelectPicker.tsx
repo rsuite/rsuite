@@ -73,6 +73,10 @@ export interface SelectProps<T> extends ListboxProps, PopupProps, DeprecatedMenu
   onClean?: (event: React.SyntheticEvent) => void;
 }
 
+// Mutable arrays also satisfy readonly arrays. Exclude push from the readonly
+// branch so TypeScript can narrow a data variable initialized with a mutable array.
+type SelectPickerData<T> = Option<T>[] | (readonly Option<T>[] & { push?: never });
+
 export interface SelectPickerProps<T = any>
   extends Omit<
       FormControlPickerProps<T, PickerLocale, Option<T>>,
@@ -81,7 +85,7 @@ export interface SelectPickerProps<T = any>
     SelectProps<T>,
     Pick<PickerToggleProps, 'caretAs' | 'label' | 'loading'> {
   /** The options to display. Accepts mutable and readonly arrays. */
-  data: readonly Option<T>[];
+  data: SelectPickerData<T>;
 
   /** Initial value */
   defaultValue?: T;
