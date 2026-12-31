@@ -601,11 +601,85 @@ describe('Cascader', () => {
     );
   });
 
-  describe('keyboard selection in nested search results', () => {
+  describe('keyboard selection in columns and search results', () => {
     const data = [
       { value: 'north', label: 'North', children: [{ label: 'Albany', value: 'a' }] },
       { value: 'south', label: 'South', children: [{ label: 'Rome', value: 'r' }] }
     ];
+
+    it.each(['search', 'column'])('selects an eligible parent with Enter in a %s', async view => {
+      const onChange = vi.fn();
+      const onSelect = vi.fn();
+      render(
+        <Cascader
+          data={data}
+          parentSelectable
+          defaultOpen
+          onChange={onChange}
+          onSelect={onSelect}
+        />
+      );
+      const input = screen.getByRole('searchbox');
+      if (view === 'search') {
+        fireEvent.change(input, { target: { value: 'North' } });
+      } else {
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
+      }
+
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(onChange).toHaveBeenCalledExactlyOnceWith('north', expect.anything());
+      expect(onSelect).toHaveBeenCalledExactlyOnceWith(data[0], [data[0]], expect.anything());
+      if (view === 'column') {
+        expect(screen.getByRole('treeitem', { name: 'Albany' })).toBeInTheDocument();
+      } else {
+        await waitFor(() => expect(screen.queryByRole('tree')).toBeNull());
+      }
+    });
+
+    it('discards the search focus when reopening after Escape', async () => {
+      const onChange = vi.fn();
+      render(<Cascader data={items} onChange={onChange} defaultOpen />);
+      const input = screen.getByRole('searchbox');
+      fireEvent.change(input, { target: { value: '2' } });
+      fireEvent.keyDown(input, { key: 'Escape' });
+      await waitFor(() => expect(screen.queryByRole('tree')).toBeNull());
+
+      fireEvent.click(screen.getByRole('combobox'));
+      const reopened = await screen.findByRole('searchbox');
+      expect(reopened).toHaveValue('');
+      fireEvent.keyDown(reopened, { key: 'Enter' });
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('ignores a leaf hidden by switching to a different column', () => {
+      const onChange = vi.fn();
+      render(<Cascader data={data} onChange={onChange} open />);
+      const input = screen.getByRole('searchbox');
+      fireEvent.keyDown(input, { key: 'ArrowDown' });
+      fireEvent.keyDown(input, { key: 'ArrowRight' });
+      expect(screen.getByRole('treeitem', { name: 'Albany' })).toHaveFocus();
+
+      fireEvent.click(screen.getByRole('treeitem', { name: 'South' }));
+      expect(screen.queryByRole('treeitem', { name: 'Albany' })).toBeNull();
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('ignores a focused leaf that has become disabled in the column', () => {
+      const onChange = vi.fn();
+      const onSelect = vi.fn();
+      const props = { data, onChange, onSelect, open: true };
+      const { rerender } = render(<Cascader {...props} />);
+      const input = screen.getByRole('searchbox');
+      fireEvent.keyDown(input, { key: 'ArrowDown' });
+      fireEvent.keyDown(input, { key: 'ArrowRight' });
+      expect(screen.getByRole('treeitem', { name: 'Albany' })).toHaveFocus();
+
+      rerender(<Cascader {...props} disabledItemValues={['a']} />);
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onSelect).not.toHaveBeenCalled();
+    });
 
     it.each(['Rome', 'South'])('selects the first visible match for %s', query => {
       const onChange = vi.fn();

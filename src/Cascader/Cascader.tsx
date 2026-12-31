@@ -27,6 +27,7 @@ import {
   FormControlPickerProps,
   DeprecatedMenuProps
 } from '@/internals/types';
+import findItemByKey from '@/internals/Picker/findItemByKey';
 import useActive from './useActive';
 import type { SelectNode, CascadeTreeProps } from '../CascadeTree/types';
 
@@ -222,7 +223,7 @@ const Cascader = forwardRef<'div', CascaderProps>(
       onSearch: onSearchCallback
     });
 
-    // Used to hover the focuse item  when trigger `onKeydown`
+    const selectedLayer = Math.max(0, pathTowardsSelectedItem.length - 1);
     const {
       focusItemValue,
       setFocusItemValue,
@@ -234,7 +235,7 @@ const Cascader = forwardRef<'div', CascaderProps>(
       reconcileFocus: !!searchKeyword && !disabled && !rest.readOnly && !rest.loading,
       focusFirst: !!searchKeyword,
       valueKey,
-      defaultLayer: pathTowardsSelectedItem?.length ? pathTowardsSelectedItem.length - 1 : 0,
+      defaultLayer: selectedLayer,
       target: () => overlay.current,
       getParent: item => parentMap.get(item),
       callback: onFocusItemCallback
@@ -248,13 +249,20 @@ const Cascader = forwardRef<'div', CascaderProps>(
       // A search has its own focus, which must stay in the visible results.
       if (!searchKeyword) {
         setFocusItemValue(selectedItem?.[valueKey]);
-        setLayer(Math.max(0, pathTowardsSelectedItem.length - 1));
+        setLayer(selectedLayer);
       }
     }
 
     const { active, events } = useActive({
       onEnter,
-      onExit,
+      onExit: node => {
+        if (searchKeyword) {
+          setActiveItem(selectedItem);
+          setFocusItemValue(selectedItem?.[valueKey]);
+          setLayer(selectedLayer);
+        }
+        onExit?.(node);
+      },
       target,
       setSearchKeyword
     });
@@ -276,24 +284,37 @@ const Cascader = forwardRef<'div', CascaderProps>(
     });
 
     const handleMenuPressEnter = useEventCallback((event: React.SyntheticEvent) => {
+      if (isNil(focusItemValue)) return;
+
+      // A column change or a disabled item can invalidate the last keyboard focus.
+      const row = findItemByKey(overlay.current, focusItemValue);
+      if (!row?.matches('[role="treeitem"][aria-disabled="false"]')) return;
+
       const focusItem = flattenedData.find(item => item[valueKey] === focusItemValue);
-      const isLeafNode = focusItem && !focusItem[childrenKey];
+      if (!focusItem) return;
 
-      if (isLeafNode) {
-        setValue(focusItemValue as T);
-        const path = getPathTowardsItem(focusItem, item => parentMap.get(item));
-        setLayer(Math.max(0, path.length - 1));
+      const isLeafNode = isNil(focusItem[childrenKey]);
+      if (!isLeafNode && !parentSelectable) return;
 
-        if (!shallowEqual(value, focusItemValue)) {
-          onSelect?.(focusItem as Option<T>, path, event);
-          onChange?.(focusItemValue ?? (null as T), event);
-        }
-        handleClose();
+      const path = getPathTowardsItem(focusItem, item => parentMap.get(item));
+      if (!isLeafNode && !searchKeyword) {
+        // Selecting a parent in a column leaves its children open for navigation.
+        handleSelect({ itemData: focusItem, cascadePaths: path, isLeafNode }, event);
+        return;
       }
+
+      setValue(focusItemValue);
+      setLayer(Math.max(0, path.length - 1));
+
+      if (!shallowEqual(value, focusItemValue)) {
+        onSelect?.(focusItem, path, event);
+        onChange?.(focusItemValue, event);
+      }
+      handleClose();
     });
 
     const onPickerKeyDown = useToggleKeyDownEvent({
-      toggle: !focusItemValue || !active,
+      toggle: isNil(focusItemValue) || !active,
       disabled,
       trigger,
       target,
