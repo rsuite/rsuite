@@ -1,3 +1,28 @@
+## [6.3.2](https://github.com/rsuite/rsuite/compare/v6.3.1...v6.3.2) (2026-12-31)
+
+RSuite 6.3.2 fixes keyboard selection in cascading pickers, nested form validation and numeric input precision. It also improves upload handling and reduces repeated work in large trees.
+
+### Bug fixes
+
+- **Cascader and MultiCascader** — Enter respects the current search results, disabled items and selectable parents. Closing a search restores the selected path. ([bd6a064](https://github.com/rsuite/rsuite/commit/bd6a06490), [e02a4e0](https://github.com/rsuite/rsuite/commit/e02a4e098))
+- **SelectPicker** — Pass a readonly options array directly to the component. Existing `SelectPickerProps<T>` and inferred component props keep their mutable data types. ([#2961](https://github.com/rsuite/rsuite/pull/2961), [c8e0146](https://github.com/rsuite/rsuite/commit/c8e01461d))
+- **Form** — Nested array fields validate correctly when only some rows have inline rules or a row is removed. Large arrays no longer cause a stack overflow when rules are combined. ([#5121](https://github.com/rsuite/rsuite/pull/5121), [09b4e59](https://github.com/rsuite/rsuite/commit/09b4e5963))
+- **DateInput and DateRangeInput** — Editing hours preserves AM and PM. Controlled resets discard incomplete hour entries, and DateInput keeps localized month names intact. ([#5129](https://github.com/rsuite/rsuite/pull/5129), [41d4220](https://github.com/rsuite/rsuite/commit/41d422000))
+- **Slider and RangeSlider** — Keyboard and pointer input preserve fractional endpoints and small steps without introducing extra decimal digits. ([#5098](https://github.com/rsuite/rsuite/pull/5098), [cbe7bcc](https://github.com/rsuite/rsuite/commit/cbe7bcc8a))
+- **Uploader** — Asynchronous `shouldUpload` checks skip completed uploads and track pending approvals by file when a controlled list changes. ([#5115](https://github.com/rsuite/rsuite/pull/5115), [8289944](https://github.com/rsuite/rsuite/commit/828994440))
+- **Dropdown and Rate** — Radio and checkbox menu items support keyboard activation and report their checked state. Clicking a rating works without first hovering over it. ([#5073](https://github.com/rsuite/rsuite/pull/5073), [#2945](https://github.com/rsuite/rsuite/pull/2945))
+- **Highlight and pickers** — Empty searches leave text unchanged and special characters in search terms match literally. ([#5136](https://github.com/rsuite/rsuite/pull/5136), [#5143](https://github.com/rsuite/rsuite/pull/5143))
+- **SegmentedControl** — The indicator updates before paint while avoiding layout effect warnings during server rendering. ([4e005e6](https://github.com/rsuite/rsuite/commit/4e005e693))
+- **Locales** — TimePicker uses a valid 24-hour format for Egyptian Arabic. Brazilian Portuguese and Turkish labels have been corrected. ([#5133](https://github.com/rsuite/rsuite/pull/5133), [#5101](https://github.com/rsuite/rsuite/pull/5101), [#5128](https://github.com/rsuite/rsuite/pull/5128))
+
+### Performance
+
+- **CheckTree and Tree** — Large trees avoid repeated scans when computing node states and checking which virtualized rows are visible. ([#5119](https://github.com/rsuite/rsuite/pull/5119))
+
+### Upgrade
+
+Run `npm install rsuite@6.3.2`. If you serve RSuite styles separately, update them to the same version.
+
 ## [6.3.1](https://github.com/rsuite/rsuite/compare/v6.3.0...v6.3.1) (2026-12-16)
 
 RSuite 6.3.1 restores white labels on primary buttons and makes it easier to switch color formats without losing your place in the editor.
