@@ -147,6 +147,16 @@ export function useDateInputState({ formatStr, locale, date, isControlledDate }:
     }
   }, [date, dispatch, isControlledDate, setNewDate]);
 
+  // A parent can reject an edit without changing the date prop. Restore the
+  // displayed hour before editing another segment, but keep partial dates editable.
+  const controlledHour = isControlledDate && date && isValid(date) ? date.getHours() : null;
+  useEffect(() => {
+    if (controlledHour === null || controlledHour === dateField.hour) return;
+    if (formatStr.includes('h') && formatStr.includes('a')) {
+      dispatch({ type: 'setHour', value: controlledHour });
+    }
+  }, [controlledHour, dateField.hour, formatStr]);
+
   return {
     dateField,
     setDateOffset,
