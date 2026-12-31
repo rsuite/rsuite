@@ -66,6 +66,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 const setup = (
   options: {
+    autoUpload?: boolean;
     controlled?: boolean;
     file?: FileType;
     strict?: boolean;
@@ -90,7 +91,7 @@ const setup = (
   const props = {
     ref,
     action: '/upload',
-    autoUpload: false,
+    autoUpload: options.autoUpload ?? false,
     shouldUpload,
     onUpload,
     onSuccess,
@@ -154,6 +155,93 @@ const setup = (
 };
 
 describe('Uploader pending shouldUpload approvals', () => {
+  it('uploads a controlled iframe file without a status only after async approval', async () => {
+    const { container } = render(<iframe title="File source" />);
+    const frame = container.querySelector('iframe')!;
+    const FrameFile = (frame.contentWindow as typeof window).File;
+    const blobFile = new FrameFile(['test bytes'], 'alpha.txt');
+    const test = setup({ controlled: true, start: false });
+    test.setFiles([
+      { fileKey: 'alpha', name: blobFile.name, blobFile },
+      { name: 'stored.txt', url: '/stored.txt' },
+      { ...createFile('cached'), status: undefined, url: '/cached.txt' },
+      { name: 'missing.txt' },
+      { ...createFile('finished'), status: 'finished' },
+      { ...createFile('uploading'), status: 'uploading' },
+      { ...createFile('error'), status: 'error' }
+    ]);
+
+    test.start();
+    expect(test.shouldUpload.mock.calls.map(([file]) => file.name)).toEqual(['alpha.txt']);
+    test.expectNoUpload();
+
+    await test.approval.resolve(true);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].send).toHaveBeenCalledOnce();
+    expect(test.onUpload.mock.calls[0][0].blobFile).toBe(blobFile);
+    test.finishRequests();
+    expect(test.onCompletion).toHaveBeenCalledExactlyOnceWith(
+      [expect.objectContaining({ fileKey: 'alpha', status: 'finished' })],
+      []
+    );
+
+    test.start();
+    expect(test.shouldUpload).toHaveBeenCalledOnce();
+    expect(requests).toHaveLength(1);
+  });
+
+  it('keeps files without a status out of synchronous batch uploads', () => {
+    const test = setup({
+      controlled: true,
+      file: { blobFile: new File(['test bytes'], 'alpha.txt') },
+      shouldUpload: () => true
+    });
+    test.expectNoUpload();
+  });
+
+  it('keeps manual approvals independent and skips them when auto-uploading a new file', async () => {
+    const first = deferred();
+    const second = deferred();
+    const file = { name: 'alpha.txt', blobFile: new File(['test bytes'], 'alpha.txt') };
+    const test = setup({
+      autoUpload: true,
+      controlled: true,
+      file,
+      start: false,
+      shouldUpload: vi
+        .fn()
+        .mockReturnValueOnce(first.promise)
+        .mockReturnValueOnce(second.promise)
+        .mockReturnValue(true)
+    });
+
+    test.start();
+    test.start();
+    test.setFiles([{ ...file }]);
+    fireEvent.change(test.owner.container.querySelector('input[type="file"]')!, {
+      target: { files: [new File(['test bytes'], 'beta.txt')] }
+    });
+    expect(test.shouldUpload.mock.calls.map(([file]) => file.name)).toEqual([
+      'alpha.txt',
+      'alpha.txt',
+      'beta.txt'
+    ]);
+    expect(requests).toHaveLength(1);
+
+    await first.resolve(true);
+    test.finishRequests();
+    expect(test.onCompletion).not.toHaveBeenCalled();
+    await second.resolve(true);
+    test.finishRequests();
+    expect(requests).toHaveLength(3);
+    expect(test.onCompletion).toHaveBeenCalledOnce();
+    expect(test.onCompletion.mock.calls[0][0].map(file => file.name)).toEqual([
+      'beta.txt',
+      'alpha.txt',
+      'alpha.txt'
+    ]);
+  });
+
   it('uploads a retained file after approval and completes its batch', async () => {
     const test = setup();
     await test.approval.resolve(true);

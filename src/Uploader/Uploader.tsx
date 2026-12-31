@@ -200,6 +200,15 @@ const createFile = (file: FileType) => {
   };
 };
 
+const canRequestUpload = ({ status, blobFile, url }: FileType) =>
+  status === 'inited' || (status === undefined && !url && blobFile != null);
+
+const matchesControlledFile = (file: FileType, queued: FileType) =>
+  file.blobFile === queued.blobFile &&
+  (file.fileKey != null
+    ? file.fileKey === queued.fileKey
+    : file.blobFile != null && file.name === queued.name);
+
 type ActionType =
   | { type: 'push'; files: FileType[] }
   | { type: 'remove'; fileKey: string | number }
@@ -227,15 +236,28 @@ function fileListReducer(files: FileType[], action: ActionType) {
       });
 
     // Initialization file list
-    case 'init':
+    case 'init': {
+      // Reuse generated keys across controlled renders without claiming another item's key.
+      const claimedKeys = new Set(action.files?.map(file => file.fileKey));
       return (
         action.files?.map(file => {
-          const previous = files.find(f => f.fileKey === file.fileKey);
-          if (!previous || previous.blobFile !== file.blobFile) return createFile(file);
+          const previous = files.find(
+            f =>
+              matchesControlledFile(file, f) &&
+              (file.fileKey != null || !claimedKeys.has(f.fileKey))
+          );
+          if (!previous) return createFile(file);
+          claimedKeys.add(previous.fileKey);
           // Controlled metadata can change while this file's upload is in progress.
-          return { ...file, status: previous.status, progress: previous.progress };
+          return {
+            ...file,
+            fileKey: previous.fileKey,
+            status: previous.status ?? file.status,
+            progress: previous.progress
+          };
         }) || []
       );
+    }
     default:
       throw new Error();
   }
@@ -363,11 +385,7 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
       return fileList.current.some(queued => queued.fileKey === file.fileKey);
     }
 
-    return fileListProp?.some(queued =>
-      queued.fileKey !== undefined && queued.fileKey !== null
-        ? queued.fileKey === file.fileKey && queued.blobFile === file.blobFile
-        : queued.blobFile === file.blobFile && queued.name === file.name
-    );
+    return fileListProp?.some(queued => matchesControlledFile(queued, file));
   });
 
   const cancelRemovedApprovals = useEventCallback(() => {
@@ -550,7 +568,7 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
 
   const handleAjaxUpload = useEventCallback((skipPendingApprovals = false) => {
     fileList.current.forEach(file => {
-      if (!isUploaderActive() || file.status !== 'inited') return;
+      if (!isUploaderActive() || !canRequestUpload(file)) return;
       if (skipPendingApprovals && hasApproval(file)) return;
       const checkState = shouldUpload?.(file);
 
@@ -567,9 +585,10 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
           }
         );
         return;
-      } else if (checkState === false) {
-        return;
       }
+
+      // Files supplied without a status require asynchronous approval to start.
+      if (checkState === false || file.status !== 'inited') return;
 
       uploadingCount.current++;
       handleUploadFile(file);
