@@ -5,6 +5,7 @@ import type {} from '@vitest/browser-playwright';
 import DateInput from '../DateInput';
 import CustomProvider from '../../CustomProvider';
 import zhCN from '../../locales/zh_CN';
+import esES from '../../locales/es_ES';
 import { describe, expect, it, vi } from 'vitest';
 import { format, isValid } from 'date-fns';
 import { testStandardProps, testControlledUnControlled, testFormControl } from '@test/cases';
@@ -161,6 +162,16 @@ describe('DateInput', () => {
     );
 
     expect(screen.getByRole('textbox')).to.have.value('20 11月 2023');
+  });
+
+  it('Should not replace format tokens inside the localized month name', () => {
+    render(
+      <CustomProvider locale={esES}>
+        <DateInput defaultValue={new Date(2023, 11, 25)} format="MMMM d, yyyy" />
+      </CustomProvider>
+    );
+
+    expect(screen.getByRole('textbox')).to.have.value('diciembre 25, 2023');
   });
 
   // fix: #3715
