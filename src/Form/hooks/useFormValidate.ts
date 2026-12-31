@@ -14,7 +14,7 @@ import type { NativeValidationObservation } from '../utils/nativeValidationFrame
 
 export interface FormErrorProps {
   getFormValue: () => any;
-  getCombinedModel: () => any;
+  getCombinedModel: (formValue: unknown) => any;
   onCheck?: (formError: any) => void;
   onError?: (formError: any) => void;
   nestedField?: boolean;
@@ -127,7 +127,7 @@ export default function useFormValidate(_formError: any, props: FormErrorProps) 
     const nativeObservations: NativeValidationObservation[number][] = [];
     const { isUncleared } = startValidation();
     let errorCount = 0;
-    const model = getCombinedModel();
+    const model = getCombinedModel(formValue);
 
     const checkField = (key: string, type: any, value: any, formErrorObj: any, path: string[]) => {
       model.setSchemaOptionsForAllType(formValue || {});
@@ -215,7 +215,7 @@ export default function useFormValidate(_formError: any, props: FormErrorProps) 
       }
 
       const { isCurrent, isUncleared, claimField } = startValidation(fieldName);
-      const model = SchemaModel.combine(getCombinedModel());
+      const model = SchemaModel.combine(getCombinedModel(nextValue));
       const resultOfCurrentField = model.checkForField(fieldName, nextValue, checkOptions);
       const update = createNativeFieldUpdate({
         frames: nativeFrames,
@@ -273,7 +273,7 @@ export default function useFormValidate(_formError: any, props: FormErrorProps) 
 
     const promises: Promise<CheckResult>[] = [];
     const keys: string[] = [];
-    const model = SchemaModel.combine(getCombinedModel());
+    const model = SchemaModel.combine(getCombinedModel(formValue));
 
     Object.keys(model.getSchemaSpec()).forEach(key => {
       keys.push(key);
@@ -339,7 +339,7 @@ export default function useFormValidate(_formError: any, props: FormErrorProps) 
     }
 
     // schema-typed writes its result cache before this continuation, including for stale requests.
-    const model = SchemaModel.combine(getCombinedModel());
+    const model = SchemaModel.combine(getCombinedModel(nextValue));
     return model
       .checkForFieldAsync(fieldName, nextValue, checkOptions)
       .then(resultOfCurrentField => {

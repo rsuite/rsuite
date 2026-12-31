@@ -1,0 +1,69 @@
+import React from 'react';
+import { act, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { StringType } from 'schema-typed';
+import Form from '../Form';
+import type { FormInstance } from '../hooks/useFormRef';
+
+describe.each(['check', 'checkAsync'] as const)('Form.%s with positional inline rules', method => {
+  it.each([
+    { indices: [1], size: 2 },
+    { indices: [0, 1], size: 3 },
+    { indices: [0, 2], size: 3 }
+  ])('validates only the rule positions $indices in $size rows', async ({ indices, size }) => {
+    const ref = React.createRef<FormInstance>();
+    const rule = StringType().isRequired('Required value');
+    const last = indices[indices.length - 1];
+    const ui = (blank: boolean) => (
+      <Form
+        ref={ref}
+        nestedField
+        checkTrigger="none"
+        formValue={{
+          group: {
+            rows: Array.from({ length: size }, (_, index) => ({
+              value: indices.includes(index) && !(index === last && blank) ? 'valid' : ''
+            }))
+          }
+        }}
+      >
+        {Array.from({ length: size }, (_, index) => (
+          <Form.Control
+            key={index}
+            name={`group.rows[${index}].value`}
+            aria-label={`Row ${index}`}
+            rule={indices.includes(index) ? rule : undefined}
+          />
+        ))}
+      </Form>
+    );
+    const validate = async () => {
+      let valid: boolean | undefined;
+      await act(async () => {
+        const form = ref.current!;
+        valid = method === 'check' ? form.check() : !(await form.checkAsync()).hasError;
+      });
+      return valid;
+    };
+
+    const { rerender } = render(ui(false));
+    expect(await validate()).toBe(true);
+    expect(screen.queryByText('Required value')).toBeNull();
+
+    rerender(ui(true));
+    expect(await validate()).toBe(false);
+    const error = screen.getByRole('alert');
+    expect(error).toHaveTextContent('Required value');
+    expect(screen.getByRole('textbox', { name: `Row ${last}` })).toHaveAttribute(
+      'aria-errormessage',
+      error.id
+    );
+    for (let index = 0; index < size; index++) {
+      if (index !== last) {
+        expect(screen.getByRole('textbox', { name: `Row ${index}` })).not.toHaveAttribute(
+          'aria-invalid'
+        );
+      }
+    }
+  });
+});
