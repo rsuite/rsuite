@@ -1,4 +1,7 @@
-export const precisionMath = value => parseFloat(value.toFixed(10));
+export function precisionMath(value: number, decimals = 10) {
+  // toFixed only takes up to 100 digits
+  return decimals <= 100 ? parseFloat(value.toFixed(decimals)) : value;
+}
 
 /**
  * Get the number of decimal places of a number as it is written,
@@ -12,15 +15,27 @@ export function getDecimals(value: number) {
 }
 
 /**
- * Add `step` to `value` without floating-point noise (0.2 + 0.1 is 0.30000000000000004),
- * keeping as many decimal places as `value` and `step` are written with.
+ * Add whole steps without letting the multiplication introduce extra decimal places.
  */
-export function addStep(value: number, step: number) {
-  const sum = value + step;
-  const decimals = Math.max(getDecimals(value), getDecimals(step));
+export function addStep(value: number, step: number, count = 1) {
+  const decimals = getDecimals(step);
+  const delta = count === 1 ? step : precisionMath(step * count, decimals);
 
-  // toFixed only takes up to 100 digits
-  return decimals <= 100 ? parseFloat(sum.toFixed(decimals)) : sum;
+  return precisionMath(value + delta, Math.max(getDecimals(value), decimals));
+}
+
+export function getStepRange(min: number, max: number, step: number) {
+  // A whole step can divide just below an integer (0.3 / 0.1). Check the
+  // nearest step in value space so a genuinely partial step still rounds down.
+  const count = Math.round((max - min) / step);
+  if (!Number.isFinite(count) || count <= 0) {
+    return { count: 0, max: min };
+  }
+
+  const last = addStep(min, step, count);
+  return last > max
+    ? { count: count - 1, max: addStep(min, step, count - 1) }
+    : { count, max: last };
 }
 
 export function checkValue<T extends number | undefined | null>(

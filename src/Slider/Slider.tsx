@@ -1,7 +1,5 @@
-import React, { useCallback, useMemo, useRef } from 'react';
-import getWidth from 'dom-lib/getWidth';
-import getHeight from 'dom-lib/getHeight';
-import getOffset from 'dom-lib/getOffset';
+import React, { useCallback } from 'react';
+import useSlider from './useSlider';
 import ProgressBar from './ProgressBar';
 import Handle from './Handle';
 import Graduated from './Graduated';
@@ -9,8 +7,8 @@ import Plaintext from '@/internals/Plaintext';
 import Box, { BoxProps } from '@/internals/Box';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
 import { forwardRef } from '@/internals/utils';
-import { precisionMath, addStep, checkValue, getPosition } from './utils';
-import type { FormControlBaseProps, Size, Offset } from '@/internals/types';
+import { addStep, checkValue } from './utils';
+import type { FormControlBaseProps, Size } from '@/internals/types';
 
 export interface LocaleType {
   placeholder?: string;
@@ -143,16 +141,18 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
     ...rest
   } = propsWithDefaults;
 
-  const barRef = useRef<HTMLDivElement>(null);
   const { merge, withPrefix, prefix } = useStyles(classPrefix);
   const { rtl } = useCustom('Slider');
 
   const classes = merge(className, withPrefix());
 
-  const max = useMemo(
-    () => precisionMath(Math.floor((maxProp - min) / step) * step + min),
-    [maxProp, min, step]
-  );
+  const { barRef, count, max, getValueByPosition } = useSlider({
+    min,
+    max: maxProp,
+    step,
+    vertical,
+    rtl
+  });
 
   /**
    * Returns a valid value that does not exceed the specified range of values.
@@ -167,59 +167,6 @@ const Slider = forwardRef<'div', SliderProps>((props, ref) => {
   const [value, setValue] = useControlled(
     getValidValue(valueProp),
     getValidValue(defaultValue) as number
-  );
-  const count = useMemo(() => precisionMath((max - min) / step), [max, min, step]);
-
-  // Get the height of the progress bar
-  const getBarHeight = useCallback(() => (barRef.current ? getHeight(barRef.current) : 0), []);
-  // Get the width of the progress bar
-  const getBarWidth = useCallback(() => (barRef.current ? getWidth(barRef.current) : 0), []);
-
-  const getValueByOffset = useCallback(
-    (offset: number) => {
-      let value = 0;
-
-      if (isNaN(offset)) {
-        return value;
-      }
-
-      if (vertical) {
-        const barHeight = getBarHeight();
-        value = Math.round(offset / (barHeight / count)) * step;
-      } else {
-        const barWidth = getBarWidth();
-        value = Math.round(offset / (barWidth / count)) * step;
-      }
-
-      return precisionMath(value);
-    },
-    [count, getBarHeight, getBarWidth, step, vertical]
-  );
-
-  /**
-   * A value within the valid range is calculated from the position triggered by the event.
-   */
-  const getValueByPosition = useCallback(
-    (event: React.MouseEvent | React.TouchEvent) => {
-      const barOffset = getOffset(barRef.current) as Offset;
-      const { pageX, pageY } = getPosition(event);
-
-      let offset;
-      if (vertical) {
-        // For vertical sliders, top is 0% and bottom is 100% in both LTR and RTL
-        offset = barOffset.top + barOffset.height - pageY;
-      } else {
-        // For horizontal sliders, handle RTL direction
-        offset = pageX - barOffset.left;
-        if (rtl) {
-          // In RTL, invert the offset so that dragging right decreases the value
-          offset = barOffset.width - offset;
-        }
-      }
-
-      return addStep(getValueByOffset(offset), min);
-    },
-    [getValueByOffset, min, rtl, vertical]
   );
 
   /**

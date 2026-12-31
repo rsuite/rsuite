@@ -1,7 +1,5 @@
-import React, { useMemo, useRef, useCallback } from 'react';
-import getWidth from 'dom-lib/getWidth';
-import getHeight from 'dom-lib/getHeight';
-import getOffset from 'dom-lib/getOffset';
+import React, { useMemo, useCallback } from 'react';
+import useSlider from '../Slider/useSlider';
 import ProgressBar from '../Slider/ProgressBar';
 import useRangeHandleOrder from './useRangeHandleOrder';
 import Handle, { HandleProps } from '../Slider/Handle';
@@ -10,9 +8,8 @@ import Plaintext from '@/internals/Plaintext';
 import Box from '@/internals/Box';
 import { forwardRef } from '@/internals/utils';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
-import { precisionMath, addStep, checkValue, getPosition } from '../Slider/utils';
+import { addStep, checkValue } from '../Slider/utils';
 import type { SliderProps } from '../Slider';
-import type { Offset } from '@/internals/types';
 
 export type Range = [number, number];
 export type RangeSliderProps = SliderProps<Range> & {
@@ -73,16 +70,17 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
     ...rest
   } = propsWithDefaults;
 
-  const barRef = useRef<HTMLDivElement>(null);
-
   const { merge, withPrefix, prefix } = useStyles(classPrefix);
   const { rtl } = useCustom('RangeSlider');
   const classes = merge(className, withPrefix());
 
-  const max = useMemo(
-    () => precisionMath(Math.floor((maxProp - min) / step) * step + min),
-    [maxProp, min, step]
-  );
+  const { barRef, count, max, getValueByPosition } = useSlider({
+    min,
+    max: maxProp,
+    step,
+    vertical,
+    rtl
+  });
 
   /**
    * Returns a valid value that does not exceed the specified range of values.
@@ -102,47 +100,6 @@ const RangeSlider = forwardRef<'div', RangeSliderProps>((props, ref) => {
 
   const [value, setValue] = useControlled(getValidValue(valueProp), getValidValue(defaultValue));
   const { handleOrder, prepareChange } = useRangeHandleOrder(value);
-
-  // The count of values that can be entered.
-  const count = useMemo(() => precisionMath((max - min) / step), [max, min, step]);
-
-  // Get the height of the progress bar
-  const getBarHeight = useCallback(() => (barRef.current ? getHeight(barRef.current) : 0), []);
-  // Get the width of the progress bar
-  const getBarWidth = useCallback(() => (barRef.current ? getWidth(barRef.current) : 0), []);
-
-  const getValueByOffset = useCallback(
-    (offset: number) => {
-      let val = 0;
-
-      if (isNaN(offset)) {
-        return val;
-      }
-
-      if (vertical) {
-        const barHeight = getBarHeight();
-        val = Math.round(offset / (barHeight / count)) * step;
-      } else {
-        const barWidth = getBarWidth();
-        val = Math.round(offset / (barWidth / count)) * step;
-      }
-
-      return precisionMath(val);
-    },
-    [count, getBarHeight, getBarWidth, step, vertical]
-  );
-
-  const getValueByPosition = useCallback(
-    (event: React.MouseEvent | React.TouchEvent) => {
-      const barOffset = getOffset(barRef.current as HTMLElement) as Offset;
-      const { pageX, pageY } = getPosition(event);
-      const offset = vertical ? barOffset.top + barOffset.height - pageY : pageX - barOffset.left;
-      const val = rtl && !vertical ? barOffset.width - offset : offset;
-
-      return addStep(getValueByOffset(val), min);
-    },
-    [getValueByOffset, min, rtl, vertical]
-  );
 
   const getRangeValue = useCallback(
     (value: Range, key: string, event: React.MouseEvent | React.TouchEvent): Range => {
