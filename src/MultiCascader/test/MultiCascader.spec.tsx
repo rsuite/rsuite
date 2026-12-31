@@ -446,6 +446,53 @@ describe('MultiCascader', () => {
     expect(screen.getByRole('checkbox', { name: '3' })).to.have.attribute('aria-checked', 'mixed');
   });
 
+  it('ignores Enter when the parent of the focused search result becomes disabled', () => {
+    const data = mockTreeData([['South', 'Rome', 'Naples'], 'Romania']);
+    const onChange = vi.fn();
+    const onCheck = vi.fn();
+    const props = { data, onChange, onCheck, open: true };
+    const { rerender } = render(<MultiCascader {...props} />);
+    const input = screen.getByRole('searchbox');
+
+    fireEvent.change(input, { target: { value: 'Rom' } });
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    const rome = screen.getByRole('treeitem', { name: /Rome/ });
+    expect(input).to.have.attribute('aria-activedescendant', rome.id);
+
+    rerender(<MultiCascader {...props} disabledItemValues={['South']} />);
+    expect(rome).to.have.attribute('aria-disabled', 'true');
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onCheck).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(['Romania'], expect.anything());
+  });
+
+  it('ignores Enter when the focused column item becomes disabled', () => {
+    const onChange = vi.fn();
+    const onCheck = vi.fn();
+    const props = { data: items, onChange, onCheck, open: true };
+    const { rerender } = render(<MultiCascader {...props} />);
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    const first = screen.getByRole('treeitem', { name: '1' });
+    expect(first).to.have.focus;
+
+    rerender(<MultiCascader {...props} disabledItemValues={['1']} />);
+    expect(first).to.have.attribute('aria-disabled', 'true');
+    fireEvent.keyDown(first, { key: 'Enter' });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onCheck).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(first, { key: 'ArrowDown' });
+    const second = screen.getByRole('treeitem', { name: '2' });
+    expect(second).to.have.focus;
+    fireEvent.keyDown(second, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(['2'], expect.anything());
+  });
+
   it('Should update the subcolumn when the leaf node is clicked', () => {
     render(<MultiCascader data={items} open />);
 

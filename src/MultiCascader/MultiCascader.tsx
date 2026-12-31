@@ -228,10 +228,10 @@ const MultiCascader = forwardRef<'div', MultiCascaderProps>(
     const handleMenuPressEnter = useEventCallback((event: React.SyntheticEvent) => {
       const focusItem = flattenData.find(item => item[valueKey] === focusItemValue);
       const treeItem = findItemByKey(overlay.current, focusItemValue);
-      const checkbox = treeItem?.querySelector('[type="checkbox"]');
+      const checkbox = treeItem?.querySelector<HTMLInputElement>('input[type="checkbox"]');
 
-      if (checkbox) {
-        handleCheck(focusItem, event, checkbox?.getAttribute('aria-checked') !== 'true');
+      if (checkbox && !checkbox.disabled) {
+        handleCheck(focusItem, event, checkbox.getAttribute('aria-checked') !== 'true');
       }
     });
 
