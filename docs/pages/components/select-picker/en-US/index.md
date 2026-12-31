@@ -131,7 +131,7 @@ Pass `responsive="mdDown"` or `responsive="(max-width: 1279px)"` to choose when 
 | classPrefix        | string `('picker')`                                                            | The prefix for the component CSS class                  |
 | cleanable          | boolean `(true)`                                                               | Whether the value can be cleared                        |
 | container          | HTMLElement \| (() => HTMLElement)                                             | Sets the rendering container                            |
-| data \*            | [Option][item][]                                                               | The data for the component                              |
+| data \*            | readonly [Option][item][]                                                      | Options. Supports readonly arrays and `as const`.       |
 | defaultValue       | [Value][value]                                                                 | Default value (uncontrolled)                            |
 | form               | string                                                                         | ID of the native form that receives the selected value  |
 | name               | string                                                                         | Field name used when submitting the native form         |
