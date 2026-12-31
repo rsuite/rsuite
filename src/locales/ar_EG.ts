@@ -19,7 +19,7 @@ const DateTimeFormats = {
   formattedMonthPattern: 'MMM, yyyy',
   formattedDayPattern: 'MMM dd, yyyy',
   shortDateFormat: 'MM/dd/yyyy',
-  shortTimeFormat: 'HH:mm aa',
+  shortTimeFormat: 'HH:mm',
   dateLocale: arSA as any
 };
 
