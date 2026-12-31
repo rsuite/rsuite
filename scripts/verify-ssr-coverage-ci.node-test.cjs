@@ -6,7 +6,7 @@ const { spawnSync } = require('node:child_process');
 const { test } = require('node:test');
 const { verifySSRCoverage } = require('./verify-ssr-coverage-ci.cjs');
 
-function fixture(t) {
+function fixture(t, runtimes = ['React18', 'React19', 'React19.3']) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rsuite-ssr-coverage-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const report = {
@@ -21,7 +21,7 @@ function fixture(t) {
     }
   };
   const files = [];
-  for (const react of ['React18', 'React19', 'React19.3']) {
+  for (const react of runtimes) {
     const folder = path.join(directory, `server-coverage-${react}`);
     fs.mkdirSync(folder);
     const json = path.join(folder, 'coverage-final.json');
@@ -39,6 +39,16 @@ function fixture(t) {
 test('accepts both coverage formats from every SSR runtime', t => {
   const { directory, files } = fixture(t);
   assert.deepEqual(verifySSRCoverage(directory).sort(), files.sort());
+});
+
+test('regular SSR coverage requires only React19.3 and rejects missing or extra reports', t => {
+  const { directory, files } = fixture(t, ['React19.3']);
+  assert.deepEqual(verifySSRCoverage(directory, 'regular').sort(), files.sort());
+  assert.throws(() => verifySSRCoverage(directory, ''), /Unknown coverage mode/);
+  assert.throws(() => verifySSRCoverage(directory, 'full'), /exactly one SSR report/);
+  assert.throws(() => verifySSRCoverage(fixture(t).directory, 'regular'), /exactly one SSR report/);
+  fs.rmSync(path.dirname(files[0]), { recursive: true });
+  assert.throws(() => verifySSRCoverage(directory, 'regular'), /exactly one SSR report/);
 });
 
 test('rejects missing runtimes and unexpected artifacts', t => {

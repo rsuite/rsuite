@@ -2,6 +2,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Select the expected reports independently of the artifacts that arrived.
+function coverageRuntimes(mode = 'full') {
+  assert(mode === 'regular' || mode === 'full', 'Unknown coverage mode.');
+  return mode === 'regular' ? ['React19.3'] : ['React18', 'React19', 'React19.3'];
+}
+
 function verifyCoverageReports(directory, expected, { description, requireExecution = false }) {
   assert.deepEqual(fs.readdirSync(directory).sort(), expected, description);
   let sourceFiles;
@@ -63,4 +69,4 @@ function writeCoverageOutput(files) {
   }
 }
 
-module.exports = { verifyCoverageReports, writeCoverageOutput };
+module.exports = { coverageRuntimes, verifyCoverageReports, writeCoverageOutput };

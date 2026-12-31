@@ -1,9 +1,13 @@
 const assert = require('node:assert/strict');
-const { verifyCoverageReports, writeCoverageOutput } = require('./verify-coverage-reports-ci.cjs');
+const {
+  coverageRuntimes,
+  verifyCoverageReports,
+  writeCoverageOutput
+} = require('./verify-coverage-reports-ci.cjs');
 
-function verifyBrowserCoverage(directory, browser) {
+function verifyBrowserCoverage(directory, browser, mode) {
   assert(['chromium', 'firefox'].includes(browser), 'Choose chromium or firefox.');
-  const expected = ['React18', 'React19', 'React19.3']
+  const expected = coverageRuntimes(mode)
     .flatMap(react => [1, 2].map(shard => `browser-coverage-${browser}-${react}-${shard}`))
     .sort();
   return verifyCoverageReports(directory, expected, {
@@ -14,5 +18,5 @@ function verifyBrowserCoverage(directory, browser) {
 module.exports = { verifyBrowserCoverage };
 
 if (require.main === module) {
-  writeCoverageOutput(verifyBrowserCoverage(process.argv[2], process.argv[3]));
+  writeCoverageOutput(verifyBrowserCoverage(process.argv[2], process.argv[3], process.argv[4]));
 }

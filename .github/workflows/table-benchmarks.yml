@@ -1,6 +1,7 @@
 name: Table workflow integrity
+
 on:
-  pull_request:
+  pull_request: &changes
     branches: [main, next]
     paths:
       - 'benchmarks/cross-library-table/**'
@@ -9,35 +10,39 @@ on:
       - 'benchmarks/cross-library-picker/runner/sdk-dependencies.test.mjs'
       - 'benchmarks/cross-library-picker/runner/server.mjs'
       - 'benchmarks/cross-library-picker/runner/diagnostics.mjs'
-      - 'src/**'
-      - 'scripts/**'
-      - 'test/build/**'
+      - 'src/Table/**'
+      - 'src/Checkbox/**'
+      - 'src/CheckboxGroup/**'
+      - 'src/index.tsx'
+      - 'src/internals/**'
+      - 'src/CustomProvider/**'
+      - 'src/locales/**'
+      - 'src/**/*.scss'
+      - '!src/**/test/**'
+      - '!src/**/stories/**'
       - 'package*.json'
       - 'tsconfig*.json'
       - 'gulpfile.js'
       - 'webpack*.js'
+      - 'babel.config.js'
       - '.babelrc*'
+      - 'scripts/build-scss.js'
+      - 'scripts/postcss-*.cjs'
+      - 'scripts/proxy-directories.js'
+      - 'scripts/validate-builds.js'
       - '.github/workflows/table-benchmarks.yml'
-  push:
-    branches: [main, next]
-    paths:
-      - 'benchmarks/cross-library-table/**'
-      - 'benchmarks/cross-library-picker/integrity.mjs'
-      - 'benchmarks/cross-library-picker/sdk-dependencies.mjs'
-      - 'benchmarks/cross-library-picker/runner/sdk-dependencies.test.mjs'
-      - 'benchmarks/cross-library-picker/runner/server.mjs'
-      - 'benchmarks/cross-library-picker/runner/diagnostics.mjs'
-      - 'src/**'
-      - 'scripts/**'
-      - 'test/build/**'
-      - 'package*.json'
-      - 'tsconfig*.json'
-      - 'gulpfile.js'
-      - 'webpack*.js'
-      - '.babelrc*'
-      - '.github/workflows/table-benchmarks.yml'
+  push: *changes
+  workflow_dispatch:
+  schedule:
+    - cron: '37 18 * * 6'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+
 jobs:
   virtual-integrity:
     name: Table workflows and report integrity

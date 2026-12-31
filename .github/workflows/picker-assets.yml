@@ -1,33 +1,58 @@
 name: Picker asset accounting
+
 on:
-  pull_request:
+  pull_request: &changes
     branches: [main, next]
     paths:
       - 'benchmarks/cross-library-picker/**'
-      - 'src/**'
-      - 'scripts/**'
-      - 'test/build/**'
+      # SelectPicker and the components included in its production bundle.
+      - 'src/Animation/**'
+      - 'src/Button/**'
+      - 'src/ButtonGroup/**'
+      - 'src/DOMHelper/**'
+      - 'src/Drawer/**'
+      - 'src/FormGroup/**'
+      - 'src/Highlight/**'
+      - 'src/IconButton/**'
+      - 'src/Input/**'
+      - 'src/InputGroup/**'
+      - 'src/Loader/**'
+      - 'src/Modal/**'
+      - 'src/SelectPicker/**'
+      - 'src/Stack/**'
+      - 'src/Tree/**'
+      - 'src/useBreakpointValue/**'
+      - 'src/useMediaQuery/**'
+      - 'src/index.tsx'
+      - 'src/internals/**'
+      - 'src/CustomProvider/**'
+      - 'src/locales/**'
+      - 'src/**/*.scss'
+      - '!src/**/test/**'
+      - '!src/**/stories/**'
       - 'package*.json'
       - 'tsconfig*.json'
       - 'gulpfile.js'
       - 'webpack*.js'
+      - 'babel.config.js'
       - '.babelrc*'
+      - 'scripts/build-scss.js'
+      - 'scripts/postcss-*.cjs'
+      - 'scripts/proxy-directories.js'
+      - 'scripts/validate-builds.js'
       - '.github/workflows/picker-assets.yml'
-  push:
-    branches: [main, next]
-    paths:
-      - 'benchmarks/cross-library-picker/**'
-      - 'src/**'
-      - 'scripts/**'
-      - 'test/build/**'
-      - 'package*.json'
-      - 'tsconfig*.json'
-      - 'gulpfile.js'
-      - 'webpack*.js'
-      - '.babelrc*'
-      - '.github/workflows/picker-assets.yml'
+  push: *changes
+  workflow_dispatch:
+  schedule:
+    - cron: '17 18 * * 6'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+
 jobs:
   assets:
     name: Picker JS and CSS with native workflows

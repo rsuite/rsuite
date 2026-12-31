@@ -1,7 +1,11 @@
-const { verifyCoverageReports, writeCoverageOutput } = require('./verify-coverage-reports-ci.cjs');
+const {
+  coverageRuntimes,
+  verifyCoverageReports,
+  writeCoverageOutput
+} = require('./verify-coverage-reports-ci.cjs');
 
-function verifySSRCoverage(directory) {
-  const expected = ['React18', 'React19', 'React19.3']
+function verifySSRCoverage(directory, mode) {
+  const expected = coverageRuntimes(mode)
     .map(react => `server-coverage-${react}`)
     .sort();
   return verifyCoverageReports(directory, expected, {
@@ -13,5 +17,5 @@ function verifySSRCoverage(directory) {
 module.exports = { verifySSRCoverage };
 
 if (require.main === module) {
-  writeCoverageOutput(verifySSRCoverage(process.argv[2]));
+  writeCoverageOutput(verifySSRCoverage(process.argv[2], process.argv[3]));
 }

@@ -9,6 +9,9 @@ on:
       react-runtime:
         required: true
         type: string
+      profile:
+        required: true
+        type: boolean
 
 jobs:
   test:
@@ -21,11 +24,11 @@ jobs:
       # Keep independent suites and shards running when another one fails.
       fail-fast: false
       matrix:
+        # Native entries never match the component/profile axis and are added once.
+        suite: ${{ fromJSON(inputs.profile && '["components","profile"]' || '["components"]') }}
+        shard: [1, 2]
+        shards: [2]
         include:
-          - { suite: components, shard: 1, shards: 2 }
-          - { suite: components, shard: 2, shards: 2 }
-          - { suite: profile, shard: 1, shards: 2 }
-          - { suite: profile, shard: 2, shards: 2 }
           - { suite: native, shard: 1, shards: 4 }
           - { suite: native, shard: 2, shards: 4 }
           - { suite: native, shard: 3, shards: 4 }
@@ -48,13 +51,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.npm # npm cache files are stored in `~/.npm` on Linux/macOS
-          key: ${{ runner.OS }}-node-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.OS }}-node-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             ${{ runner.OS }}-node-
             ${{ runner.OS }}-
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
 
       - name: install react 18
         if: ${{ inputs.react-version == 'React18' }}
@@ -164,7 +167,7 @@ jobs:
 
       - name: Verify optional native Firefox profiler
         id: profile-controls
-        if: matrix.suite == 'native' && matrix.shard == 1
+        if: inputs.profile && matrix.suite == 'native' && matrix.shard == 1
         run: npm run test:firefox-profile-controls
 
       - name: Retain native Firefox profile controls

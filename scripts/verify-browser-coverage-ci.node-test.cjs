@@ -6,7 +6,7 @@ const { spawnSync } = require('node:child_process');
 const { test } = require('node:test');
 const { verifyBrowserCoverage } = require('./verify-browser-coverage-ci.cjs');
 
-function fixture(t, browser = 'chromium') {
+function fixture(t, browser = 'chromium', runtimes = ['React18', 'React19', 'React19.3']) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rsuite-coverage-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const report = {
@@ -21,7 +21,7 @@ function fixture(t, browser = 'chromium') {
     }
   };
   const files = [];
-  for (const react of ['React18', 'React19', 'React19.3']) {
+  for (const react of runtimes) {
     for (const shard of [1, 2]) {
       const folder = path.join(directory, `browser-coverage-${browser}-${react}-${shard}`);
       fs.mkdirSync(folder);
@@ -39,6 +39,25 @@ function fixture(t, browser = 'chromium') {
 }
 
 for (const browser of ['chromium', 'firefox']) {
+  test(`regular coverage requires exactly both React19.3 ${browser} shards`, t => {
+    const { directory, files } = fixture(t, browser, ['React19.3']);
+    assert.deepEqual(verifyBrowserCoverage(directory, browser, 'regular').sort(), files.sort());
+    assert.throws(
+      () => verifyBrowserCoverage(directory, browser, 'example'),
+      /Unknown coverage mode/
+    );
+    assert.throws(() => verifyBrowserCoverage(directory, browser, 'full'), /exactly both shards/);
+    assert.throws(
+      () => verifyBrowserCoverage(fixture(t, browser).directory, browser, 'regular'),
+      /exactly both shards/
+    );
+    fs.rmSync(path.dirname(files[0]), { recursive: true });
+    assert.throws(
+      () => verifyBrowserCoverage(directory, browser, 'regular'),
+      /exactly both shards/
+    );
+  });
+
   test(`accepts both report formats from all six ${browser} shards without overwriting files`, t => {
     const { directory, files } = fixture(t, browser);
     assert.deepEqual(verifyBrowserCoverage(directory, browser).sort(), files.sort());

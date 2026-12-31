@@ -1,35 +1,43 @@
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
 name: Node.js CI
 
 on:
-  push:
-    branches:
-      - main
-      - next
-  pull_request:
-    branches:
-      - main
-      - next
+  push: &sdk-changes
+    branches: [main, next]
+    paths-ignore:
+      - '*.md'
+      - '.github/*.md'
+      - 'storybook/**'
+      - 'src/**/stories/**'
+      - 'src/**/*.stories.*'
+      - 'src/**/*.mdx'
+      - 'docs/pages/**/*.md'
+      - 'docs/public/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - 'benchmarks/**'
+      - 'skills/**'
+  pull_request: *sdk-changes
+  workflow_dispatch:
+  schedule:
+    - cron: '23 19 * * 6'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
 jobs:
-  example-dependency-scope:
-    name: Check PR test scope
-    if: github.event_name == 'pull_request'
+  plan:
+    name: Select CI checks
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
       contents: read
     outputs:
-      example_dependencies_only: ${{ steps.scope.outputs.example_dependencies_only }}
+      mode: ${{ steps.browsers.outputs.mode }}
+      runtimes: ${{ steps.browsers.outputs.runtimes }}
       example: ${{ steps.scope.outputs.example }}
     steps:
       - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
         with:
           fetch-depth: 2
           persist-credentials: false
@@ -37,6 +45,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Identify example dependency changes
         id: scope
+        if: github.event_name == 'pull_request'
         run: |
           base_script="$RUNNER_TEMP/rsuite-ci-example-dependencies.cjs"
           if git show HEAD^1:scripts/ci-example-dependencies.cjs > "$base_script" 2>/dev/null; then
@@ -44,11 +53,31 @@ jobs:
           else
             printf 'example_dependencies_only=false\nexample=\n' >> "$GITHUB_OUTPUT"
           fi
+      - name: Select React runtimes
+        id: browsers
+        shell: bash
+        env:
+          EXAMPLE_ONLY: ${{ steps.scope.outputs.example_dependencies_only }}
+        run: |
+          case "$GITHUB_EVENT_NAME/$EXAMPLE_ONLY" in
+            pull_request/true)
+              echo 'mode=example' >> "$GITHUB_OUTPUT"
+              ;;
+            pull_request/false|push/)
+              echo 'mode=regular' >> "$GITHUB_OUTPUT"
+              echo 'runtimes=[{"version":"React19.3","runtime":"19.3.0"}]' >> "$GITHUB_OUTPUT"
+              ;;
+            schedule/|workflow_dispatch/)
+              echo 'mode=full' >> "$GITHUB_OUTPUT"
+              echo 'runtimes=[{"version":"React18","runtime":"18.2.0"},{"version":"React19","runtime":"19.0.0"},{"version":"React19.3","runtime":"19.3.0"}]' >> "$GITHUB_OUTPUT"
+              ;;
+            *) exit 1 ;;
+          esac
 
   example-lock-check:
     name: Validate changed example
-    needs: example-dependency-scope
-    if: ${{ !cancelled() && needs.example-dependency-scope.result == 'success' && needs.example-dependency-scope.outputs.example_dependencies_only == 'true' }}
+    needs: plan
+    if: needs.plan.outputs.mode == 'example'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -62,7 +91,7 @@ jobs:
           node-version: '24'
       - name: Install, lint and build the changed example
         env:
-          EXAMPLE: ${{ needs.example-dependency-scope.outputs.example }}
+          EXAMPLE: ${{ needs.plan.outputs.example }}
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
           case "$EXAMPLE" in
@@ -77,17 +106,7 @@ jobs:
   ci-lane-result:
     name: Verify selected CI lane
     if: always()
-    needs:
-      - example-dependency-scope
-      - example-lock-check
-      - lint
-      - public-declarations
-      - chromium-react18-summary
-      - chromium-react19-summary
-      - chromium-react19-3-summary
-      - firefox-react18-summary
-      - firefox-react19-summary
-      - firefox-react19-3-summary
+    needs: [plan, example-lock-check, lint, public-declarations, chromium, firefox, coverage]
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {}
@@ -95,24 +114,26 @@ jobs:
       - name: Check expected results
         shell: bash
         env:
-          EVENT: ${{ github.event_name }}
-          SCOPE: ${{ needs.example-dependency-scope.result }}
-          SHORT: ${{ needs.example-dependency-scope.outputs.example_dependencies_only }}
+          PLAN: ${{ needs.plan.result }}
+          MODE: ${{ needs.plan.outputs.mode }}
           EXAMPLE_RESULT: ${{ needs.example-lock-check.result }}
           LINT: ${{ needs.lint.result }}
           PUBLIC: ${{ needs.public-declarations.result }}
-          BROWSER: "${{ needs.chromium-react18-summary.result }} ${{ needs.chromium-react19-summary.result }} ${{ needs.chromium-react19-3-summary.result }} ${{ needs.firefox-react18-summary.result }} ${{ needs.firefox-react19-summary.result }} ${{ needs.firefox-react19-3-summary.result }}"
+          CHROMIUM: ${{ needs.chromium.result }}
+          FIREFOX: ${{ needs.firefox.result }}
+          COVERAGE: ${{ needs.coverage.result }}
         run: |
+          test "$PLAN" = success
           test "$LINT" = success
           test "$PUBLIC" = success
-          case "$EVENT/$SCOPE/$SHORT/$EXAMPLE_RESULT" in
-            pull_request/success/true/success) expected=skipped ;;
-            pull_request/success/false/skipped|push/skipped//skipped) expected=success ;;
+          case "$GITHUB_EVENT_NAME/$MODE/$EXAMPLE_RESULT" in
+            pull_request/example/success) expected=skipped ;;
+            pull_request/regular/skipped|push/regular/skipped|schedule/full/skipped|workflow_dispatch/full/skipped) expected=success ;;
             *) exit 1 ;;
           esac
-          read -r -a results <<< "$BROWSER"
-          test "${#results[@]}" = 6
-          for result in "${results[@]}"; do test "$result" = "$expected"; done
+          test "$CHROMIUM" = "$expected"
+          test "$FIREFOX" = "$expected"
+          test "$COVERAGE" = "$expected"
 
   lint:
     name: 'Lint'
@@ -124,8 +145,15 @@ jobs:
           # Use the runner cache without a network lookup for the LTS alias.
           node-version: '24'
       - name: Test build scripts
-        run: node --test scripts/*.node-test.cjs
+        run: node --test scripts/*.node-test.cjs test/build/codecov-upload.integration-test.cjs
       - run: npm ci --legacy-peer-deps
+      - name: Check generated API documents
+        run: |
+          node docs/scripts/generate-types.js
+          cd docs/public/react/types
+          git diff --exit-code -- '*.json'
+          test -z "$(git ls-files --others --exclude-standard -- '*.json')"
+      - run: npm run audit:ai-types
       - name: Check docs type file boundaries
         run: node --test test/build/docs-type-files.integration-test.cjs
       - name: Check source map offset bounds
@@ -141,144 +169,29 @@ jobs:
       - name: Check source preview types
         run: npm run check:source-preview
 
-  # Bound each Chromium browser run while keeping all tests across independent runners.
-  chromium-react18:
-    needs: example-dependency-scope
-    if: ${{ !cancelled() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    name: 'Chromium runners (React18)'
+  chromium:
+    needs: plan
+    if: needs.plan.outputs.mode != 'example'
+    name: Chromium runners (${{ matrix.version }})
+    strategy: &browser-matrix
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.runtimes) }}
     uses: ./.github/workflows/chromium-tests.yml
     with:
-      react-version: React18
-      react-runtime: 18.2.0
+      react-version: ${{ matrix.version }}
+      react-runtime: ${{ matrix.runtime }}
 
-  chromium-react19:
-    needs: example-dependency-scope
-    if: ${{ !cancelled() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    name: 'Chromium runners (React19)'
-    uses: ./.github/workflows/chromium-tests.yml
-    with:
-      react-version: React19
-      react-runtime: 19.0.0
-
-  chromium-react19-3:
-    needs: example-dependency-scope
-    if: ${{ !cancelled() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    name: 'Chromium runners (React19.3)'
-    uses: ./.github/workflows/chromium-tests.yml
-    with:
-      react-version: React19.3
-      react-runtime: 19.3.0
-
-  # Allow time for runner setup and finalization around the required checks.
-  chromium-react18-summary:
-    name: 'Test (chromium, React18)'
-    needs: [example-dependency-scope, chromium-react18, coverage]
-    if: ${{ always() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      # Preserve the existing required check for both tests and coverage delivery.
-      - name: Require all Chromium shards to pass
-        env:
-          SHARD_RESULT: ${{ needs.chromium-react18.result }}
-          COVERAGE_RESULT: ${{ needs.coverage.result }}
-        run: test "$SHARD_RESULT" = success && test "$COVERAGE_RESULT" = success
-
-  chromium-react19-summary:
-    name: 'Test (chromium, React19)'
-    needs: [example-dependency-scope, chromium-react19, coverage]
-    if: ${{ always() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      # Preserve the existing required check for both tests and coverage delivery.
-      - name: Require all Chromium shards to pass
-        env:
-          SHARD_RESULT: ${{ needs.chromium-react19.result }}
-          COVERAGE_RESULT: ${{ needs.coverage.result }}
-        run: test "$SHARD_RESULT" = success && test "$COVERAGE_RESULT" = success
-
-  chromium-react19-3-summary:
-    name: 'Test (chromium, React19.3)'
-    needs: [example-dependency-scope, chromium-react19-3, coverage]
-    if: ${{ always() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      # Preserve the existing required check for both tests and coverage delivery.
-      - name: Require all Chromium shards to pass
-        env:
-          SHARD_RESULT: ${{ needs.chromium-react19-3.result }}
-          COVERAGE_RESULT: ${{ needs.coverage.result }}
-        run: test "$SHARD_RESULT" = success && test "$COVERAGE_RESULT" = success
-
-  # Keep each Firefox shard on its own runner so native keyboard tests retain one page.
-  firefox-react18:
-    needs: example-dependency-scope
-    if: ${{ !cancelled() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    name: 'Firefox runners (React18)'
+  firefox:
+    needs: plan
+    if: needs.plan.outputs.mode != 'example'
+    name: Firefox runners (${{ matrix.version }})
+    strategy: *browser-matrix
     uses: ./.github/workflows/firefox-tests.yml
     with:
-      react-version: React18
-      react-runtime: 18.2.0
-
-  firefox-react19:
-    needs: example-dependency-scope
-    if: ${{ !cancelled() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    name: 'Firefox runners (React19)'
-    uses: ./.github/workflows/firefox-tests.yml
-    with:
-      react-version: React19
-      react-runtime: 19.0.0
-
-  firefox-react19-3:
-    needs: example-dependency-scope
-    if: ${{ !cancelled() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    name: 'Firefox runners (React19.3)'
-    uses: ./.github/workflows/firefox-tests.yml
-    with:
-      react-version: React19.3
-      react-runtime: 19.3.0
-
-  firefox-react18-summary:
-    name: 'Test (firefox, React18)'
-    needs: [example-dependency-scope, firefox-react18, coverage]
-    if: ${{ always() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      # Failed, cancelled, or skipped tests or uploads must fail the existing required check.
-      - name: Require all Firefox shards to pass
-        env:
-          SHARD_RESULT: ${{ needs.firefox-react18.result }}
-          COVERAGE_RESULT: ${{ needs.coverage.result }}
-        run: test "$SHARD_RESULT" = success && test "$COVERAGE_RESULT" = success
-
-  firefox-react19-summary:
-    name: 'Test (firefox, React19)'
-    needs: [example-dependency-scope, firefox-react19, coverage]
-    if: ${{ always() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Require all Firefox shards to pass
-        env:
-          SHARD_RESULT: ${{ needs.firefox-react19.result }}
-          COVERAGE_RESULT: ${{ needs.coverage.result }}
-        run: test "$SHARD_RESULT" = success && test "$COVERAGE_RESULT" = success
-
-  firefox-react19-3-summary:
-    name: 'Test (firefox, React19.3)'
-    needs: [example-dependency-scope, firefox-react19-3, coverage]
-    if: ${{ always() && (needs.example-dependency-scope.result != 'success' || needs.example-dependency-scope.outputs.example_dependencies_only != 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Require all Firefox shards to pass
-        env:
-          SHARD_RESULT: ${{ needs.firefox-react19-3.result }}
-          COVERAGE_RESULT: ${{ needs.coverage.result }}
-        run: test "$SHARD_RESULT" = success && test "$COVERAGE_RESULT" = success
+      react-version: ${{ matrix.version }}
+      react-runtime: ${{ matrix.runtime }}
+      profile: ${{ needs.plan.outputs.mode == 'full' }}
 
   coverage:
     name: 'Coverage (${{ matrix.kind }})'
@@ -287,23 +200,12 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    needs:
-      - chromium-react18
-      - chromium-react19
-      - chromium-react19-3
-      - firefox-react18
-      - firefox-react19
-      - firefox-react19-3
-    # The PR scope job is skipped on pushes. Check the browser jobs directly
-    # instead of letting the implicit success() inherit that skipped job.
+    needs: [plan, chromium, firefox]
     if: >-
       ${{ !cancelled()
-          && needs.chromium-react18.result == 'success'
-          && needs.chromium-react19.result == 'success'
-          && needs.chromium-react19-3.result == 'success'
-          && needs.firefox-react18.result == 'success'
-          && needs.firefox-react19.result == 'success'
-          && needs.firefox-react19-3.result == 'success' }}
+          && needs.plan.result == 'success'
+          && needs.chromium.result == 'success'
+          && needs.firefox.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -325,15 +227,14 @@ jobs:
       - name: Require every coverage report
         id: coverage
         env:
+          COVERAGE_MODE: ${{ needs.plan.outputs.mode }}
           COVERAGE_KIND: ${{ matrix.kind }}
         run: |
           if [ "$COVERAGE_KIND" = "ssr" ]; then
-            node scripts/verify-ssr-coverage-ci.cjs coverage-reports
+            node scripts/verify-ssr-coverage-ci.cjs coverage-reports "$COVERAGE_MODE"
           else
-            node scripts/verify-browser-coverage-ci.cjs coverage-reports "$COVERAGE_KIND"
+            node scripts/verify-browser-coverage-ci.cjs coverage-reports "$COVERAGE_KIND" "$COVERAGE_MODE"
           fi
-      - name: Check coverage delivery outcome controls
-        run: node --test test/build/codecov-upload.integration-test.cjs
       # Retry only authentication/delivery; never repeat tests or report validation.
       # The final gate requires success even when earlier attempts continue after error.
       - name: Upload coverage to Codecov (attempt 1)
@@ -381,10 +282,10 @@ jobs:
           CODECOV_ATTEMPT_3: ${{ steps.codecov_3.outcome }}
         run: node scripts/check-codecov-upload-ci.cjs
 
-  public-types:
-    name: 'Public declaration types'
+  public-declarations:
+    name: 'Public declarations'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -401,50 +302,27 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - name: Install locked declaration consumers
         run: npm ci --prefix test/public-declarations --legacy-peer-deps --ignore-scripts
-      - name: Build the public package entries
-        run: npm run build:ts && npm run build:types
+      - name: Install locked runtime consumers
+        run: npm ci --prefix test/public-runtime --legacy-peer-deps --ignore-scripts
+      - name: Build and validate the package once for all consumers
+        run: npm run build
       - name: Check React 18 and 19 public declarations
         run: npm run test:public-types
-      - name: Retain public consumer diagnostics
+      - name: Install UMD consumer browsers
+        run: |
+          node scripts/install-browser-ci.cjs chromium
+          node scripts/install-browser-ci.cjs firefox
+      - name: Check React 18 and 19 package runtime SSR
+        run: npm run test:public-runtime
+      - name: Check React 18 and 19 UMD browser runtime
+        run: npm run test:public-umd
+      - name: Retain public declaration diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: public-declaration-consumers
           path: test/public-declarations/results
           if-no-files-found: ignore
-
-  public-runtime:
-    name: 'Public runtime'
-    # This job also launches the locked Playwright browsers for UMD consumers.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Cache public consumer dependency downloads
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: ${{ runner.OS }}-public-consumers-${{ hashFiles('package-lock.json', 'test/public-declarations/package-lock.json', 'test/public-runtime/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.OS }}-public-consumers-
-            ${{ runner.OS }}-node-
-      - run: npm ci --legacy-peer-deps
-      - name: Install locked runtime consumers
-        run: npm ci --prefix test/public-runtime --legacy-peer-deps --ignore-scripts
-      - name: Install UMD consumer browsers
-        run: |
-          node scripts/install-browser-ci.cjs chromium
-          node scripts/install-browser-ci.cjs firefox
-      - name: Build the public package entries
-        # Declaration path resolution also normalizes emitted JavaScript.
-        run: npm run build:ts && npm run build:types && npm run dist
-      - name: Check React 18 and 19 package runtime SSR
-        run: npm run test:public-runtime
-      - name: Check React 18 and 19 UMD browser runtime
-        run: npm run test:public-umd
       - name: Retain public consumer diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -452,16 +330,3 @@ jobs:
           name: public-runtime-consumers
           path: test/public-runtime/results
           if-no-files-found: ignore
-
-  public-declarations:
-    name: 'Public declarations'
-    needs: [public-types, public-runtime]
-    if: always()
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Require declarations and runtime consumers to pass
-        env:
-          DECLARATION_RESULT: ${{ needs.public-types.result }}
-          RUNTIME_RESULT: ${{ needs.public-runtime.result }}
-        run: test "$DECLARATION_RESULT" = success && test "$RUNTIME_RESULT" = success

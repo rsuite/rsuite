@@ -1,23 +1,38 @@
 name: Storybook
+
 on:
-  pull_request:
+  pull_request: &changes
     branches: [main, next]
     paths:
       - 'storybook/**'
-      - 'src/**'
+      - 'src/**/stories/**'
+      - 'src/**/*.stories.*'
+      - 'src/**/*.mdx'
+      - 'src/Button/**'
+      - 'src/SelectPicker/**'
+      - 'src/Form*/**'
+      - 'src/Table/**'
+      - 'src/index.tsx'
+      - 'src/internals/**'
+      - 'src/CustomProvider/**'
+      - 'src/locales/**'
+      - 'src/**/*.scss'
+      - '!src/**/test/**'
       - 'package*.json'
       - 'tsconfig*.json'
       - '.github/workflows/storybook.yml'
-  push:
-    branches: [main, next]
-    paths:
-      - 'storybook/**'
-      - 'src/**'
-      - 'package*.json'
-      - 'tsconfig*.json'
-      - '.github/workflows/storybook.yml'
+  push: *changes
+  workflow_dispatch:
+  schedule:
+    - cron: '57 18 * * 6'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+
 jobs:
   storybook:
     name: Storybook build and browser workflows

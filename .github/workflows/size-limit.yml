@@ -1,9 +1,21 @@
 name: Size Limit
 on:
   pull_request:
-    branches:
-      - main
-      - next
+    branches: [main, next]
+    paths:
+      - 'src/**'
+      - '!src/**/test/**'
+      - '!src/**/stories/**'
+      - 'package*.json'
+      - 'tsconfig*.json'
+      - 'webpack*.js'
+      - 'babel.config.js'
+      - '.size-limit*'
+      - '.github/workflows/size-limit.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   size:
@@ -19,7 +31,7 @@ jobs:
           node-version: '24'
 
       - name: Install dependencies
-        run: npm i --legacy-peer-deps
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
 
       - name: Run Size Limit
         run: npm run size

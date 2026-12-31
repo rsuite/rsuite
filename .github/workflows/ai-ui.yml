@@ -1,11 +1,11 @@
 name: AI UI workflow checks
 
 on:
-  pull_request:
+  pull_request: &changes
     branches: [main, next]
     paths:
       - 'benchmarks/ai-ui/**'
-      - 'src/**'
+      - 'src/use*/**'
       - 'skills/rsuite/**'
       - 'docs/public/react/types/**'
       - 'docs/public/react/recipes/**'
@@ -18,25 +18,20 @@ on:
       - 'tooling/mcp/**'
       - 'package*.json'
       - 'tsconfig.json'
+      - 'src/index.tsx'
+      - 'src/internals/**'
+      - 'src/CustomProvider/**'
+      - '!src/**/test/**'
+      - '!src/**/stories/**'
       - '.github/workflows/ai-ui.yml'
-  push:
-    branches: [main, next]
-    paths:
-      - 'benchmarks/ai-ui/**'
-      - 'src/**'
-      - 'skills/rsuite/**'
-      - 'docs/public/react/types/**'
-      - 'docs/public/react/recipes/**'
-      - 'docs/pages/components/*/en-US/*.md'
-      - 'docs/pages/_common/types/*.md'
-      - 'docs/component.config.json'
-      - 'docs/scripts/generate-types.js'
-      - 'docs/scripts/generate-llms-txt.js'
-      - 'docs/scripts/hook-types.js'
-      - 'tooling/mcp/**'
-      - 'package*.json'
-      - 'tsconfig.json'
-      - '.github/workflows/ai-ui.yml'
+  push: *changes
+  workflow_dispatch:
+  schedule:
+    - cron: '17 19 * * 6'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
