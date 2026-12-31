@@ -127,3 +127,19 @@ describe('constructFlatSchema', () => {
     }
   });
 });
+
+it('handles a missing nested row during dependent field validation', async () => {
+  const source = StringType().proxy(['groups[0].rows[2].label']);
+  const required = StringType().isRequired();
+  const values = { source: 'valid', groups: [{ rows: [] }] };
+  const model = SchemaModel(
+    constructFlatSchema(
+      { source, 'groups[0].rows[0].label': required, 'groups[0].rows[1].label': required },
+      values
+    )
+  );
+  const options = { nestedObject: true };
+
+  expect(model.checkForField('source', values, options).hasError).toBe(false);
+  expect((await model.checkForFieldAsync('source', values, options)).hasError).toBe(false);
+});

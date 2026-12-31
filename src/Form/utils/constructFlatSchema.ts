@@ -43,9 +43,22 @@ export function constructFlatSchema(schema, formValue?: unknown) {
             (size, array) => Math.max(size, array.length),
             currentShape.length
           );
-          rules.fill(MixedType());
+          const unruled = MixedType();
+          rules.fill(unruled);
           currentShape.forEach((rule, index) => {
             rules[index] = getRule(rule, () => arrays.map(array => array[index]));
+          });
+
+          // schema-typed dereferences a tuple entry before checking if it exists.
+          // A mounted control or a dependent field can outlive its data row.
+          // Only guard lookup, leaving the validators' tuple and its length intact.
+          arrayType.arrayTypeSchemaSpec = new Proxy(rules, {
+            get(target, key, receiver) {
+              if (typeof key === 'string' && /^\d+$/.test(key) && Number(key) >= target.length) {
+                return unruled;
+              }
+              return Reflect.get(target, key, receiver);
+            }
           });
         }
         result[key] = arrayType;

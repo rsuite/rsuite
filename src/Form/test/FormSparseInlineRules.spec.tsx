@@ -112,3 +112,26 @@ it('does not read unrelated rows when validating a field next to a homogeneous a
   });
   expect(readSecondRow).not.toHaveBeenCalled();
 });
+
+it('checks an unruled field after its row is removed without skipping missing required rows', async () => {
+  const ref = React.createRef<FormInstance>();
+  const rule = StringType().isRequired('Required');
+  const ui = (rows?: { label: string }[]) => (
+    <Form ref={ref} nestedField checkTrigger="none" formValue={{ rows }}>
+      <Form.Control name="rows[0].label" rule={rule} />
+      <Form.Control name="rows[1].label" rule={rule} />
+      <Form.Control name="rows[2].label" />
+    </Form>
+  );
+  const initial = Array(3).fill({ label: 'ok' });
+  const { rerender } = render(ui(initial));
+  for (const rows of [initial.slice(0, 2), [], undefined, initial]) {
+    rerender(ui(rows));
+    await act(async () => {
+      const form = ref.current!;
+      expect(form.checkForField('rows[2].label')).toBe(true);
+      expect(await form.checkForFieldAsync('rows[2].label')).toMatchObject({ hasError: false });
+      expect(form.checkForField('rows[1].label')).toBe(!!rows?.[1]);
+    });
+  }
+});
