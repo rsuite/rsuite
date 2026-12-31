@@ -105,7 +105,8 @@ jobs:
 
   ci-lane-result:
     name: Verify selected CI lane
-    if: always()
+    # Report failed or missing checks without keeping a superseded run in the queue.
+    if: ${{ !cancelled() }}
     needs: [plan, example-lock-check, lint, public-declarations, chromium, firefox, coverage]
     runs-on: ubuntu-latest
     timeout-minutes: 3

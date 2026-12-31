@@ -205,7 +205,7 @@ function verify(workflows) {
     /verify-browser-coverage-ci\.cjs coverage-reports "\$COVERAGE_KIND" "\$COVERAGE_MODE"/
   );
   const lane = jobs['ci-lane-result'];
-  assert.equal(lane.if, 'always()');
+  assert.equal(lane.if, '${{ !cancelled() }}');
   assert.deepEqual(lane.needs, [
     'plan',
     'example-lock-check',
@@ -398,6 +398,9 @@ test('workflow guards reject lost shards, skipped consumers and missing UMD chec
     },
     value => {
       value.main.jobs['ci-lane-result'].needs.pop();
+    },
+    value => {
+      value.main.jobs['ci-lane-result'].if = 'always()';
     },
     value => {
       value.main.jobs['public-declarations'].steps.find(
