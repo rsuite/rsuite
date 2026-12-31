@@ -1,6 +1,6 @@
-import { useCallback, useLayoutEffect, useState, RefObject } from 'react';
+import { useCallback, useState, RefObject } from 'react';
 import isEqual from 'lodash/isEqual';
-import { useElementResize } from '@/internals/hooks';
+import { useElementResize, useIsomorphicLayoutEffect } from '@/internals/hooks';
 
 interface UseIndicatorPositionProps {
   containerRef: RefObject<HTMLDivElement | null>;
@@ -56,7 +56,7 @@ const useIndicatorPosition = ({
   }, [containerRef, activeIndex, indicator]);
 
   // Update position when active item or data changes
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     updatePosition();
   }, [updatePosition, data]);
 

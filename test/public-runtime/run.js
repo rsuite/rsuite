@@ -181,8 +181,12 @@ async function main() {
     );
     if (run.stdout) process.stdout.write(run.stdout);
     if (run.stderr) process.stderr.write(run.stderr);
-    console.log('react' + major + ': ' + (run.status === 0 && !run.error ? 'PASS' : 'FAIL'));
-    if (run.status !== 0 || run.error) failures++;
+    const passed =
+      run.status === 0 &&
+      !run.error &&
+      !run.stderr?.includes('useLayoutEffect does nothing on the server');
+    console.log('react' + major + ': ' + (passed ? 'PASS' : 'FAIL'));
+    if (!passed) failures++;
   }
   process.exitCode = failures ? 1 : 0;
 }

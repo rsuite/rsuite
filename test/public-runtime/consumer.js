@@ -284,6 +284,14 @@ function fixtures(api) {
       ]
     },
     {
+      name: 'SegmentedControl renders its selected radio without measuring layout',
+      element: h(api.Root.SegmentedControl, {
+        data: [{ value: 1, label: 'One' }],
+        defaultValue: 1
+      }),
+      expected: [/role="radiogroup"/, /type="radio"/, /checked=""/, />One<\/span>/]
+    },
+    {
       name: 'SelectPicker preserves the raw zero selection',
       element: h(api.SelectPicker.default, {
         data: [{ value: 0, label: 'Zero option' }],
