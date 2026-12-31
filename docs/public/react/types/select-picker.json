@@ -35,9 +35,9 @@
         "description": "Sets the rendering container"
       },
       "data": {
-        "type": "[Option][item][]",
+        "type": "readonly [Option][item][]",
         "isRequired": true,
-        "description": "The data for the component"
+        "description": "Options. Supports readonly arrays and `as const`."
       },
       "defaultValue": {
         "type": "[Value][value]",
