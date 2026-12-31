@@ -7,18 +7,30 @@ import { TreeNode, TreeNodeMap } from '@/internals/Tree/types';
 import { formatNodeRefKey } from '../Tree/utils';
 
 /**
+ * Retrieves the flattened nodes of the direct children of a given parent node.
+ */
+function getChildNodes(nodes: TreeNodeMap, parentRefKey: string, childrenKey: string) {
+  const children = nodes[parentRefKey]?.[childrenKey];
+
+  if (!Array.isArray(children)) {
+    return [];
+  }
+
+  return children
+    .map((child: TreeNode) => nodes[child.refKey as string])
+    .filter(item => item?.parent?.refKey === parentRefKey);
+}
+
+/**
  * Retrieves the children of a given parent node from a flattened node map.
  * Filters out uncheckable children.
  * Note: Does NOT filter disabled children - disabled children are still considered in check state calculations
  */
-function getChildrenByFlattenNodes(nodes: TreeNodeMap, parent: TreeNode) {
-  if (!isNil(parent.refKey) && isNil(nodes[parent.refKey])) {
+function getChildrenByFlattenNodes(nodes: TreeNodeMap, parent: TreeNode, childrenKey: string) {
+  if (isNil(parent.refKey)) {
     return [];
   }
-  return Object.values(nodes).filter(
-    (item: TreeNode) =>
-      item?.parent?.refKey === parent.refKey && item.refKey && !nodes[item.refKey].uncheckable
-  );
+  return getChildNodes(nodes, parent.refKey, childrenKey).filter(item => !item.uncheckable);
 }
 
 /**
@@ -39,7 +51,7 @@ export function isEveryChildChecked(
     return false;
   }
 
-  const children = getChildrenByFlattenNodes(nodes, parent);
+  const children = getChildrenByFlattenNodes(nodes, parent, childrenKey);
 
   if (!children.length) {
     return nodes[parent.refKey].check ?? false;
@@ -81,7 +93,7 @@ export function isSomeChildChecked(
   if (!isNil(parent.refKey) && isNil(nodes[parent.refKey])) {
     return false;
   }
-  const children = getChildrenByFlattenNodes(nodes, parent);
+  const children = getChildrenByFlattenNodes(nodes, parent, childrenKey);
   return children.some(child => {
     // Skip disabled children
     const isDisabled = getDisabledState(nodes, child, { disabledItemValues, valueKey });
@@ -110,21 +122,15 @@ export function isAllSiblingNodeUncheckable(
   node: TreeNode,
   nodes: TreeNodeMap,
   uncheckableItemValues: (string | number)[],
-  valueKey: string
+  valueKey: string,
+  childrenKey: string
 ): boolean {
-  const list: TreeNode[] = [];
-  const parentNodeRefKey = node.parent ? node.parent.refKey : '';
+  const parentRefKey = node.parent?.refKey;
+  const siblings = parentRefKey
+    ? getChildNodes(nodes, parentRefKey, childrenKey)
+    : Object.values(nodes).filter(item => isNil(item.parent?.refKey));
 
-  Object.keys(nodes).forEach((refKey: string) => {
-    const curNode = nodes[refKey];
-    if (isNil(node.parent) && isNil(curNode.parent)) {
-      list.push(curNode);
-    } else if (curNode.parent?.refKey === parentNodeRefKey) {
-      list.push(curNode);
-    }
-  });
-
-  return list.every(node => isNodeUncheckable(node, { uncheckableItemValues, valueKey }));
+  return siblings.every(node => isNodeUncheckable(node, { uncheckableItemValues, valueKey }));
 }
 
 /**
