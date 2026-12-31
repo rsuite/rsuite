@@ -225,6 +225,66 @@ describe.each([false, true])('Typing an hour next to AM/PM (controlled=%s)', con
   });
 });
 
+describe.each(['single', 'start', 'end'])('Controlled hour entry in %s', kind => {
+  function setup(initial: Date | null, format = 'hh:mm aa') {
+    const onChange = vi.fn();
+    const end = kind === 'end';
+    const offset = end ? format.length + 3 : 0;
+    const field = (date: Date | null) =>
+      kind === 'single' ? (
+        <DateInput format={format} value={date} onChange={onChange} />
+      ) : (
+        <DateRangeInput
+          format={format}
+          value={end ? [at(0), date] : [date, at(18)]}
+          onChange={onChange}
+        />
+      );
+    const { rerender } = render(field(initial));
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => input.focus());
+    select(input, offset);
+    const lastDate = (): Date => {
+      const value = onChange.mock.lastCall![0];
+      return Array.isArray(value) ? value[end ? 1 : 0] : value;
+    };
+    return { input, offset, lastDate, update: (date: Date | null) => rerender(field(date)) };
+  }
+
+  it('Should discard the accepted first digit when the parent restores the original hour', () => {
+    const { input, offset, lastDate, update } = setup(at(9));
+    press(input, ['1']);
+    update(lastDate());
+    expect(input.value.slice(offset, offset + 8)).toBe('01:30 AM');
+
+    update(at(9));
+    select(input, offset);
+    press(input, ['5']);
+    expect(lastDate()).toEqual(at(5));
+  });
+
+  it('Should start a new hour when the parent clears an accepted digit', () => {
+    const { input, offset, lastDate, update } = setup(null, 'hh aa');
+    press(input, ['1']);
+    update(lastDate());
+    expect(input.value.slice(offset, offset + 5)).toBe('01 AM');
+
+    update(null);
+    select(input, offset);
+    press(input, ['5']);
+    expect(lastDate().getHours()).toBe(5);
+  });
+
+  it('Should keep the first digit if the parent rejects it and rerenders the same hour', () => {
+    const { input, lastDate, update } = setup(at(15));
+    press(input, ['1']);
+    expect(lastDate()).toEqual(at(13));
+    update(at(15));
+    press(input, ['1']);
+    expect(lastDate()).toEqual(at(23));
+  });
+});
+
 it('Should keep PM when the parent rejects clearing the hour and the first digit', () => {
   const onChange = vi.fn();
   render(<DateInput format="hh:mm aa" value={at(15)} onChange={onChange} />);

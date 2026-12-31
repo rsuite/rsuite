@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isValid } from '@/internals/utils/date';
 import { validateDateTime } from '../utils';
 import useFieldCursor from './useFieldCursor';
 
@@ -18,7 +19,11 @@ function appendDigit(fieldName: string, value: number | null, digit: number) {
  * Resolves a typed digit to the number entered in the field and the value to store for it.
  * They differ only for a 12-hour field displayed together with AM/PM.
  */
-export default function useDigitEntry<V>(formatStr: string, value: V, focused: boolean) {
+export default function useDigitEntry(
+  formatStr: string,
+  value: Date | null | undefined,
+  focused: boolean
+) {
   const { isMoveCursor, isResetValue, increment, reset } = useFieldCursor(formatStr, value);
   const pendingHour = useRef<{ digit: number; stored: number; initial: number | null } | null>(
     null
@@ -27,6 +32,15 @@ export default function useDigitEntry<V>(formatStr: string, value: V, focused: b
   useEffect(() => {
     pendingHour.current = null;
   }, [formatStr, focused]);
+
+  // Rejecting a digit leaves the controlled hour unchanged. Once the parent
+  // accepts it, restoring the previous hour or clearing it starts a new entry.
+  const controlledHour = value && isValid(value) ? value.getHours() : null;
+  useEffect(() => {
+    if (pendingHour.current?.stored !== controlledHour) {
+      pendingHour.current = null;
+    }
+  }, [controlledHour]);
 
   const resolveDigit = ({ pattern, field, digit }: DigitEntryOptions) => {
     if (pattern !== 'h' || !formatStr.includes('a')) {

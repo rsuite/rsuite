@@ -84,7 +84,7 @@ const DateRangeInput = React.forwardRef((props: DateRangeInputProps, ref) => {
   const [focused, focusEventProps] = useIsFocused({ onBlur, onFocus });
   const { resolveDigit, isMoveCursor, increment, reset } = useDigitEntry(
     formatStr,
-    valueProp,
+    valueProp?.[dateType === DateType.Start ? 0 : 1],
     focused
   );
 
