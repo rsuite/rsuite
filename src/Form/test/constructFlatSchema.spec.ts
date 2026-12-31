@@ -111,6 +111,25 @@ describe('constructFlatSchema', () => {
     expect((await model.checkAsync(invalid)).groups?.hasError).toBe(true);
   });
 
+  it('reads a homogeneous parent only once per schema for sibling positional rules', () => {
+    let reads = 0;
+    const row = { names: ['', 'Ada'], tags: ['', 'A'] };
+    const groups = [row];
+    Object.defineProperty(groups, 0, {
+      get() {
+        reads++;
+        return row;
+      }
+    });
+    const rules = { 'groups[0].names[1]': type1, 'groups[0].tags[1]': type1 };
+
+    constructFlatSchema(rules, { groups });
+    expect(reads).toBe(1);
+
+    constructFlatSchema(rules, { groups });
+    expect(reads).toBe(2);
+  });
+
   it('keeps positional rules at high indices during sync and async validation', async () => {
     const index = 150_000;
     const items: string[] = [];

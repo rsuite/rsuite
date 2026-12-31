@@ -15,12 +15,16 @@ export function constructFlatSchema(schema, formValue?: unknown) {
     });
   });
   function convertShapeToSchema(shape, result, getValues: () => unknown[], internal?: boolean) {
+    // Sibling positional rules can share the same parent rows for this build.
+    let values: unknown[] | undefined;
     Object.keys(shape).forEach(key => {
       const currentShape = shape[key];
       // Only positional arrays need data to size their tuple. Defer walking
       // parent rows until we encounter one, even under a homogeneous array.
-      const getFieldValues = () =>
-        getValues().map(value => (value as Record<string, unknown> | undefined)?.[key]);
+      const getFieldValues = () => {
+        values ??= getValues();
+        return values.map(value => (value as Record<string, unknown> | undefined)?.[key]);
+      };
 
       if (Array.isArray(currentShape)) {
         const getRule = (rule, getItems: () => unknown[]) =>
