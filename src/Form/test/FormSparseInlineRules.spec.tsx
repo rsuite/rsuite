@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { StringType } from 'schema-typed';
 import Form from '../Form';
 import type { FormInstance } from '../hooks/useFormRef';
@@ -90,4 +90,25 @@ it('checks individual fields in a large array with positional rules', async () =
       errorMessage: 'Required value'
     });
   });
+});
+
+it('does not read unrelated rows when validating a field next to a homogeneous array', async () => {
+  const ref = React.createRef<FormInstance>();
+  const rule = StringType().isRequired();
+  const readSecondRow = vi.fn(() => ({ label: 'second' }));
+  const rows = [{ label: 'first' }];
+  Object.defineProperty(rows, 1, { get: readSecondRow });
+
+  render(
+    <Form ref={ref} nestedField checkTrigger="none" formValue={{ rows, other: 'valid' }}>
+      <Form.Control name="rows[0].label" rule={rule} />
+      <Form.Control name="other" rule={rule} />
+    </Form>
+  );
+
+  await act(async () => {
+    expect(ref.current!.checkForField('other')).toBe(true);
+    expect(await ref.current!.checkForFieldAsync('other')).toMatchObject({ hasError: false });
+  });
+  expect(readSecondRow).not.toHaveBeenCalled();
 });

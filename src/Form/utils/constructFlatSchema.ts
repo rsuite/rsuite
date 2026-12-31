@@ -14,30 +14,26 @@ export function constructFlatSchema(schema, formValue?: unknown) {
       primitiveType: true
     });
   });
-  function convertShapeToSchema(shape, result, values: unknown[], internal?: boolean) {
+  function convertShapeToSchema(shape, result, getValues: () => unknown[], internal?: boolean) {
     Object.keys(shape).forEach(key => {
       const currentShape = shape[key];
-      const fieldValues = values.map(
-        value => (value as Record<string, unknown> | undefined)?.[key]
-      );
-      if (Array.isArray(currentShape)) {
-        const arrays = fieldValues.filter(Array.isArray);
-        const homogeneous = currentShape.length === 1;
-        const getRule = (rule, index: number) =>
-          rule.primitiveType
-            ? rule.schema
-            : convertShapeToSchema(
-                rule,
-                {},
-                homogeneous ? arrays.flat() : arrays.map(array => array[index]),
-                true
-              );
+      // Only positional arrays need data to size their tuple. Defer walking
+      // parent rows until we encounter one, even under a homogeneous array.
+      const getFieldValues = () =>
+        getValues().map(value => (value as Record<string, unknown> | undefined)?.[key]);
 
-        if (homogeneous) {
-          result[key] = ArrayType().of(getRule(currentShape[0], 0));
+      if (Array.isArray(currentShape)) {
+        const getRule = (rule, getItems: () => unknown[]) =>
+          rule.primitiveType ? rule.schema : convertShapeToSchema(rule, {}, getItems, true);
+
+        if (currentShape.length === 1) {
+          result[key] = ArrayType().of(
+            getRule(currentShape[0], () => getFieldValues().filter(Array.isArray).flat())
+          );
           return;
         }
 
+        const arrays = getFieldValues().filter(Array.isArray);
         // schema-typed uses this same tuple for field lookup and both validators.
         // Populate it in place to avoid passing one argument per row to of().
         const arrayType = ArrayType().of();
@@ -49,7 +45,7 @@ export function constructFlatSchema(schema, formValue?: unknown) {
           );
           rules.fill(MixedType());
           currentShape.forEach((rule, index) => {
-            rules[index] = getRule(rule, index);
+            rules[index] = getRule(rule, () => arrays.map(array => array[index]));
           });
         }
         result[key] = arrayType;
@@ -57,12 +53,12 @@ export function constructFlatSchema(schema, formValue?: unknown) {
         if (currentShape.primitiveType) {
           result[key] = currentShape.schema;
         } else {
-          result[key] = convertShapeToSchema(currentShape, {}, fieldValues, true);
+          result[key] = convertShapeToSchema(currentShape, {}, getFieldValues, true);
         }
       }
     });
     return internal ? ObjectType().shape(result) : result;
   }
 
-  return convertShapeToSchema(shape, {}, [formValue]);
+  return convertShapeToSchema(shape, {}, () => [formValue]);
 }
