@@ -99,7 +99,7 @@
 | autoLoading | boolean `(false)`                                    | 在 onClick 返回的 Promise 完成前显示加载状态 | ![][6.3.0] |
 | onClickError | (error: unknown, event) => void                      | 处理自动加载期间抛出的错误或被拒绝的 Promise | ![][6.3.0] |
 | loading     | boolean                                              | 按钮可以显示加载指示器     |            |
-| onToggle    | (event: React.MouseEvent, active: boolean) => void   | 切换状态时的回调           | ![][6.0.0] |
+| onToggle    | (active: boolean, event: React.MouseEvent) => void   | 切换状态时的回调           | ![][6.0.0] |
 | size        | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                | 设置按钮尺寸               |            |
 | startIcon   | ReactNode                                            | 在按钮文字之前显示一个图标 |            |
 | toggleable  | boolean                                              | 可切换状态                 | ![][6.0.0] |
