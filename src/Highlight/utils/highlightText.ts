@@ -13,7 +13,11 @@ export function highlightText(
     return text;
   }
 
-  const queries = Array.isArray(query) ? query : [query];
+  const queries = (Array.isArray(query) ? query : [query]).filter(Boolean);
+
+  if (queries.length === 0) {
+    return text;
+  }
 
   const regx = new RegExp(queries.map(q => getSafeRegExpString(q)).join('|'), 'ig');
   const texts: React.ReactNode[] = [];
