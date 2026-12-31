@@ -199,6 +199,81 @@ describe('Uploader pending shouldUpload approvals', () => {
     test.expectNoUpload();
   });
 
+  it.each(['finished', 'error', 'uploading'] as const)(
+    'respects a keyless controlled change from inited to %s and back',
+    status => {
+      const file = { ...createFile(), fileKey: undefined };
+      const test = setup({ controlled: true, file, start: false, shouldUpload: () => true });
+      test.setFiles([{ ...file, status, url: status === 'finished' ? '/stored.txt' : undefined }]);
+      test.start();
+      test.expectNoUpload();
+      expect(test.shouldUpload).not.toHaveBeenCalled();
+
+      test.setFiles([{ ...file }]);
+      test.start();
+      expect(requests).toHaveLength(1);
+      test.finishRequests();
+    }
+  );
+
+  it('keeps an active local request through a controlled reset and ignores stale props after completion', () => {
+    const file = { ...createFile(), fileKey: undefined };
+    const test = setup({ controlled: true, file, shouldUpload: () => true });
+    test.setFiles([{ ...file, status: 'uploading' }]);
+    test.setFiles([{ ...file }]);
+    test.start();
+    expect(requests).toHaveLength(1);
+    test.finishRequests();
+    test.setFiles([{ ...file }]);
+    test.start();
+    expect(requests).toHaveLength(1);
+    expect(test.onCompletion).toHaveBeenCalledOnce();
+  });
+
+  it.each([{ status: 'finished' }, { url: '/stored.txt' }] as const)(
+    'discards pending approval when the parent supplies %j',
+    async change => {
+      const file = { ...createFile(), status: undefined };
+      const test = setup({ controlled: true, file });
+      test.setFiles([{ ...file, ...change }]);
+      await test.approval.resolve(true);
+      test.expectNoUpload();
+      expect(test.onCompletion).toHaveBeenCalledOnce();
+      test.nextBatch();
+      expect(test.onCompletion).toHaveBeenCalledTimes(2);
+    }
+  );
+
+  it('cancels only the removed keyless duplicate when two entries share one blob', async () => {
+    const retained = deferred();
+    const removed = deferred();
+    const file = { ...createFile(), fileKey: undefined, status: undefined };
+    const test = setup({
+      controlled: true,
+      start: false,
+      shouldUpload: vi
+        .fn()
+        .mockReturnValueOnce(retained.promise)
+        .mockReturnValueOnce(removed.promise)
+    });
+    test.setFiles([file, { ...file }]);
+    test.start();
+    const [first, second] = test.shouldUpload.mock.calls.map(([item]) => item.fileKey);
+    expect(first).not.toBe(second);
+
+    test.setFiles([{ ...file }]);
+    await removed.resolve(true);
+    test.expectNoUpload();
+    expect(test.onCompletion).not.toHaveBeenCalled();
+    await retained.resolve(true);
+    test.finishRequests();
+    expect(test.onUpload.mock.calls.map(([item]) => item.fileKey)).toEqual([first]);
+    expect(test.onCompletion).toHaveBeenCalledExactlyOnceWith(
+      [expect.objectContaining({ fileKey: first })],
+      [expect.objectContaining({ fileKey: second })]
+    );
+  });
+
   it('keeps manual approvals independent and skips them when auto-uploading a new file', async () => {
     const first = deferred();
     const second = deferred();
@@ -231,6 +306,7 @@ describe('Uploader pending shouldUpload approvals', () => {
     await first.resolve(true);
     test.finishRequests();
     expect(test.onCompletion).not.toHaveBeenCalled();
+    test.setFiles([{ ...file }]);
     await second.resolve(true);
     test.finishRequests();
     expect(requests).toHaveLength(3);

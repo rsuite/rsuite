@@ -1,4 +1,11 @@
-import React, { useCallback, useRef, useImperativeHandle, useReducer, useEffect } from 'react';
+import React, {
+  useCallback,
+  useRef,
+  useImperativeHandle,
+  useReducer,
+  useEffect,
+  useMemo
+} from 'react';
 import find from 'lodash/find';
 import FileItem from './UploadFileItem';
 import Plaintext from '@/internals/Plaintext';
@@ -203,17 +210,30 @@ const createFile = (file: FileType) => {
 const canRequestUpload = ({ status, blobFile, url }: FileType) =>
   status === 'inited' || (status === undefined && !url && blobFile != null);
 
-const matchesControlledFile = (file: FileType, queued: FileType) =>
-  file.blobFile === queued.blobFile &&
-  (file.fileKey != null
-    ? file.fileKey === queued.fileKey
-    : file.blobFile != null && file.name === queued.name);
+// Assign each generated key once, reserving explicit keys even when they appear later.
+// Approvals and the rendered queue must agree on which duplicate was retained.
+function assignFileKeys(files: FileType[], queued: FileType[]) {
+  const claimed = new Set(files.map(file => file.fileKey));
+  return files.map(file => {
+    if (file.fileKey != null) return file;
+
+    const previous =
+      file.blobFile &&
+      queued.find(
+        item =>
+          item.blobFile === file.blobFile && item.name === file.name && !claimed.has(item.fileKey)
+      );
+    const fileKey = previous?.fileKey ?? guid();
+    claimed.add(fileKey);
+    return { ...file, fileKey };
+  });
+}
 
 type ActionType =
   | { type: 'push'; files: FileType[] }
   | { type: 'remove'; fileKey: string | number }
   | { type: 'updateFile'; file: FileType }
-  | { type: 'init'; files: FileType[] };
+  | { type: 'init'; files: FileType[]; reset: Set<FileType['fileKey']> };
 
 function fileListReducer(files: FileType[], action: ActionType) {
   switch (action.type) {
@@ -236,28 +256,14 @@ function fileListReducer(files: FileType[], action: ActionType) {
       });
 
     // Initialization file list
-    case 'init': {
-      // Reuse generated keys across controlled renders without claiming another item's key.
-      const claimedKeys = new Set(action.files?.map(file => file.fileKey));
-      return (
-        action.files?.map(file => {
-          const previous = files.find(
-            f =>
-              matchesControlledFile(file, f) &&
-              (file.fileKey != null || !claimedKeys.has(f.fileKey))
-          );
-          if (!previous) return createFile(file);
-          claimedKeys.add(previous.fileKey);
-          // Controlled metadata can change while this file's upload is in progress.
-          return {
-            ...file,
-            fileKey: previous.fileKey,
-            status: previous.status ?? file.status,
-            progress: previous.progress
-          };
-        }) || []
-      );
-    }
+    case 'init':
+      return action.files.map(file => {
+        const previous = files.find(
+          item => item.fileKey === file.fileKey && item.blobFile === file.blobFile
+        );
+        if (!previous || action.reset.has(file.fileKey)) return createFile(file);
+        return { ...file, status: previous.status ?? file.status, progress: previous.progress };
+      });
     default:
       throw new Error();
   }
@@ -354,10 +360,16 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
     completed: [],
     failed: []
   });
-  const { registerRequest, finishRequest, isActiveRequest, isUploaderActive, cancelRequests } =
-    useUploadRequests(count => {
-      uploadingCount.current -= count;
-    });
+  const {
+    registerRequest,
+    finishRequest,
+    isActiveRequest,
+    isUploaderActive,
+    cancelRequests,
+    hasRequest
+  } = useUploadRequests(count => {
+    uploadingCount.current -= count;
+  });
 
   const [fileList, dispatch] = useFileList(fileListProp || defaultFileList);
   const { registerFile, requestFocus, completeFocusRequest } = useFileActionFocus({
@@ -380,15 +392,28 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
       uploadingCount.current -= count;
     });
 
+  const controlledFiles = useMemo(
+    () =>
+      fileListProp === undefined ? undefined : assignFileKeys(fileListProp ?? [], fileList.current),
+    [fileListProp, fileList]
+  );
+  const previousStatuses = useRef(new Map<FileType['fileKey'], FileType['status']>());
+
   const isFileQueued = useEventCallback((file: FileType) => {
-    if (typeof fileListProp === 'undefined') {
+    if (!controlledFiles) {
       return fileList.current.some(queued => queued.fileKey === file.fileKey);
     }
 
-    return fileListProp?.some(queued => matchesControlledFile(queued, file));
+    // Another start can have changed the local transfer state while approval was pending.
+    return controlledFiles.some(
+      queued =>
+        queued.fileKey === file.fileKey &&
+        queued.blobFile === file.blobFile &&
+        canRequestUpload(queued)
+    );
   });
 
-  const cancelRemovedApprovals = useEventCallback(() => {
+  const cancelStaleApprovals = useEventCallback(() => {
     const canceledFiles = cancelApprovals(file => !isFileQueued(file));
     if (canceledFiles.length) {
       uploadResults.current.failed.push(...canceledFiles);
@@ -397,12 +422,21 @@ const Uploader = forwardRef<'div', UploaderProps>((props, ref) => {
   });
 
   useEffect(() => {
-    if (typeof fileListProp !== 'undefined') {
-      cancelRemovedApprovals();
-      // Force reset fileList in reducer, when `fileListProp` is updated
-      dispatch({ type: 'init', files: fileListProp });
+    const previous = previousStatuses.current;
+    previousStatuses.current = new Map(
+      controlledFiles?.map(file => [file.fileKey, file.status] as const)
+    );
+    if (controlledFiles) {
+      cancelStaleApprovals();
+      // Stale props must not restart a local transfer or undo its completion.
+      const reset = new Set<FileType['fileKey']>();
+      controlledFiles.forEach(file => {
+        const changed = previous.has(file.fileKey) && previous.get(file.fileKey) !== file.status;
+        if (changed && !hasRequest(file)) reset.add(file.fileKey);
+      });
+      dispatch({ type: 'init', files: controlledFiles, reset });
     }
-  }, [cancelRemovedApprovals, dispatch, fileListProp]);
+  }, [cancelStaleApprovals, controlledFiles, dispatch, hasRequest]);
 
   const updateFileStatus = useCallback(
     (nextFile: FileType) => {

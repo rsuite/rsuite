@@ -11,6 +11,12 @@ export default function useUploadRequests(onUnmount: (count: number) => void) {
   }, []);
   const finishRequest = useCallback((xhr: XMLHttpRequest) => requests.current.delete(xhr), []);
   const isActiveRequest = useCallback((xhr: XMLHttpRequest) => requests.current.has(xhr), []);
+  const hasRequest = useCallback((file: FileType) => {
+    for (const item of requests.current.values()) {
+      if (item.fileKey === file.fileKey && item.blobFile === file.blobFile) return true;
+    }
+    return false;
+  }, []);
   const isUploaderActive = useCallback(() => active.current, []);
   const cancelRequests = useCallback((shouldCancel: (file: FileType) => boolean) => {
     const canceled = [...requests.current].filter(([, file]) => shouldCancel(file));
@@ -29,5 +35,12 @@ export default function useUploadRequests(onUnmount: (count: number) => void) {
     };
   }, [cancelOnUnmount]);
 
-  return { registerRequest, finishRequest, isActiveRequest, isUploaderActive, cancelRequests };
+  return {
+    registerRequest,
+    finishRequest,
+    isActiveRequest,
+    isUploaderActive,
+    cancelRequests,
+    hasRequest
+  };
 }
