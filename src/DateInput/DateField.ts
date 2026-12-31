@@ -125,7 +125,7 @@ export const useDateField = (format: string, localize: Locale['localize'], date?
         } else {
           value = 'aa';
         }
-      } else if (pattern === 'hh' && typeof value === 'number') {
+      } else if (pattern[0] === 'h' && typeof value === 'number') {
         value = value === 0 ? 12 : value > 12 ? value - 12 : value;
       }
 
