@@ -6,10 +6,11 @@ import useIsFocused from './hooks/useIsFocused';
 import useFieldCursor from './hooks/useFieldCursor';
 import useSelectedState from './hooks/useSelectedState';
 import useDateInputSelection from './hooks/useDateInputSelection';
+import useDigitEntry from './hooks/useDigitEntry';
 import { useControlled, useEventCallback, useCustom } from '@/internals/hooks';
 import { forwardRef, mergeRefs } from '@/internals/utils';
 import { isValid } from '@/internals/utils/date';
-import { getInputSelectedState, validateDateTime } from './utils';
+import { getInputSelectedState } from './utils';
 import type { FormControlBaseProps } from '@/internals/types';
 
 export interface DateInputProps
@@ -81,6 +82,8 @@ const DateInput = forwardRef<typeof Input, DateInputProps>((props, ref) => {
     }),
     [dateField, dateString, formatStr, dateLocale]
   );
+
+  const resolveDigit = useDigitEntry(formatStr);
 
   const { setSelectionRange, resolveKeyboardSelection, invalidate } =
     useDateInputSelection(inputRef);
@@ -171,22 +174,20 @@ const DateInput = forwardRef<typeof Input, DateInputProps>((props, ref) => {
       if (currentState.selectedPattern !== selectedState.selectedPattern) reset();
 
       const field = getDateField(pattern);
-      const value = parseInt(key, 10);
-      const padValue = parseInt(`${field.value || ''}${key}`, 10);
+      const { typedValue, storedValue } = resolveDigit({
+        pattern,
+        field,
+        digit: parseInt(key, 10),
+        isFirstDigit: isResetValue(),
+        date: value
+      });
 
-      let newValue = value;
-
-      if (validateDateTime(field.name, padValue) && !isResetValue()) {
-        // Check if the value entered by the user is a valid date
-        newValue = padValue;
-      }
-
-      setDateField(pattern, newValue, date => handleChange(date, event));
+      setDateField(pattern, storedValue, date => handleChange(date, event));
 
       // The currently selected month will be retained as a parameter of getInputSelectedState,
       // but if the user enters a month, the month value will be replaced with the value entered by the user.
-      const selectedMonth = pattern === 'M' ? newValue : dateField.month;
-      const nextDateString = toDateString(field.name, newValue);
+      const selectedMonth = pattern === 'M' ? typedValue : dateField.month;
+      const nextDateString = toDateString(field.name, storedValue);
       const nextState = getInputSelectedState({
         ...keyPressOptions,
         input,
@@ -201,7 +202,7 @@ const DateInput = forwardRef<typeof Input, DateInputProps>((props, ref) => {
       increment();
 
       // If the field is full value, move the cursor to the next field
-      if (isMoveCursor(newValue, pattern) && currentState.selectionEnd !== dateString.length) {
+      if (isMoveCursor(typedValue, pattern) && currentState.selectionEnd !== dateString.length) {
         onSegmentChange(event, 'right', nextState, selectedMonth, nextDateString);
       }
     }

@@ -4,7 +4,6 @@ import { isValid } from '@/internals/utils/date';
 import { useStyles, useCustom, useControlled, useEventCallback } from '@/internals/hooks';
 import { mergeRefs } from '@/internals/utils';
 import {
-  validateDateTime,
   useDateInputState,
   useKeyboardInputEvent,
   useIsFocused,
@@ -13,6 +12,7 @@ import {
 } from '../DateInput';
 import { getInputSelectedState, DateType, getDateType, isSwitchDateType } from './utils';
 import useDateInputSelection from '../DateInput/hooks/useDateInputSelection';
+import useDigitEntry from '../DateInput/hooks/useDigitEntry';
 import type { FormControlBaseProps } from '@/internals/types';
 
 type ValueType = [Date | null, Date | null] | null;
@@ -111,6 +111,8 @@ const DateRangeInput = React.forwardRef((props: DateRangeInputProps, ref) => {
     dateType,
     character
   };
+
+  const resolveDigit = useDigitEntry(formatStr);
 
   const { setSelectionRange, resolveKeyboardSelection, invalidate } =
     useDateInputSelection(inputRef);
@@ -230,29 +232,27 @@ const DateRangeInput = React.forwardRef((props: DateRangeInputProps, ref) => {
       if (currentState.selectedPattern !== selectedState.selectedPattern) reset();
 
       const field = getActiveState().getDateField(pattern);
-      const value = parseInt(key, 10);
-      const padValue = parseInt(`${field.value || ''}${key}`, 10);
+      const { typedValue, storedValue } = resolveDigit({
+        pattern,
+        field,
+        digit: parseInt(key, 10),
+        isFirstDigit: isResetValue(),
+        date: value?.[dateType === DateType.Start ? 0 : 1]
+      });
 
-      let newValue = value;
-
-      // Check if the value entered by the user is a valid date
-      if (validateDateTime(field.name, padValue) && !isResetValue()) {
-        newValue = padValue;
-      }
-
-      getActiveState().setDateField(pattern, newValue, date => handleChange(date, event));
+      getActiveState().setDateField(pattern, storedValue, date => handleChange(date, event));
 
       // The currently selected month will be retained as a parameter of getInputSelectedState,
       // but if the user enters a month, the month value will be replaced with the value entered by the user.
-      const selectedMonth = pattern === 'M' ? newValue : getActiveState().dateField.month;
+      const selectedMonth = pattern === 'M' ? typedValue : getActiveState().dateField.month;
       const nextDateString =
         dateType === DateType.Start
-          ? startDateState.toDateString(field.name, newValue) +
+          ? startDateState.toDateString(field.name, storedValue) +
             character +
             endDateState.toDateString()
           : startDateState.toDateString() +
             character +
-            endDateState.toDateString(field.name, newValue);
+            endDateState.toDateString(field.name, storedValue);
       const nextState = getInputSelectedState({
         ...keyPressOptions,
         input,
@@ -267,7 +267,7 @@ const DateRangeInput = React.forwardRef((props: DateRangeInputProps, ref) => {
       increment();
 
       // If the field is full value, move the cursor to the next field
-      if (isMoveCursor(newValue, pattern) && currentState.selectionEnd !== renderedValue.length) {
+      if (isMoveCursor(typedValue, pattern) && currentState.selectionEnd !== renderedValue.length) {
         onSegmentChange(event, 'right', nextState, selectedMonth, nextDateString);
       }
     }
