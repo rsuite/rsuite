@@ -122,6 +122,29 @@ export type ListboxComponent = React.ForwardRefExoticComponent<ListboxProps> & {
   <Multiple = false>(props: ListboxProps<Multiple>): any;
 };
 
+/**
+ * Options are keyed by `value`, so a repeated value needs a key of its own, otherwise
+ * React reuses the wrong row when the list changes, e.g. after a group is folded.
+ * A value that appears once keeps its key; repeats move to their own namespace so a
+ * generated key can never match another option's value, such as "a#1".
+ */
+function getOptionKeyForItem(
+  value: unknown,
+  index: number,
+  occurrences: Map<string, number>
+): string | number {
+  if (!isString(value) && !isNumber(value)) {
+    return index;
+  }
+
+  const key = getOptionKey(value);
+  const occurrence = occurrences.get(key) ?? 0;
+
+  occurrences.set(key, occurrence + 1);
+
+  return occurrence === 0 ? key : `duplicate:${occurrence}:${key}`;
+}
+
 const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<any>>(
   (props, ref) => {
     const {
@@ -251,6 +274,9 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
         })
       : data;
     const rowCount = filteredItems.length;
+    // Counts repeated values as the plain list renders its options. A virtualized row is
+    // its own component, so it keeps the per-row key and no pass over the data is needed.
+    const optionKeyOccurrences = new Map<string, number>();
 
     const focusItemIndex =
       scrollToFocus && virtualized && focusItemValue != null
@@ -303,9 +329,6 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
         throw Error(`labelKey "${labelKey}" is not defined in "data" : ${index}`);
       }
 
-      // Use `value` in keys when If `value` is string or number
-      const itemKey = isString(value) || isNumber(value) ? getOptionKey(value) : index;
-
       //  Render <ListboxGroup> component when `groupBy` is defined
       if (groupable && item[RSUITE_PICKER_GROUP_KEY]) {
         const groupValue = item[KEY_GROUP_TITLE];
@@ -325,6 +348,12 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
       } else if (isUndefined(value) && !isUndefined(item[RSUITE_PICKER_GROUP_KEY])) {
         throw Error(`valueKey "${valueKey}" is not defined in "data" : ${index} `);
       }
+
+      const itemKey = virtualized
+        ? isString(value) || isNumber(value)
+          ? getOptionKey(value)
+          : index
+        : getOptionKeyForItem(value, index, optionKeyOccurrences);
 
       const disabled =
         disabledProp ||
