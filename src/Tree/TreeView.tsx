@@ -176,6 +176,7 @@ const TreeView = forwardRef<'div', TreeViewInnerProps>((props, ref) => {
     [listRef, listProps?.ref]
   );
   const { focusNode, handleItemsRendered: notifyItemsRendered } = useVirtualTreeFocus({
+    virtualized,
     nodes: virtualizedNodes,
     sourceData,
     searchKeyword: searchKeyword ?? keyword,
