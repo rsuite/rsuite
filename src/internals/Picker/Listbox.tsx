@@ -122,6 +122,29 @@ export type ListboxComponent = React.ForwardRefExoticComponent<ListboxProps> & {
   <Multiple = false>(props: ListboxProps<Multiple>): any;
 };
 
+/**
+ * Options are keyed by `value`, so repeated values need a key of their own.
+ * Otherwise React reuses the wrong row when the list changes, e.g. after a group is folded.
+ */
+function getItemKeys(items: InnerOption[], valueKey: string): (string | undefined)[] {
+  const occurrences = new Map<string, number>();
+
+  return items.map(item => {
+    const value = item[valueKey];
+
+    if (!isString(value) && !isNumber(value)) {
+      return undefined;
+    }
+
+    const key = getOptionKey(value);
+    const occurrence = occurrences.get(key) ?? 0;
+
+    occurrences.set(key, occurrence + 1);
+
+    return occurrence === 0 ? key : `${key}#${occurrence}`;
+  });
+}
+
 const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<any>>(
   (props, ref) => {
     const {
@@ -251,6 +274,7 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
         })
       : data;
     const rowCount = filteredItems.length;
+    const itemKeys = getItemKeys(filteredItems, valueKey);
 
     const focusItemIndex =
       scrollToFocus && virtualized && focusItemValue != null
@@ -303,8 +327,8 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
         throw Error(`labelKey "${labelKey}" is not defined in "data" : ${index}`);
       }
 
-      // Use `value` in keys when If `value` is string or number
-      const itemKey = isString(value) || isNumber(value) ? getOptionKey(value) : index;
+      // Keys are unique per rendered row, also when option values repeat.
+      const itemKey = itemKeys[index] ?? index;
 
       //  Render <ListboxGroup> component when `groupBy` is defined
       if (groupable && item[RSUITE_PICKER_GROUP_KEY]) {
