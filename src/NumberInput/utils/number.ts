@@ -1,4 +1,22 @@
 import isNil from 'lodash/isNil';
+
+/**
+ * Expand negative exponents using the number's own digits. The input rejects
+ * exponents and toFixed cannot represent more than 100 decimal places.
+ */
+export function toDecimalString(value: number): string {
+  const text = String(value);
+  const [mantissa, exponent] = text.split('e-');
+
+  if (!exponent) {
+    return text;
+  }
+
+  const sign = value < 0 ? '-' : '';
+  const digits = mantissa.slice(sign.length).replace('.', '');
+  return `${sign}0.${'0'.repeat(Number(exponent) - 1)}${digits}`;
+}
+
 /**
  * Clamp a value within min/max and handle NaN as empty string.
  */
@@ -14,23 +32,7 @@ export function clampValue(value: number | string, min?: number, max?: number): 
   if (typeof min !== 'undefined' && result < min) {
     result = min;
   }
-  return result.toString();
-}
-
-function isNumber(value: string | number) {
-  return /(^-?|^\+?|^\d?)\d*\.\d+$/.test(value + '');
-}
-
-function getDecimalLength(value: number): number {
-  if (isNumber(value)) {
-    return value.toString().split('.')[1].length;
-  }
-  return 0;
-}
-
-export function decimals(...values: number[]): number {
-  const lengths = values.map(getDecimalLength);
-  return Math.max(...lengths);
+  return toDecimalString(result);
 }
 
 export function restoreDecimalSeparator(value: string, decimalSeparator?: string): string {

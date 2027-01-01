@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { useEventCallback } from '@/internals/hooks';
 import { KEY_VALUES } from '@/internals/constants';
-import { clampValue, decimals, restoreDecimalSeparator, toNumber } from '../utils/number';
+import { addStep } from '@/internals/utils/number';
+import { clampValue, restoreDecimalSeparator, toNumber } from '../utils/number';
 import { useWheelHandler } from './useWheelHandler';
 
 export interface UseEventsParams {
@@ -37,14 +38,12 @@ export function useEvents(params: UseEventsParams) {
 
   const onStepUp = useEventCallback((event: React.SyntheticEvent) => {
     const val = toNumber(value || 0, decimalSeparator);
-    const bit = decimals(val, step);
-    onChangeValue(getSafeValue((val + step).toFixed(bit)), event);
+    onChangeValue(getSafeValue(addStep(val, step)), event);
   });
 
   const onStepDown = useEventCallback((event: React.SyntheticEvent) => {
     const val = toNumber(value || 0, decimalSeparator);
-    const bit = decimals(val, step);
-    onChangeValue(getSafeValue((val - step).toFixed(bit)), event);
+    onChangeValue(getSafeValue(addStep(val, -step)), event);
   });
 
   const onKeyDown = useEventCallback((event: React.KeyboardEvent) => {
