@@ -123,26 +123,26 @@ export type ListboxComponent = React.ForwardRefExoticComponent<ListboxProps> & {
 };
 
 /**
- * Options are keyed by `value`, so repeated values need a key of their own.
- * Otherwise React reuses the wrong row when the list changes, e.g. after a group is folded.
+ * Options are keyed by `value`, so a repeated value needs a key of its own, otherwise
+ * React reuses the wrong row when the list changes, e.g. after a group is folded.
+ * A value that appears once keeps its key; repeats move to their own namespace so a
+ * generated key can never match another option's value, such as "a#1".
  */
-function getItemKeys(items: InnerOption[], valueKey: string): (string | undefined)[] {
-  const occurrences = new Map<string, number>();
+function getOptionKeyForItem(
+  value: unknown,
+  index: number,
+  occurrences: Map<string, number>
+): string | number {
+  if (!isString(value) && !isNumber(value)) {
+    return index;
+  }
 
-  return items.map(item => {
-    const value = item[valueKey];
+  const key = getOptionKey(value);
+  const occurrence = occurrences.get(key) ?? 0;
 
-    if (!isString(value) && !isNumber(value)) {
-      return undefined;
-    }
+  occurrences.set(key, occurrence + 1);
 
-    const key = getOptionKey(value);
-    const occurrence = occurrences.get(key) ?? 0;
-
-    occurrences.set(key, occurrence + 1);
-
-    return occurrence === 0 ? key : `${key}#${occurrence}`;
-  });
+  return occurrence === 0 ? key : `duplicate:${occurrence}:${key}`;
 }
 
 const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<any>>(
@@ -274,7 +274,9 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
         })
       : data;
     const rowCount = filteredItems.length;
-    const itemKeys = getItemKeys(filteredItems, valueKey);
+    // Counts repeated values as the plain list renders its options. A virtualized row is
+    // its own component, so it keeps the per-row key and no pass over the data is needed.
+    const optionKeyOccurrences = new Map<string, number>();
 
     const focusItemIndex =
       scrollToFocus && virtualized && focusItemValue != null
@@ -327,9 +329,6 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
         throw Error(`labelKey "${labelKey}" is not defined in "data" : ${index}`);
       }
 
-      // Keys are unique per rendered row, also when option values repeat.
-      const itemKey = itemKeys[index] ?? index;
-
       //  Render <ListboxGroup> component when `groupBy` is defined
       if (groupable && item[RSUITE_PICKER_GROUP_KEY]) {
         const groupValue = item[KEY_GROUP_TITLE];
@@ -349,6 +348,12 @@ const Listbox: ListboxComponent = React.forwardRef<HTMLDivElement, ListboxProps<
       } else if (isUndefined(value) && !isUndefined(item[RSUITE_PICKER_GROUP_KEY])) {
         throw Error(`valueKey "${valueKey}" is not defined in "data" : ${index} `);
       }
+
+      const itemKey = virtualized
+        ? isString(value) || isNumber(value)
+          ? getOptionKey(value)
+          : index
+        : getOptionKeyForItem(value, index, optionKeyOccurrences);
 
       const disabled =
         disabledProp ||
