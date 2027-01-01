@@ -76,3 +76,78 @@ describe('InputPicker with grouped duplicate values', () => {
     ]);
   });
 });
+
+describe('Listbox keys that would collide with a generated key', () => {
+  it('Should fold a group whose value repeats next to a value that looks generated', () => {
+    const data = [
+      { value: 'a', label: 'A first', role: 'One' },
+      { value: 'a', label: 'A second', role: 'One' },
+      { value: 'a#1', label: 'A hashed', role: 'One' },
+      { value: 'b', label: 'B only', role: 'Two' }
+    ];
+
+    render(<Listbox data={getDataGroupBy(data, 'role')} groupBy="role" listItemAs={ListItem} />);
+
+    expect(screen.getAllByRole('option')).toHaveLength(4);
+
+    for (let cycle = 0; cycle < 3; cycle++) {
+      fireEvent.click(screen.getByText('One'));
+      expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual(['B only']);
+      fireEvent.click(screen.getByText('One'));
+      expect(screen.getAllByRole('option')).toHaveLength(4);
+    }
+  });
+});
+
+describe('InputPicker whose option values match a group title', () => {
+  it('Should hide a folded group when valueKey is the grouped field', () => {
+    render(
+      <InputPicker
+        defaultOpen
+        groupBy="role"
+        valueKey="groupTitle"
+        data={[
+          { groupTitle: 'a', label: 'First', role: 'a' },
+          { groupTitle: 'a#1', label: 'Second', role: 'a' },
+          { groupTitle: 'b', label: 'Third', role: 'b' }
+        ]}
+      />
+    );
+
+    expect(screen.getAllByRole('option')).toHaveLength(3);
+
+    for (let cycle = 0; cycle < 3; cycle++) {
+      fireEvent.click(screen.getByText('a'));
+      expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual(['Third']);
+      fireEvent.click(screen.getByText('a'));
+      expect(screen.getAllByRole('option')).toHaveLength(3);
+    }
+  });
+});
+
+describe('Listbox value reads', () => {
+  it('Should not read every option value when a virtualized list moves focus', () => {
+    let reads = 0;
+    const data = Array.from({ length: 1000 }, (_, index) => {
+      const item = { label: `Item ${index}` };
+      Object.defineProperty(item, 'value', {
+        get() {
+          reads++;
+          return index;
+        }
+      });
+      return item as { label: string; value: number };
+    });
+
+    const { rerender } = render(
+      <Listbox data={data} virtualized listItemAs={ListItem} focusItemValue={0} rowHeight={36} />
+    );
+
+    reads = 0;
+    rerender(
+      <Listbox data={data} virtualized listItemAs={ListItem} focusItemValue={1} rowHeight={36} />
+    );
+
+    expect(reads).toBeLessThan(200);
+  });
+});
