@@ -691,6 +691,52 @@ describe('DateRangePicker', () => {
     expect(screen.queryByTestId('daterange-predefined-side')).to.not.exist;
   });
 
+  it('Should pass undefined to dynamic bottom shortcuts until both dates are selected', () => {
+    const onComputeRange = vi.fn((current?: DateRange | null) => {
+      const start = current == null ? new Date(2026, 0, 10) : current[0];
+      return [start, new Date(start.getTime() + 3600000)] as DateRange;
+    });
+
+    const { rerender } = render(
+      <DateRangePicker
+        defaultOpen
+        ranges={[
+          {
+            label: 'One hour',
+            value: onComputeRange
+          }
+        ]}
+      />
+    );
+
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+    expect(screen.getByRole('button', { name: 'One hour' })).to.exist;
+
+    // Pick only the start date (incomplete [Date] selection).
+    onComputeRange.mockClear();
+    fireEvent.click(screen.getAllByRole('gridcell', { name: /15/ })[0]);
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    const completeRange: DateRange = [new Date(2026, 2, 1), new Date(2026, 2, 5)];
+    rerender(
+      <DateRangePicker
+        defaultOpen
+        value={completeRange}
+        ranges={[
+          {
+            label: 'One hour',
+            value: onComputeRange
+          }
+        ]}
+      />
+    );
+
+    expect(onComputeRange).toHaveBeenLastCalledWith(completeRange);
+  });
+
   it('Should focus on the right month', () => {
     const onEnter = vi.fn();
     const { rerender } = render(

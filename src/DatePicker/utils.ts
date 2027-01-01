@@ -6,7 +6,8 @@ import {
   startOfDay,
   endOfDay,
   calendarOnlyProps,
-  startOfToday
+  startOfToday,
+  isValid
 } from '@/internals/utils/date';
 import type { DateOptionPreset } from '@/internals/types';
 import type { InnerRange } from './types';
@@ -36,10 +37,20 @@ export function getDefaultRanges<T extends Date | DateRange>(value: T): InnerRan
   ] as InnerRange<T>[];
 }
 
+const getCallbackCalendarDate = <T extends Date | DateRange>(calendarDate: T): T | undefined => {
+  if (Array.isArray(calendarDate)) {
+    return calendarDate.length === 2 && isValid(calendarDate[0]) && isValid(calendarDate[1])
+      ? calendarDate
+      : undefined;
+  }
+
+  return calendarDate;
+};
+
 const generateRangesIterator =
   <T extends Date | DateRange>({ calendarDate }: Pick<ToolbarProps<T>, 'calendarDate'>) =>
   ({ value, ...rest }: DateOptionPreset<T | null>): InnerRange<T | null> => ({
-    value: typeof value === 'function' ? value(calendarDate) : value,
+    value: typeof value === 'function' ? value(getCallbackCalendarDate(calendarDate)) : value,
     ...rest
   });
 
