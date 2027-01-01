@@ -112,6 +112,7 @@ TimePicker 是一个允许用户选择时间值的组件。
 | preventOverflow | boolean                                                | 防止浮动元素溢出                                   |
 | renderValue     | (date: [Date, Date], format: string) => string         | 自定义渲染值                                       |
 | responsive      | boolean \| string `(true)`                             | 在小屏幕、指定断点或媒体查询匹配时使用抽屉             |
+| showHeader      | boolean `(false)`                                      | 是否在面板顶部显示格式化的时间范围                 |
 | showMeridiem    | boolean                                                | 显示 12 小时制的时间格式                           |
 | size            | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                  | 设置组件尺寸                                       |
 | value           | [Date, Date]                                           | 当前值（受控）                                     |
