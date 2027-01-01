@@ -1,6 +1,7 @@
 import React from 'react';
 import { vi, describe, expect, it } from 'vitest';
 import Toolbar from '../Toolbar';
+import rsEnUS from '@/locales/en_US';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { testStandardProps } from '@test/cases';
 
@@ -92,5 +93,83 @@ describe('DatePicker - Toolbar', () => {
     );
 
     expect(container.firstChild).to.have.style('justify-content', 'flex-end');
+  });
+
+  it('Should keep default range shortcuts when calendarDate is an empty array', () => {
+    render(<Toolbar calendarDate={[]} locale={rsEnUS.DateRangePicker} />);
+
+    expect(screen.getByRole('button', { name: 'Last 7 Days' })).to.exist;
+  });
+
+  it('Should normalize incomplete or invalid range arrays before calling dynamic shortcuts', () => {
+    const onComputeRange = vi.fn(() => null);
+    const start = new Date(2026, 0, 10);
+    const end = new Date(2026, 0, 12);
+    const sparse: [Date?, Date?] = [];
+    sparse[1] = end;
+
+    const { rerender } = render(
+      <Toolbar calendarDate={[]} ranges={[{ label: 'Custom', value: onComputeRange }]} />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    rerender(
+      <Toolbar calendarDate={[start]} ranges={[{ label: 'Custom', value: onComputeRange }]} />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    rerender(
+      <Toolbar calendarDate={sparse} ranges={[{ label: 'Custom', value: onComputeRange }]} />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    rerender(
+      <Toolbar
+        calendarDate={[start, undefined]}
+        ranges={[{ label: 'Custom', value: onComputeRange }]}
+      />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    rerender(
+      <Toolbar
+        calendarDate={[new Date('invalid'), end]}
+        ranges={[{ label: 'Custom', value: onComputeRange }]}
+      />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    rerender(
+      <Toolbar
+        calendarDate={[start, new Date('invalid')]}
+        ranges={[{ label: 'Custom', value: onComputeRange }]}
+      />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    rerender(
+      <Toolbar calendarDate={[start, end]} ranges={[{ label: 'Custom', value: onComputeRange }]} />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith([start, end]);
+
+    onComputeRange.mockClear();
+    rerender(
+      <Toolbar calendarDate={start} ranges={[{ label: 'Custom', value: onComputeRange }]} />
+    );
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(start);
   });
 });

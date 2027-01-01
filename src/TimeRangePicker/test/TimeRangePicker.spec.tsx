@@ -1,6 +1,7 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
 import TimeRangePicker from '../TimeRangePicker';
+import type { DateRange } from '../../DateRangePicker';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { format } from 'date-fns/format';
@@ -199,5 +200,53 @@ describe('TimeRangePicker', () => {
     expect(screen.getAllByText('时')[0]).to.have.class('rs-calendar-time-dropdown-column-title');
     expect(screen.getAllByText('分')[0]).to.have.class('rs-calendar-time-dropdown-column-title');
     expect(screen.getAllByText('秒')[0]).to.have.class('rs-calendar-time-dropdown-column-title');
+  });
+
+  it('Should pass undefined to dynamic bottom shortcuts when empty or sparse', () => {
+    const onComputeRange = vi.fn((current?: DateRange | null) => {
+      const start = current == null ? new Date(2026, 0, 10) : current[0];
+      return [start, new Date(start.getTime() + 3600000)] as DateRange;
+    });
+
+    const { rerender } = render(
+      <TimeRangePicker
+        defaultOpen
+        format="HH:mm"
+        ranges={[
+          {
+            label: 'One hour',
+            value: onComputeRange
+          }
+        ]}
+      />
+    );
+
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+    expect(screen.getByRole('button', { name: 'One hour' })).to.exist;
+
+    // Select only the end hour so selectedDates becomes sparse [undefined, Date].
+    onComputeRange.mockClear();
+    fireEvent.click(screen.getAllByRole('option', { name: '2 hours' })[1]);
+    expect(onComputeRange).toHaveBeenCalled();
+    expect(onComputeRange).toHaveBeenLastCalledWith(undefined);
+
+    onComputeRange.mockClear();
+    const completeRange: DateRange = [addHours(startOfToday(), 1), addHours(startOfToday(), 3)];
+    rerender(
+      <TimeRangePicker
+        defaultOpen
+        format="HH:mm"
+        value={completeRange}
+        ranges={[
+          {
+            label: 'One hour',
+            value: onComputeRange
+          }
+        ]}
+      />
+    );
+
+    expect(onComputeRange).toHaveBeenLastCalledWith(completeRange);
   });
 });
