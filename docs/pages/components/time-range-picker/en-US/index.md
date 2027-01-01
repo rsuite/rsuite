@@ -113,7 +113,7 @@ Tab moves between time columns. Use Up and Down to change the time, Home and End
 | ranges          | [Range[]](#code-ts-range-code) ([])                    | Set predefined date ranges the user can select from.                                |             |
 | renderValue     | (date: [Date, Date], format: string) => string         | Custom render value                                                                 |             |
 | responsive      | boolean \| string `(true)`                             | Use a Drawer on small screens, at a breakpoint or for a matching media query        |             |
-| showHeader      | boolean `(true)`                                       | Whether to display the formatted date range at the header of the calendar           | ![][5.52.0] |
+| showHeader      | boolean `(false)`                                      | Whether to display the formatted date range at the header of the calendar           | ![][5.52.0] |
 | showMeridiem    | boolean                                                | Display hours in 12 format                                                          |             |
 | size            | 'lg' \| 'md' \| 'sm' \| 'xs' `('md')`                  | A picker can have different sizes                                                   |             |
 | value           | [Date, Date] \| null                                   | The current value (controlled)                                                      |             |
