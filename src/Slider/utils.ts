@@ -1,28 +1,6 @@
-export function precisionMath(value: number, decimals = 10) {
-  // toFixed only takes up to 100 digits
-  return decimals <= 100 ? parseFloat(value.toFixed(decimals)) : value;
-}
+import { addStep, getDecimals, precisionMath } from '@/internals/utils/number';
 
-/**
- * Get the number of decimal places of a number as it is written,
- * including exponent forms such as `1e-11` (11) and `1.5e-7` (8).
- */
-export function getDecimals(value: number) {
-  const [mantissa, exponent = '0'] = String(value).toLowerCase().split('e');
-  const decimals = (mantissa.split('.')[1] || '').length;
-
-  return Math.max(0, decimals - Number(exponent));
-}
-
-/**
- * Add whole steps without letting the multiplication introduce extra decimal places.
- */
-export function addStep(value: number, step: number, count = 1) {
-  const decimals = getDecimals(step);
-  const delta = count === 1 ? step : precisionMath(step * count, decimals);
-
-  return precisionMath(value + delta, Math.max(getDecimals(value), decimals));
-}
+export { addStep, getDecimals, precisionMath };
 
 export function getStepRange(min: number, max: number, step: number) {
   const steps = (max - min) / step;

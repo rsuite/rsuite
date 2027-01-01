@@ -1,16 +1,20 @@
 import isNil from 'lodash/isNil';
-import { getDecimals } from '../../Slider/utils';
-
-// The most digits that `toFixed` accepts
-const MAX_DECIMALS = 100;
 
 /**
- * Write small numbers as `0.0000001` instead of `1e-7`, because the input does not accept exponents.
+ * Expand negative exponents using the number's own digits. The input rejects
+ * exponents and toFixed cannot represent more than 100 decimal places.
  */
 export function toDecimalString(value: number): string {
-  const text = value.toString();
-  const length = getDecimals(value);
-  return text.includes('e-') && length <= MAX_DECIMALS ? value.toFixed(length) : text;
+  const text = String(value);
+  const [mantissa, exponent] = text.split('e-');
+
+  if (!exponent) {
+    return text;
+  }
+
+  const sign = value < 0 ? '-' : '';
+  const digits = mantissa.slice(sign.length).replace('.', '');
+  return `${sign}0.${'0'.repeat(Number(exponent) - 1)}${digits}`;
 }
 
 /**
@@ -29,10 +33,6 @@ export function clampValue(value: number | string, min?: number, max?: number): 
     result = min;
   }
   return toDecimalString(result);
-}
-
-export function decimals(...values: number[]): number {
-  return Math.min(MAX_DECIMALS, Math.max(...values.map(getDecimals)));
 }
 
 export function restoreDecimalSeparator(value: string, decimalSeparator?: string): string {
