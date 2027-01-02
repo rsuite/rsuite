@@ -196,13 +196,21 @@ describe('UploadFileItem - formatSize', () => {
   it('Should be formatted to file size unit', () => {
     expect(formatSize(0)).to.equal('0B');
     expect(formatSize(undefined)).to.equal('0B');
-    expect(formatSize(1024)).to.equal('1024B');
+    expect(formatSize(1023)).to.equal('1023B');
+    expect(formatSize(1024)).to.equal('1.00KB');
     expect(formatSize(1024 + 1)).to.equal('1.00KB');
-    expect(formatSize(1024 * 1024)).to.equal('1024.00KB');
+    expect(formatSize(1024 * 1024)).to.equal('1.00MB');
     expect(formatSize(1024 * 1024 + 1)).to.equal('1.00MB');
-    expect(formatSize(1024 * 1024 * 1024)).to.equal('1024.00MB');
+    expect(formatSize(1024 * 1024 * 1024)).to.equal('1.00GB');
     expect(formatSize(1024 * 1024 * 1024 + 1)).to.equal('1.00GB');
     expect(formatSize(1024 * 1024 * 1024 * 1024)).to.equal('1024.00GB');
     expect(formatSize(1024 * 1024 * 1024 * 1024 + 1)).to.equal('1024.00GB');
+  });
+
+  it('Should move to the next unit when the rounded value reaches 1024', () => {
+    expect(formatSize(1048570)).to.equal('1023.99KB');
+    expect(formatSize(1048571)).to.equal('1.00MB');
+    expect(formatSize(1048575)).to.equal('1.00MB');
+    expect(formatSize(1024 * 1024 * 1024 - 1)).to.equal('1.00GB');
   });
 });
