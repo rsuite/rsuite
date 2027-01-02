@@ -39,6 +39,8 @@ const useEditState = (props: EditStateProps) => {
     }
     onClick?.(event);
     onEdit?.(event);
+    // A click inside the open editor also gets here, when `value` is already the unsaved draft
+    if (isEditing) return;
     setIsEditing(true);
     setResetValue(value);
   });

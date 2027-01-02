@@ -67,6 +67,32 @@ describe('InlineEdit', () => {
     expect(screen.getByText('input something')).toBeTruthy();
   });
 
+  it('Should reset to the original value on cancel after clicking inside the input', () => {
+    render(<InlineEdit defaultValue="input something" />);
+
+    fireEvent.click(screen.getByText('input something'));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'new value' } });
+    fireEvent.click(screen.getByRole('textbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(screen.getByText('input something')).to.exist;
+  });
+
+  it('Should restore the last saved value when canceling a later edit', () => {
+    render(<InlineEdit defaultValue="first" />);
+
+    fireEvent.click(screen.getByText('first'));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'second' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    fireEvent.click(screen.getByText('second'));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'third' } });
+    fireEvent.click(screen.getByRole('textbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(screen.getByText('second')).to.exist;
+  });
+
   it('Should call onSave callback', () => {
     const onSave = vi.fn();
 
