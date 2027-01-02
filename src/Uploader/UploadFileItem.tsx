@@ -28,25 +28,29 @@ export interface UploadFileItemProps extends BoxProps {
 
 /**
  * Format display file size
+ *
+ * The unit is picked from the rounded value, so 1024 bytes is `1.00KB` and a
+ * size that rounds up to 1024.00 of a unit is shown in the next one
+ * (1048575 bytes is `1.00MB`, not `1024.00KB`). GB is the largest unit.
  * @param size
  */
 export const formatSize = (size = 0): string => {
   const K = 1024;
-  const M = 1024 * 1024;
-  const G = 1024 * 1024 * 1024;
+  const units = ['KB', 'MB', 'GB'];
 
-  if (size > G) {
-    return `${(size / G).toFixed(2)}GB`;
+  if (size < K) {
+    return `${size}B`;
   }
 
-  if (size > M) {
-    return `${(size / M).toFixed(2)}MB`;
+  let value = size / K;
+  let unit = 0;
+
+  while (unit < units.length - 1 && Number(value.toFixed(2)) >= K) {
+    value /= K;
+    unit += 1;
   }
 
-  if (size > K) {
-    return `${(size / K).toFixed(2)}KB`;
-  }
-  return `${size}B`;
+  return `${value.toFixed(2)}${units[unit]}`;
 };
 
 const UploadFileItem = forwardRef<'div', UploadFileItemProps>((props, ref) => {
